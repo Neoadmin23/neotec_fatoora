@@ -8,6 +8,9 @@
   "device_name",
   "company",
   "pos_profile",
+  "branch",
+  "cost_center",
+  "users",
   "is_default",
   "column_break_1",
   "phase",
@@ -78,6 +81,27 @@
    "fieldtype": "Link",
    "label": "POS Profile (optional)",
    "options": "POS Profile"
+  },
+  {
+   "description": "Invoices of this branch use this device",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch (optional)",
+   "options": "Branch"
+  },
+  {
+   "description": "Invoices of this cost center use this device",
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center (optional)",
+   "options": "Cost Center"
+  },
+  {
+   "description": "With several devices on one POS profile, list the users whose invoices this device signs",
+   "fieldname": "users",
+   "fieldtype": "Table MultiSelect",
+   "label": "Cashiers (optional)",
+   "options": "Fatoora Device User"
   },
   {
    "default": "1",

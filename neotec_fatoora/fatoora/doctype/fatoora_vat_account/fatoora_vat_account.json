@@ -6,7 +6,8 @@
  "engine": "InnoDB",
  "field_order": [
   "company",
-  "account"
+  "account",
+  "vat_type"
  ],
  "fields": [
   {
@@ -24,6 +25,14 @@
    "label": "VAT Account",
    "options": "Account",
    "reqd": 1
+  },
+  {
+   "default": "Output",
+   "fieldname": "vat_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Output\nInput"
   }
  ],
  "index_web_pages_for_search": 0,

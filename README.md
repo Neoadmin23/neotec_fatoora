@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.1.0)
+# Neotec Fatoora (v1.4.0)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -29,6 +29,80 @@ The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) 
 - **Monitor and health check**: a Tax templates section lists every template problem per company; errors make the
   device Critical.
 
+## Self-billing, retention, VAT return, cashier devices (v1.4)
+
+- **Self-billing**: tick Self-billing Agreement on the Supplier (with its Arabic name, VAT, CR and a complete
+  address). Purchase Invoices for that supplier are then self-billed: on submit they are signed by the company's
+  device and cleared with ZATCA as standard invoices with the self-billed flag, the supplier as seller and the
+  company as buyer. Returns become self-billed credit notes. Print format: Fatoora Self-Billed Invoice. Checks: the
+  agreement, the supplier's VAT and address, no reverse charge, no future date, credit notes against a self-billed
+  invoice. Self-billed invoices appear on the monitor and in the missing-invoice checks.
+- **Retention** (Sales Invoice > Retention): retention % or amount and due date. VAT stays on the full amount and the
+  e-invoice keeps its full totals with a bilingual note; the printed invoice shows retention and the amount payable
+  now. On submit a Journal Entry moves the retention from the customer's balance to the Retention Receivable account
+  (Fatoora Settings > Retention); cancelling the invoice cancels it. **Retention Register** report: retention per
+  invoice, due date, status and the customer's retention balance.
+- **KSA VAT Return** report: ZATCA boxes 1 to 16 (amount, adjustment, VAT) for a company and period. Sales and
+  purchases are placed by VAT rate and the ZATCA category and exemption reason of the item or tax template: citizens'
+  healthcare and education (box 2), exports (box 4), customs imports (box 8, from the Supplier or invoice flag),
+  reverse charge (box 9). Credit and debit notes go to Adjustment. Corrections (box 14, warned outside +/-5,000) and
+  credit carried forward (box 15) are inputs. Out-of-scope and unclassified lines are listed, VAT is checked against
+  the ledger, and Show Invoices lists every invoice per box.
+- **VAT account types**: VAT accounts in Fatoora Settings are now Output or Input (existing rows become Output).
+  Create KSA Tax Templates fills both.
+- **Several devices per POS profile**: list the cashiers on each device (Cashiers). The device listing the invoice's
+  user signs it; a device with no cashiers takes everyone else. Saving a device warns about clashes.
+
+## Ready-made KSA tax templates (v1.3)
+
+**Create KSA Tax Templates** (Fatoora Settings > Setup, or Company > ZATCA) builds the whole VAT setup for a company
+in one click, with the ZATCA category and exemption reason already filled:
+
+- **VAT accounts**: uses the company's existing output and input VAT accounts, or creates Output VAT 15% and
+  Input VAT 15% under Duties and Taxes, and lists the output account in Fatoora Settings.
+- **15 sales templates**: VAT 15% (default), VAT 15% inclusive (retail and POS), zero rated export of goods
+  (VATEX-SA-32) and services (33), international transport of goods (34-1) and passengers (34-2), medicines (35),
+  qualifying metals (36), private education (EDU) and healthcare (HEA) to citizens, military goods (MLTRY),
+  exempt financial services (29), life insurance (29-7) and residential real estate (30), out of scope (OOS).
+- **6 purchase templates**: input VAT 15% (default), 15% inclusive, reverse charge 15% for imported services (input
+  VAT added, output VAT deducted), zero rated, exempt, out of scope. Purchase templates now carry the ZATCA category too.
+- **9 item tax templates** for items always taxed one way: 15%, medicines, qualifying metals, military goods,
+  qualifying means of transport (34-4), exempt financial services, life insurance, residential real estate, out of scope.
+- **Export tax rule**: customers with Tax Category "KSA Export" get the zero-rated export template automatically.
+
+It can be run again safely: existing templates with the same name are kept, and only their empty ZATCA fields are filled.
+
+## Invoice scenarios (v1.2)
+
+- **Invoice kinds (KSA-2)**: tick Export, Third party, Nominal supply or Summary on the invoice (ZATCA section). Export
+  makes the invoice standard (B2B), no buyer VAT number is needed and a VAT charge on an export gets a warning.
+  Summary needs the supply date and supply end date. The transaction code is stored on the Fatoora Invoice.
+- **Supply dates**: Supply Date (KSA-5) and Supply End Date (KSA-24) when they differ from the posting date.
+  The PO number and a contract reference are sent too.
+- **Credit and debit notes**: Return Against, or any number of original invoices in the Original Invoices table,
+  including invoices issued before ERPNext (switch on in settings). A note without a reference cannot be submitted.
+- **Advance payments (386)**: tick Advance Payment Invoice on the advance. On the final invoice, list the advance
+  under Advance Payments Deducted and add the Advance Payment Item with a negative amount. The app fills the advance's
+  UUID, date, time, VAT category and remaining amount, stops over-deduction, and sends the deduction lines ZATCA
+  requires (BR-KSA-80), so the amount due matches ERPNext.
+- **Discounts and charges**: Show Discounts mode sends the item discount as a price discount and the invoice
+  discount as a document allowance with a reason (UNTDID 5189). Tax rows on Charge Accounts (freight, delivery,
+  installation) are sent as document charges with a reason (UNTDID 7161) and VAT category; VAT may then be "On Previous
+  Row Total" directly after standard-rated charge rows. Rounding adjustment is sent as PayableRoundingAmount.
+- **Profit margin scheme**: such invoices (used goods) are kept out of ZATCA when allowed in settings, and are left
+  out of the missing-invoice checks.
+- **Local validation**: before signing, the XML is checked against ZATCA's main business rules (types and flags,
+  dates, references, seller and buyer data, VAT categories and exemption reasons, every total, line rounding,
+  advance deduction, decimals). Block On Errors (default) stops the invoice with a clear list; Warn Only records
+  the warnings on the Fatoora Invoice. ZATCA stays the final authority.
+- **B2C batches**: simplified invoices can be sent every 10 minutes instead of on submit.
+- **Devices per branch or cost center**: the device is chosen by POS profile, then branch, then cost center, then
+  the company default.
+- **Certificate renewal**: Renew Certificate on the device with a renewal OTP. A new key and CSR are created; the
+  invoice counter and chain continue. If the renewal fails, the current certificate stays in use.
+- **Print format** Fatoora Tax Invoice (bilingual): invoice kind and flags, supply dates, references, item and
+  invoice discounts, charges, advances deducted, VAT in SAR for foreign currency, bank details from settings.
+
 ## Monitoring
 
 - **ZATCA Monitor page** (`/app/zatca-monitor`): acceptance rate, cleared / reported / with warnings / rejected /
@@ -41,7 +115,9 @@ The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) 
   kept 90 days by default. Failed clearances that blocked a submit are logged too.
 - **Health check** (hourly and on demand): invoice chain integrity per device (ICV gaps or duplicates, previous-hash
   links, device counter), certificate and CR expiry, devices not connected or not on Production, invoices past the
-  24-hour deadline.
+  24-hour deadline, duplicate UUIDs, row-wise tax rounding in Accounts Settings, missing advance item.
+- **Data quality** section on the monitor: invoices whose printed VAT differs from the e-invoice VAT, invoices with
+  local validation warnings, duplicate UUIDs and the count of each invoice kind.
 - **Alerts** to Fatoora Managers (email + bell) and extra addresses: rejection (immediately), invoices not accepted
   after N hours, critical health, certificate and CR expiry. A bilingual daily summary email at 07:00.
 - **Reports**: ZATCA Compliance Audit, ZATCA VAT Reconciliation (by day, month or company), ZATCA Error Analysis,
@@ -53,7 +129,9 @@ The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) 
 1. Push this repository to GitHub, add it to your bench group, deploy, and install `neotec_fatoora` on the site.
 2. Roles: give **Fatoora Manager** to whoever owns ZATCA (setup, resend, alerts) and **Fatoora User** to anyone who
    should only watch the monitor.
-3. Fatoora Settings: VAT accounts per company, alert emails, daily summary, API log retention.
+3. Fatoora Settings > Setup > Create KSA Tax Templates for each company. Then charge accounts, local validation, B2C mode, discounts mode,
+   advance payment item, bank account, alert emails, daily summary, API log retention.
+   In Accounts Settings untick row-wise tax rounding.
    On each tax template set the ZATCA tax category (and the reason for 0% templates).
 4. Create a Fatoora Device, environment Simulation first, connect with the OTP, submit test invoices, then create a
    Production device.
@@ -66,10 +144,27 @@ invoices.
 
 - `python dev/gen_doctypes.py` - DocType JSON from `dev/doctype_specs.py`
 - `python dev/extract_strings.py && python dev/build_translations.py` - Arabic (`translations/ar.csv`, `locale/ar.po`)
-- `python verify_tree.py`, `python tests/test_zatca_offline.py`, `python tests/test_monitor_offline.py`
+- `python verify_tree.py`, `python tests/test_zatca_offline.py`, `python tests/test_monitor_offline.py`,
+  `python tests/test_rules_offline.py`,
+  `python tests/test_tax_templates_offline.py`,
+  `python tests/test_v14_offline.py`
 - Staging: `bench --site <site> run-tests --app neotec_fatoora`
 
 ## Changelog
+
+- **1.4.0** Self-billed Purchase Invoices cleared with ZATCA, retention on Sales Invoices with journal entry and
+  Retention Register, KSA VAT Return report (boxes 1-16 with ledger check), input and output VAT account types,
+  several devices per POS profile by cashier, self-billed print format.
+
+- **1.3.0** Ready-made KSA tax setup per company: VAT accounts, 15 sales, 6 purchase and 9 item tax templates with
+  ZATCA categories and exemption reasons, reverse charge for imported services, export tax rule. ZATCA fields on
+  Purchase Taxes and Charges Template.
+
+- **1.2.0** Invoice scenarios: invoice kinds (export, third party, nominal, summary), supply dates, several original
+  invoices on credit and debit notes (also outside ERPNext), advance payment invoices and their deduction, document
+  discounts with reasons, charges with reasons, item price discounts, rounding, PO and contract references, Arabic
+  buyer name, profit margin scheme. Local validation before sending, B2C batch mode, devices per branch or cost
+  center, certificate renewal, data-quality checks on the monitor and health check, new print format.
 
 - **1.1.0** Tax template link: VAT accounts per company, ZATCA category and exemption reason on Sales Taxes and
   Charges Template and Item Tax Template, invoice checks on submit, tax template checks in the health check and the

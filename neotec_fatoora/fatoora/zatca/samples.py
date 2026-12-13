@@ -34,7 +34,7 @@ def sample_documents(seller: dict, invoice_types: str = "1100") -> list:
 			n += 1
 			docs.append(
 				{
-					"id": f"NSAAS-CMP-{n:03d}",
+					"id": f"NF-CMP-{n:03d}",
 					"uuid": str(uuidlib.uuid4()),
 					"issue_date": now.strftime("%Y-%m-%d"),
 					"issue_time": now.strftime("%H:%M:%S"),
@@ -42,7 +42,7 @@ def sample_documents(seller: dict, invoice_types: str = "1100") -> list:
 					"subtype": sub,
 					"currency": "SAR",
 					"conversion_rate": 1,
-					"billing_reference": "NSAAS-CMP-001" if sub != "invoice" else None,
+					"billing_reference": "NF-CMP-001" if sub != "invoice" else None,
 					"instruction_note": "Compliance check adjustment" if sub != "invoice" else None,
 					"payment_means_code": "10",
 					"supply_date": now.strftime("%Y-%m-%d"),

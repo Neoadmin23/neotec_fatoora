@@ -7,6 +7,7 @@ app_license = "Proprietary"
 required_apps = ["erpnext"]
 
 app_include_js = ["/assets/neotec_fatoora/js/fatoora_invoice_form.js"]
+doctype_js = {"Company": "public/js/company_tax_setup.js"}
 
 before_install = "neotec_fatoora.install.before_install"
 after_install = "neotec_fatoora.install.after_install"
@@ -16,12 +17,25 @@ doc_events = {
 	"Sales Taxes and Charges Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_template"},
 	"Item Tax Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_template"},
 	"Sales Invoice": {
-		"validate": "neotec_fatoora.fatoora.tax_setup.validate_invoice",
+		"validate": [
+			"neotec_fatoora.fatoora.retention.validate",
+			"neotec_fatoora.fatoora.tax_setup.validate_invoice",
+			"neotec_fatoora.fatoora.scenarios.validate_invoice",
+		],
+		"on_submit": ["neotec_fatoora.fatoora.events.on_submit", "neotec_fatoora.fatoora.retention.on_submit"],
+		"before_cancel": ["neotec_fatoora.fatoora.events.before_cancel", "neotec_fatoora.fatoora.retention.before_cancel"],
+	},
+	"Purchase Invoice": {
+		"validate": "neotec_fatoora.fatoora.scenarios.validate_purchase",
 		"on_submit": "neotec_fatoora.fatoora.events.on_submit",
 		"before_cancel": "neotec_fatoora.fatoora.events.before_cancel",
 	},
+	"Purchase Taxes and Charges Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_purchase_template"},
 	"POS Invoice": {
-		"validate": "neotec_fatoora.fatoora.tax_setup.validate_invoice",
+		"validate": [
+			"neotec_fatoora.fatoora.tax_setup.validate_invoice",
+			"neotec_fatoora.fatoora.scenarios.validate_invoice",
+		],
 		"on_submit": "neotec_fatoora.fatoora.events.on_submit",
 		"before_cancel": "neotec_fatoora.fatoora.events.before_cancel",
 	},

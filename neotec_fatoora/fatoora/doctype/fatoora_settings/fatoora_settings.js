@@ -4,6 +4,10 @@ frappe.ui.form.on("Fatoora Settings", {
 			const row = locals[cdt][cdn];
 			return { filters: { company: row.company, account_type: "Tax", is_group: 0 } };
 		});
+		frm.set_query("account", "retention_accounts", (doc, cdt, cdn) => {
+			const row = locals[cdt][cdn];
+			return { filters: { company: row.company, is_group: 0, root_type: "Asset" } };
+		});
 	},
 	refresh(frm) {
 		const c = { Healthy: "green", Attention: "orange", Critical: "red" }[frm.doc.health_status] || "gray";
@@ -18,5 +22,6 @@ frappe.ui.form.on("Fatoora Settings", {
 			frappe.call({ method: "neotec_fatoora.fatoora.monitor.health_check", freeze: true, args: { notify: 0 } }).then(() => frm.reload_doc())
 		);
 		frm.add_custom_button(__("API Log"), () => frappe.set_route("List", "Fatoora API Log"));
+		frm.add_custom_button(__("Create KSA Tax Templates"), () => neotec_fatoora.tax_setup_dialog(null, () => frm.reload_doc()), __("Setup"));
 	},
 });

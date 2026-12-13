@@ -9,22 +9,37 @@
   "section_break_1",
   "vat_accounts",
   "section_break_2",
+  "local_validation",
+  "b2c_mode",
+  "discount_mode",
+  "buyer_name_language",
+  "column_break_1",
+  "prepayment_item",
+  "allow_legacy_credit_notes",
+  "allow_pmm",
+  "bank_account",
+  "section_break_3",
+  "charge_accounts",
+  "section_break_4",
+  "retention_accounts",
+  "post_retention_entry",
+  "section_break_5",
   "alert_after_hours",
   "notify_on_rejection",
   "certificate_alert_days",
-  "column_break_1",
+  "column_break_2",
   "alert_recipients",
   "daily_digest",
   "digest_recipients",
-  "section_break_3",
+  "section_break_6",
   "log_api_calls",
   "api_log_retention_days",
-  "column_break_2",
+  "column_break_3",
   "slow_call_seconds",
-  "section_break_4",
+  "section_break_7",
   "health_status",
   "last_health_check",
-  "column_break_3",
+  "column_break_4",
   "health_summary"
  ],
  "fields": [
@@ -48,7 +63,7 @@
    "label": "VAT Accounts"
   },
   {
-   "description": "Only tax rows on these accounts are sent to ZATCA as VAT. Leave empty to treat every 'On Net Total' row as VAT.",
+   "description": "Output VAT: only tax rows on these accounts are sent to ZATCA as VAT (all 'On Net Total' rows when none). Input VAT: used by self-billed invoices and the VAT return.",
    "fieldname": "vat_accounts",
    "fieldtype": "Table",
    "label": "VAT Accounts Per Company",
@@ -57,6 +72,102 @@
   {
    "collapsible": 0,
    "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Invoices"
+  },
+  {
+   "default": "Block On Errors",
+   "description": "Checks the XML against ZATCA's main business rules before it is signed and sent",
+   "fieldname": "local_validation",
+   "fieldtype": "Select",
+   "label": "Check Invoices Before Sending",
+   "options": "Block On Errors\nWarn Only\nOff"
+  },
+  {
+   "default": "Send On Submit",
+   "description": "Batches go out every 10 minutes, always well inside the 24-hour limit. Standard invoices are always cleared on submit.",
+   "fieldname": "b2c_mode",
+   "fieldtype": "Select",
+   "label": "Simplified (B2C) Invoices",
+   "options": "Send On Submit\nSend In Batches"
+  },
+  {
+   "default": "Net Price",
+   "description": "Show Discounts sends item discounts as price discounts and the invoice discount as a document allowance with a reason",
+   "fieldname": "discount_mode",
+   "fieldtype": "Select",
+   "label": "Discounts On The E-Invoice",
+   "options": "Net Price\nShow Discounts"
+  },
+  {
+   "default": "Arabic If Available",
+   "fieldname": "buyer_name_language",
+   "fieldtype": "Select",
+   "label": "Buyer Name On E-Invoice",
+   "options": "Arabic If Available\nAs Entered"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Item used on advance (386) invoices and, with a negative quantity, to deduct the advance on the final invoice",
+   "fieldname": "prepayment_item",
+   "fieldtype": "Link",
+   "label": "Advance Payment Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "allow_legacy_credit_notes",
+   "fieldtype": "Check",
+   "label": "Allow Credit Notes For Invoices Outside ERPNext"
+  },
+  {
+   "fieldname": "allow_pmm",
+   "fieldtype": "Check",
+   "label": "Allow Profit Margin Scheme Invoices (not sent to ZATCA)"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account On Printed Invoice",
+   "options": "Bank Account"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Charge Accounts"
+  },
+  {
+   "description": "Tax-table rows on these accounts (freight, delivery, installation) are sent to ZATCA as document charges with their VAT category",
+   "fieldname": "charge_accounts",
+   "fieldtype": "Table",
+   "label": "Charges Sent As Document Charges",
+   "options": "Fatoora Charge Account"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Retention"
+  },
+  {
+   "description": "Retention withheld by customers is moved from the customer's balance to this account when the invoice is submitted",
+   "fieldname": "retention_accounts",
+   "fieldtype": "Table",
+   "label": "Retention Accounts Per Company",
+   "options": "Fatoora Retention Account"
+  },
+  {
+   "default": "1",
+   "fieldname": "post_retention_entry",
+   "fieldtype": "Check",
+   "label": "Post A Journal Entry For Retention"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_5",
    "fieldtype": "Section Break",
    "label": "Alerts"
   },
@@ -79,7 +190,7 @@
    "label": "Warn Before Certificate Expiry (days)"
   },
   {
-   "fieldname": "column_break_1",
+   "fieldname": "column_break_2",
    "fieldtype": "Column Break"
   },
   {
@@ -102,7 +213,7 @@
   },
   {
    "collapsible": 0,
-   "fieldname": "section_break_3",
+   "fieldname": "section_break_6",
    "fieldtype": "Section Break",
    "label": "API Log"
   },
@@ -119,7 +230,7 @@
    "label": "Keep API Log For (days)"
   },
   {
-   "fieldname": "column_break_2",
+   "fieldname": "column_break_3",
    "fieldtype": "Column Break"
   },
   {
@@ -130,7 +241,7 @@
   },
   {
    "collapsible": 0,
-   "fieldname": "section_break_4",
+   "fieldname": "section_break_7",
    "fieldtype": "Section Break",
    "label": "Health"
   },
@@ -149,7 +260,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "column_break_3",
+   "fieldname": "column_break_4",
    "fieldtype": "Column Break"
   },
   {

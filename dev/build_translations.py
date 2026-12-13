@@ -9,7 +9,7 @@ for line in open(os.path.join(HERE, "ar.tsv"), encoding="utf-8"):
     if line.strip():
         en, tr = line.rstrip("\n").split("\t")
         ar[en] = tr
-KEEP = {"PAS", "NAT", "CRN", "CSR", "GCC", "HyperPay", "ICV", "IQA", "MLS", "MOM", "Moyasar", "NAT", "OTH", "PAS", "PayTabs", "SAG", "TIN", "Tap", "UUID", "http", "https", "Frappe Cloud", "Frappe Cloud API", "Almarai", "Cairo", "Tajawal", "IBM Plex Sans Arabic", "Noto Kufi Arabic"}
+KEEP = {"AA", "ABL", "ADR", "CG", "DL", "FC", "IN", "PC", "SH", "TAC", "PAS", "NAT", "CRN", "CSR", "GCC", "HyperPay", "ICV", "IQA", "MLS", "MOM", "Moyasar", "NAT", "OTH", "PAS", "PayTabs", "SAG", "TIN", "Tap", "UUID", "http", "https", "Frappe Cloud", "Frappe Cloud API", "Almarai", "Cairo", "Tajawal", "IBM Plex Sans Arabic", "Noto Kufi Arabic"}
 missing = [s for s in strings if s not in ar and s not in KEEP]
 if missing:
     print("UNTRANSLATED:"); print("\n".join(missing)); sys.exit(1)

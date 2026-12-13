@@ -67,3 +67,18 @@ NS = {
 	"ds": "http://www.w3.org/2000/09/xmldsig#",
 	"xades": "http://uri.etsi.org/01903/v1.3.2#",
 }
+
+# UNTDID 5189 allowance reasons (document discount)
+DISCOUNT_REASONS = {
+	"95": "Discount", "41": "Bonus for works ahead of schedule", "42": "Other bonus", "60": "Manufacturer's consumer discount",
+	"62": "Due to military status", "63": "Due to work accident", "64": "Special agreement", "65": "Production error discount",
+	"66": "New outlet discount", "67": "Sample discount", "68": "End-of-range discount", "70": "Incoterm discount",
+	"71": "Point of sales threshold allowance", "88": "Material surcharge/deduction", "100": "Special rebate",
+	"102": "Fixed long term", "103": "Temporary", "104": "Standard", "105": "Yearly turnover",
+}
+
+# UNTDID 7161 charge reasons
+CHARGE_REASONS = {
+	"FC": "Freight service", "AA": "Advertising", "ABL": "Additional packaging", "ADR": "Other services", "CG": "Cleaning",
+	"DL": "Delivery", "IN": "Insurance", "PC": "Packing", "SH": "Special handling", "TAC": "Testing",
+}

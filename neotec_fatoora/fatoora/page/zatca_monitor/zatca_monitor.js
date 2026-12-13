@@ -159,6 +159,19 @@ frappe.pages["zatca-monitor"].on_page_load = function (wrapper) {
 			<div class="muted small">${__("These invoices are in the ZATCA chain. If they reached ZATCA, issue a credit note.")}</div>` : empty("✅ " + __("None."))}</div></div>`;
 	}
 
+	function qualitySec() {
+		const v = D.vat_diff || [], dup = D.duplicates || [];
+		const kinds = Object.entries(D.kinds || {}).filter(([k]) => k.trim()).map(([k, n]) => `<span class="indicator-pill gray">${esc(k)}: ${n}</span>`).join(" ");
+		return `<div class="zm-sec"><h5>🔎 ${__("Data quality")}</h5>
+			${kinds ? `<div class="small" style="margin-bottom:8px">${__("Invoice kinds (type and KSA-2 code)")}: ${kinds}</div>` : ""}
+			<div class="small muted" style="margin-bottom:6px">${__("Invoices with local validation warnings")}: ${D.local_warnings || 0}</div>
+			${dup.length ? `<div class="zm-banner red">${__("Duplicate UUIDs")}: ${dup.map((d) => esc(d.uuid) + " (" + esc(d.names) + ")").join(", ")}</div>` : ""}
+			${v.length ? `<table><thead><tr><th>${__("Invoice")}</th><th class="num">${__("VAT in ERPNext - VAT to ZATCA")}</th><th>${__("Status")}</th></tr></thead><tbody>
+				${v.map((r) => `<tr><td>${inv(r.reference_doctype, r.reference_name)}<br>${rec(r.name)}</td><td class="num" style="color:var(--red-500)">${money(r.vat_difference)}</td><td>${pill(r.status)}</td></tr>`).join("")}</tbody></table>
+				<div class="muted small">${__("The printed VAT differs from the VAT on the e-invoice. Usually row-wise tax rounding or a tax row that is not a VAT account.")}</div>`
+			: empty("✅ " + __("Printed VAT matches the e-invoice VAT on every invoice."))}</div>`;
+	}
+
 	function taxSec() {
 		const t = D.tax_setup || [];
 		const slug = (dt) => frappe.router.slug(dt);
@@ -189,7 +202,7 @@ frappe.pages["zatca-monitor"].on_page_load = function (wrapper) {
 
 	function render() {
 		$b.html(`${banners()}${kpis()}<div class="zm-sec"><h5>📈 ${__("Invoices per day")}</h5><div class="zm-chart"></div></div>
-			${deadlineSec()}${b2bSec()}${devicesSec()}${errorsSec()}${reconSec()}${taxSec()}${missingSec()}${apiSec()}${recentSec()}`);
+			${deadlineSec()}${b2bSec()}${devicesSec()}${errorsSec()}${reconSec()}${qualitySec()}${taxSec()}${missingSec()}${apiSec()}${recentSec()}`);
 		const t = D.trend;
 		if (t.labels.length) {
 			chart = new frappe.Chart($b.find(".zm-chart")[0], {

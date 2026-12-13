@@ -7,7 +7,7 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
-from .utils import enc
+from .utils import dec, enc
 from .zatca import crypto, signer, ubl
 from .zatca.api_client import ZatcaClient, interpret
 from .zatca.constants import INITIAL_PIH, SANDBOX_OTP
@@ -163,3 +163,72 @@ def cr_expiry_alerts():
 				subject=_("Commercial Registration for {0} expires on {1}").format(d.company, d.cr_expiry),
 				message=_("Renew the CR and update it on the ZATCA device {0} so invoices keep the right seller ID.").format(d.name),
 			)
+
+
+# ------------------------------------------------------------------ production CSID renewal
+@frappe.whitelist()
+def start_renewal(device: str, otp: str):
+	"""Renew an active device's production certificate with an OTP from the Fatoora portal
+	(Renew existing solution unit). The invoice counter and hash chain continue unchanged."""
+	frappe.only_for(("System Manager", "Fatoora Manager"))
+	doc = frappe.get_doc("Fatoora Device", device)
+	doc.check_permission("write")
+	if doc.status != "Active" or not doc.production_token:
+		frappe.throw(_("Only an active device can renew its certificate. Use 'Connect to ZATCA' instead."))
+	if doc.environment == "Sandbox":
+		otp = otp or SANDBOX_OTP
+	if not otp or not str(otp).strip().isdigit():
+		frappe.throw(_("Enter the 6-digit OTP from the Fatoora portal (Renew existing solution unit)."))
+	frappe.enqueue(
+		"neotec_fatoora.fatoora.onboarding.run_renewal", queue="long", timeout=900, device=device,
+		otp=str(otp).strip(), user=frappe.session.user, enqueue_after_commit=True,
+	)
+	return {"queued": True}
+
+
+def run_renewal(device: str, otp: str, user: str | None = None):
+	log = _Log(device, user)
+	doc = frappe.get_doc("Fatoora Device", device)
+	from .monitor import api_logger
+
+	client = ZatcaClient(doc.environment, logger=api_logger(doc))
+	try:
+		log(_("Renewal: generating a new private key and CSR"), 5)
+		key = crypto.generate_private_key_pem()
+		csr = crypto.build_csr(
+			key, environment=doc.environment, common_name=f"{doc.device_name}-{doc.vat_number}"[:64], organization=doc.seller_name,
+			organization_unit=doc.branch_name or "Main Branch", egs_serial=doc.egs_serial, vat_number=doc.vat_number,
+			invoice_types=doc.invoice_types or "1100", location=f"{doc.city} {doc.district}".strip(), industry=doc.industry or "Retail",
+		)
+		log(_("Requesting the renewed certificate with the OTP"), 20)
+		data = client.renew_production_csid(doc.production_token, dec(doc.production_secret_enc), csr, otp)
+		if (data.get("dispositionMessage") or "").upper() == "NOT_COMPLIANT":
+			log(_("ZATCA asks for compliance checks again; running them now"), 35)
+			token, secret = data["binarySecurityToken"], data["secret"]
+			docs = sample_documents(seller_from_device(doc), doc.invoice_types or "1100")
+			pih = INITIAL_PIH
+			for i, d in enumerate(docs, start=1):
+				d["icv"], d["pih"] = i, pih
+				xml, totals = ubl.build_unsigned(d)
+				signed = signer.sign(xml, totals, d, key, token)
+				code, resp = client.compliance_invoice(token, secret, signed["invoice_hash"], d["uuid"], base64.b64encode(signed["xml"].encode()).decode())
+				if interpret(code, resp, "compliance") != "Passed":
+					raise Exception(f"Compliance check failed for {d['type']} {d['subtype']}: {json.dumps(resp, ensure_ascii=False)[:1500]}")
+				pih = signed["invoice_hash"]
+				log(_("Compliance check passed: {0}").format(f"{d['type']} {d['subtype']}"), 35 + i * 8)
+			data = client.production_csid(token, secret, data.get("requestID"))
+		cert = crypto.ZatcaCertificate(data["binarySecurityToken"])
+		doc.db_set(
+			{
+				"private_key_enc": enc(key), "csr": csr,
+				"production_token": data["binarySecurityToken"], "production_secret_enc": enc(data["secret"]),
+				"certificate_expiry": cert.not_after.replace(tzinfo=None),
+			},
+			update_modified=False,
+		)
+		doc.add_comment("Info", _("Production certificate renewed; valid until {0}").format(cert.not_after.date()))
+		log(_("Done. Certificate renewed until {0}. The invoice counter and chain continue.").format(cert.not_after.date()), 100)
+	except Exception as exc:
+		frappe.db.rollback()
+		log(_("RENEWAL FAILED (the current certificate stays in use): {0}").format(str(exc)[:1500]), -1)
+		frappe.log_error(title=f"ZATCA certificate renewal failed for {device}", message=frappe.get_traceback())

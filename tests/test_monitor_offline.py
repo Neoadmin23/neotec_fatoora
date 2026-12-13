@@ -103,7 +103,8 @@ print("TAX OK")
 import types as _t
 from neotec_fatoora.fatoora import tax_setup as ts
 fr.local = _t.SimpleNamespace()
-fr.get_all = lambda dt, filters=None, pluck=None, **k: ["VAT 15% - DS"] if dt == "Fatoora VAT Account" else []
+fr.get_all = lambda dt, filters=None, pluck=None, **k: [types.SimpleNamespace(account="VAT 15% - DS", vat_type="Output"),
+    types.SimpleNamespace(account="Input VAT - DS", vat_type="Input")] if dt == "Fatoora VAT Account" else []
 CODES = {("Item Tax Template", "Zero Export"): "VATEX-SA-32", ("Sales Taxes and Charges Template", "KSA Exempt"): "VATEX-SA-29"}
 fr.get_cached_value = lambda dt, name, field: CODES.get((dt, name))
 class Row(dict):

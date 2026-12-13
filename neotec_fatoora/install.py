@@ -4,7 +4,9 @@ import frappe
 from frappe import _
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
-from neotec_fatoora.fatoora.zatca.constants import PAYMENT_MEANS
+from neotec_fatoora.fatoora.zatca.constants import DISCOUNT_REASONS, PAYMENT_MEANS
+
+DISCOUNT_OPTIONS = "\n".join(f"{k} - {v}" for k, v in DISCOUNT_REASONS.items())
 
 ROLES = {"Fatoora Manager": 1, "Fatoora User": 1}
 
@@ -64,11 +66,77 @@ def _invoice_fields():
 		{"fieldname": "fatoora_payment_means", "fieldtype": "Select", "label": "ZATCA Payment Means", "options": "\n" + "\n".join(PAYMENT_MEANS.keys()), "insert_after": "fatoora_invoice_type"},
 		{"fieldname": "fatoora_exemption_code", "fieldtype": "Select", "label": "VAT Exemption Reason (for 0% lines)", "options": VATEX_OPTIONS, "insert_after": "fatoora_payment_means"},
 		{"fieldname": "fatoora_reason", "fieldtype": "Small Text", "label": "Credit / Debit Note Reason", "insert_after": "fatoora_exemption_code", "depends_on": "eval:doc.is_return || doc.is_debit_note"},
-		{"fieldname": "fatoora_cb", "fieldtype": "Column Break", "insert_after": "fatoora_reason"},
+		{"fieldname": "fatoora_supply_date", "fieldtype": "Date", "label": "Supply Date (if different)", "insert_after": "fatoora_reason",
+			"description": "Date the goods were delivered or the service performed. Empty = invoice date"},
+		{"fieldname": "fatoora_supply_end_date", "fieldtype": "Date", "label": "Supply End Date", "insert_after": "fatoora_supply_date",
+			"description": "For continuous supplies and summary invoices"},
+		{"fieldname": "fatoora_contract_reference", "fieldtype": "Data", "label": "Contract Reference", "insert_after": "fatoora_supply_end_date"},
+		{"fieldname": "fatoora_discount_reason", "fieldtype": "Select", "label": "Invoice Discount Reason (ZATCA)", "options": DISCOUNT_OPTIONS,
+			"default": "95 - Discount", "insert_after": "fatoora_contract_reference", "depends_on": "eval:doc.discount_amount"},
+		{"fieldname": "fatoora_cb", "fieldtype": "Column Break", "insert_after": "fatoora_discount_reason"},
 		{"fieldname": "fatoora_status", "fieldtype": "Data", "label": "ZATCA Status", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_cb", "in_standard_filter": 1},
 		{"fieldname": "fatoora_uuid", "fieldtype": "Data", "label": "ZATCA UUID", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_status"},
 		{"fieldname": "fatoora_invoice", "fieldtype": "Link", "options": "Fatoora Invoice", "label": "ZATCA Record", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_uuid"},
 		{"fieldname": "fatoora_qr", "fieldtype": "Long Text", "label": "ZATCA QR", "read_only": 1, "hidden": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_invoice"},
+		{"fieldname": "fatoora_flags_section", "fieldtype": "Section Break", "label": "ZATCA Invoice Kind", "collapsible": 1, "insert_after": "fatoora_qr"},
+		{"fieldname": "fatoora_export", "fieldtype": "Check", "label": "Export Invoice", "insert_after": "fatoora_flags_section",
+			"description": "Goods or services exported outside the Kingdom (always a standard invoice)"},
+		{"fieldname": "fatoora_third_party", "fieldtype": "Check", "label": "Third-party Invoice", "insert_after": "fatoora_export",
+			"description": "Issued by a third party on behalf of the seller"},
+		{"fieldname": "fatoora_nominal", "fieldtype": "Check", "label": "Nominal Supply", "insert_after": "fatoora_third_party",
+			"description": "Supply without consideration (gifts, samples, own use)"},
+		{"fieldname": "fatoora_summary", "fieldtype": "Check", "label": "Summary Invoice", "insert_after": "fatoora_nominal",
+			"description": "One invoice for several supplies in a period; needs supply date and end date"},
+		{"fieldname": "fatoora_flags_cb", "fieldtype": "Column Break", "insert_after": "fatoora_summary"},
+		{"fieldname": "fatoora_is_prepayment", "fieldtype": "Check", "label": "Advance Payment Invoice (386)", "insert_after": "fatoora_flags_cb", "no_copy": 1,
+			"description": "Tax invoice for an advance received; deduct it later on the final invoice"},
+		{"fieldname": "fatoora_pmm", "fieldtype": "Check", "label": "Profit Margin Scheme (not sent to ZATCA)", "insert_after": "fatoora_is_prepayment", "no_copy": 1},
+		{"fieldname": "fatoora_refs_section", "fieldtype": "Section Break", "label": "ZATCA References", "collapsible": 1, "insert_after": "fatoora_pmm",
+			"collapsible_depends_on": "eval:(doc.fatoora_billing_references || []).length || (doc.fatoora_prepayments || []).length"},
+		{"fieldname": "fatoora_billing_references", "fieldtype": "Table", "label": "Original Invoices (credit / debit notes)", "options": "Fatoora Billing Reference",
+			"insert_after": "fatoora_refs_section", "depends_on": "eval:doc.is_return || doc.is_debit_note",
+			"description": "Add when the note covers more than one invoice, or an invoice issued before ERPNext"},
+		{"fieldname": "fatoora_prepayments", "fieldtype": "Table", "label": "Advance Payments Deducted", "options": "Fatoora Prepayment Adjustment",
+			"insert_after": "fatoora_billing_references", "depends_on": "eval:!doc.is_return && !doc.fatoora_is_prepayment", "no_copy": 1},
+	]
+
+
+def _purchase_fields():
+	"""Purchase Invoice: self-billing (we issue the supplier's tax invoice) and VAT return flags."""
+	return [
+		{"fieldname": "fatoora_section", "fieldtype": "Section Break", "label": "ZATCA", "collapsible": 1, "insert_after": "remarks",
+			"collapsible_depends_on": "eval:doc.fatoora_self_billed || doc.fatoora_customs_import"},
+		{"fieldname": "fatoora_self_billed", "fieldtype": "Check", "label": "Self-billed Invoice (we issue it for the supplier)", "insert_after": "fatoora_section",
+			"no_copy": 1, "fetch_from": "supplier.fatoora_self_billing", "fetch_if_empty": 1,
+			"description": "Signed and cleared with ZATCA by our device, with the supplier as seller. Needs a self-billing agreement with the supplier."},
+		{"fieldname": "fatoora_customs_import", "fieldtype": "Check", "label": "Import VAT Paid At Customs", "insert_after": "fatoora_self_billed",
+			"fetch_from": "supplier.fatoora_customs_authority", "fetch_if_empty": 1, "description": "VAT return box 8"},
+		{"fieldname": "fatoora_exemption_code", "fieldtype": "Select", "label": "VAT Exemption Reason (for 0% lines)", "options": VATEX_OPTIONS,
+			"insert_after": "fatoora_customs_import", "depends_on": "eval:doc.fatoora_self_billed"},
+		{"fieldname": "fatoora_reason", "fieldtype": "Small Text", "label": "Credit Note Reason", "insert_after": "fatoora_exemption_code",
+			"depends_on": "eval:doc.fatoora_self_billed && doc.is_return"},
+		{"fieldname": "fatoora_supply_date", "fieldtype": "Date", "label": "Supply Date (if different)", "insert_after": "fatoora_reason",
+			"depends_on": "eval:doc.fatoora_self_billed"},
+		{"fieldname": "fatoora_cb", "fieldtype": "Column Break", "insert_after": "fatoora_supply_date"},
+		{"fieldname": "fatoora_status", "fieldtype": "Data", "label": "ZATCA Status", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_cb"},
+		{"fieldname": "fatoora_uuid", "fieldtype": "Data", "label": "ZATCA UUID", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_status"},
+		{"fieldname": "fatoora_invoice", "fieldtype": "Link", "options": "Fatoora Invoice", "label": "ZATCA Record", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_uuid"},
+		{"fieldname": "fatoora_qr", "fieldtype": "Long Text", "label": "ZATCA QR", "read_only": 1, "hidden": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_invoice"},
+	]
+
+
+def _retention_fields():
+	return [
+		{"fieldname": "fatoora_retention_section", "fieldtype": "Section Break", "label": "Retention", "collapsible": 1, "insert_after": "fatoora_prepayments",
+			"collapsible_depends_on": "eval:doc.fatoora_retention_amount", "depends_on": "eval:!doc.is_return"},
+		{"fieldname": "fatoora_retention_percent", "fieldtype": "Percent", "label": "Retention %", "insert_after": "fatoora_retention_section", "no_copy": 0},
+		{"fieldname": "fatoora_retention_amount", "fieldtype": "Currency", "label": "Retention Amount", "options": "currency", "insert_after": "fatoora_retention_percent",
+			"description": "Withheld by the customer until the end of the defects period. VAT is still charged on the full amount."},
+		{"fieldname": "fatoora_retention_cb", "fieldtype": "Column Break", "insert_after": "fatoora_retention_amount"},
+		{"fieldname": "fatoora_retention_due_date", "fieldtype": "Date", "label": "Retention Due Date", "insert_after": "fatoora_retention_cb"},
+		{"fieldname": "fatoora_amount_due_now", "fieldtype": "Currency", "label": "Amount Due Now", "options": "currency", "read_only": 1, "insert_after": "fatoora_retention_due_date"},
+		{"fieldname": "fatoora_retention_entry", "fieldtype": "Link", "options": "Journal Entry", "label": "Retention Journal Entry", "read_only": 1,
+			"no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_amount_due_now"},
 	]
 
 
@@ -76,14 +144,23 @@ def ensure_fatoora_fields():
 	if not frappe.db.exists("DocType", "Sales Invoice"):
 		return
 	fields = {
-		"Sales Invoice": _invoice_fields(),
+		"Sales Invoice": _invoice_fields() + _retention_fields(),
+		"Purchase Invoice": _purchase_fields(),
+		"Supplier": [
+			{"fieldname": "fatoora_supplier_name_ar", "fieldtype": "Data", "label": "Supplier Name (Arabic)", "insert_after": "supplier_name", "translatable": 0},
+			{"fieldname": "fatoora_crn", "fieldtype": "Data", "label": "Commercial Registration No. (ZATCA)", "insert_after": "tax_id"},
+			{"fieldname": "fatoora_self_billing", "fieldtype": "Check", "label": "Self-billing Agreement (we issue this supplier's invoices)", "insert_after": "fatoora_crn"},
+			{"fieldname": "fatoora_customs_authority", "fieldtype": "Check", "label": "Customs Authority (import VAT, VAT return box 8)", "insert_after": "fatoora_self_billing"},
+		],
 		"Address": [
 			{"fieldname": "fatoora_building_no", "fieldtype": "Data", "label": "Building No (ZATCA)", "insert_after": "address_line2", "length": 4},
 			{"fieldname": "fatoora_district", "fieldtype": "Data", "label": "District (ZATCA)", "insert_after": "fatoora_building_no"},
 		],
 		"Sales Taxes and Charges Template": _template_fields("tax_category"),
 		"Item Tax Template": _template_fields("company"),
+		"Purchase Taxes and Charges Template": _template_fields("tax_category"),
 		"Customer": [
+			{"fieldname": "fatoora_customer_name_ar", "fieldtype": "Data", "label": "Customer Name (Arabic)", "insert_after": "customer_name", "translatable": 0},
 			{"fieldname": "fatoora_id_scheme", "fieldtype": "Select", "label": "ZATCA Buyer ID Type", "options": "\nNAT\nIQA\nPAS\nCRN\nMOM\nMLS\n700\nSAG\nGCC\nTIN\nOTH", "insert_after": "tax_id"},
 			{"fieldname": "fatoora_id_number", "fieldtype": "Data", "label": "ZATCA Buyer ID Number", "insert_after": "fatoora_id_scheme"},
 		],

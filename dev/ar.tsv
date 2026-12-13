@@ -399,3 +399,252 @@ Standard (S)	أساسية (S)
 Zero rated (Z)	صفرية (Z)
 Exempt (E)	معفاة (E)
 Out of scope (O)	خارج النطاق (O)
+A ZATCA credit or debit note must reference the original invoice. Set Return Against, or add it under Original Invoices.	يجب أن يشير إشعار الدائن أو المدين إلى الفاتورة الأصلية. حدّد "مرتجع مقابل" أو أضفها في الفواتير الأصلية.
+A credit note cannot be an advance payment invoice	لا يمكن أن يكون إشعار الدائن فاتورة دفعة مقدمة
+A summary invoice needs the Supply Date and the Supply End Date	تحتاج الفاتورة الملخصة إلى تاريخ التوريد وتاريخ انتهاء التوريد
+Account	الحساب
+Accounts Settings rounds tax row-wise. ZATCA rounds VAT once on the total, so printed VAT can differ from the e-invoice. Untick it.	إعدادات الحسابات تقرّب الضريبة لكل سطر. الهيئة تقرّب الضريبة مرة واحدة على الإجمالي، لذا قد تختلف الضريبة المطبوعة عن الفاتورة الإلكترونية. ألغِ هذا الخيار.
+Add the advance item {0} with a negative amount of {1} (excl. VAT) to the items so the invoice total matches the deduction. Currently {2}.	أضف صنف الدفعة المقدمة {0} بمبلغ سالب {1} (غير شامل الضريبة) إلى الأصناف ليتطابق إجمالي الفاتورة مع الخصم. الحالي {2}.
+Advance (386) Invoice	فاتورة الدفعة المقدمة (386)
+Advance Payment Invoice (386)	فاتورة دفعة مقدمة (386)
+Advance Payment Item	صنف الدفعة المقدمة
+Advance Payments Deducted	الدفعات المقدمة المخصومة
+Advance invoice {0} belongs to another company or customer	فاتورة الدفعة المقدمة {0} تخص شركة أو عميلاً آخر
+Advance invoice {0} has more than one VAT category; deduct it in separate advance invoices per category	فاتورة الدفعة المقدمة {0} بها أكثر من فئة ضريبية؛ استخدم فاتورة دفعة مقدمة منفصلة لكل فئة
+Advance invoice {0} is in {1}; this invoice is in {2}	فاتورة الدفعة المقدمة {0} بعملة {1}؛ وهذه الفاتورة بعملة {2}
+Advance invoice {0} is listed twice	فاتورة الدفعة المقدمة {0} مدرجة مرتين
+Advance invoice {0} is not yet accepted by ZATCA ({1})	فاتورة الدفعة المقدمة {0} لم تقبلها الهيئة بعد ({1})
+Advance invoice {0}: you can deduct up to {1} (excl. VAT)	فاتورة الدفعة المقدمة {0}: يمكنك خصم حتى {1} (غير شامل الضريبة)
+Advance payment (386)	دفعة مقدمة (386)
+Advance payment invoices exist but no Advance Payment Item is set in Fatoora Settings	توجد فواتير دفعات مقدمة ولكن لم يُحدد صنف الدفعة المقدمة في إعدادات فاتورة
+Advance payment {0}	دفعة مقدمة {0}
+Advance payments can only be deducted on a Sales Invoice	لا يمكن خصم الدفعات المقدمة إلا في فاتورة المبيعات
+Allow Credit Notes For Invoices Outside ERPNext	السماح بإشعارات دائنة لفواتير خارج النظام
+Allow Profit Margin Scheme Invoices (not sent to ZATCA)	السماح بفواتير نظام هامش الربح (لا تُرسل للهيئة)
+Amount Deducted (excl. VAT)	المبلغ المخصوم (غير شامل الضريبة)
+An advance payment invoice cannot deduct another advance	لا يمكن لفاتورة دفعة مقدمة أن تخصم دفعة مقدمة أخرى
+An export invoice must be a standard (B2B) invoice	يجب أن تكون فاتورة التصدير فاتورة ضريبية قياسية
+Arabic If Available	العربية إن وجدت
+As Entered	كما أُدخل
+Bank Account On Printed Invoice	الحساب البنكي على الفاتورة المطبوعة
+Batches go out every 10 minutes, always well inside the 24-hour limit. Standard invoices are always cleared on submit.	تُرسل الدفعات كل 10 دقائق، ضمن مهلة 24 ساعة دائماً. الفواتير القياسية تُعتمد دائماً عند الترحيل.
+Block On Errors	منع عند وجود أخطاء
+Branch (optional)	الفرع (اختياري)
+Buyer Name On E-Invoice	اسم المشتري في الفاتورة الإلكترونية
+Charge Accounts	حسابات الرسوم
+Charges Sent As Document Charges	رسوم تُرسل كرسوم على مستوى الفاتورة
+Check Invoices Before Sending	فحص الفواتير قبل الإرسال
+Checks the XML against ZATCA's main business rules before it is signed and sent	يفحص ملف XML وفق قواعد الهيئة الرئيسية قبل التوقيع والإرسال
+Compliance check passed: {0}	نجح فحص الامتثال: {0}
+Contract Reference	مرجع العقد
+Cost Center (optional)	مركز التكلفة (اختياري)
+Credit notes for invoices outside ERPNext are not enabled in Fatoora Settings	إشعارات الدائن لفواتير خارج النظام غير مفعّلة في إعدادات فاتورة
+Customer Name (Arabic)	اسم العميل (عربي)
+Data quality	جودة البيانات
+Discounts On The E-Invoice	الخصومات في الفاتورة الإلكترونية
+Done. Certificate renewed until {0}. The invoice counter and chain continue.	تم. جُددت الشهادة حتى {0}. يستمر عداد الفواتير والسلسلة.
+Duplicate UUIDs	معرّفات UUID مكررة
+Enter the 6-digit OTP from the Fatoora portal (Renew existing solution unit).	أدخل رمز التحقق المكون من 6 أرقام من بوابة فاتورة (تجديد وحدة حل قائمة).
+Exemption Reason	سبب الإعفاء
+Export	تصدير
+Export Invoice	فاتورة تصدير
+Fatoora Billing Reference	مرجع فاتورة أصلية
+Fatoora Charge Account	حساب رسوم فاتورة
+Fatoora Prepayment Adjustment	تسوية دفعة مقدمة
+Invoice Discount Reason (ZATCA)	سبب خصم الفاتورة (الهيئة)
+Invoice kinds (type and KSA-2 code)	أنواع الفواتير (النوع ورمز KSA-2)
+Invoices of this branch use this device	فواتير هذا الفرع تستخدم هذا الجهاز
+Invoices of this cost center use this device	فواتير مركز التكلفة هذا تستخدم هذا الجهاز
+Invoices with local validation warnings	فواتير بها تحذيرات من الفحص المحلي
+Issue Date	تاريخ الإصدار
+Issue Time	وقت الإصدار
+Item used on advance (386) invoices and, with a negative quantity, to deduct the advance on the final invoice	صنف يُستخدم في فواتير الدفعات المقدمة (386)، وبكمية سالبة لخصم الدفعة في الفاتورة النهائية
+Local Validation Warnings	تحذيرات الفحص المحلي
+Net Price	السعر الصافي
+Nominal	اعتباري
+Nominal Supply	توريد اعتباري
+Off	إيقاف
+On fatoora.zatca.gov.sa choose Renew Existing Solution Unit, generate an OTP and paste it here. The invoice counter and chain continue unchanged.	في fatoora.zatca.gov.sa اختر تجديد وحدة حل قائمة، وأنشئ رمز تحقق والصقه هنا. يستمر عداد الفواتير والسلسلة دون تغيير.
+Only an active device can renew its certificate. Use 'Connect to ZATCA' instead.	يمكن تجديد الشهادة للجهاز النشط فقط. استخدم "الربط مع الهيئة" بدلاً من ذلك.
+Or Invoice No. Outside ERPNext	أو رقم فاتورة خارج النظام
+Original Invoice	الفاتورة الأصلية
+Original Invoice Date	تاريخ الفاتورة الأصلية
+Original Invoices (credit / debit notes)	الفواتير الأصلية (إشعارات الدائن / المدين)
+Prepayment Deducted	الدفعة المقدمة المخصومة
+Prepayment Invoice	فاتورة دفعة مقدمة
+Printed VAT matches the e-invoice VAT on every invoice.	الضريبة المطبوعة تطابق ضريبة الفاتورة الإلكترونية في كل الفواتير.
+Production certificate renewed; valid until {0}	جُددت شهادة الإنتاج؛ صالحة حتى {0}
+Profit Margin Scheme (not sent to ZATCA)	نظام هامش الربح (لا تُرسل للهيئة)
+Profit margin - not sent	هامش الربح - لا تُرسل
+Profit margin scheme invoice: not sent to ZATCA	فاتورة نظام هامش الربح: لا تُرسل للهيئة
+Profit margin scheme invoices are not enabled in Fatoora Settings	فواتير نظام هامش الربح غير مفعّلة في إعدادات فاتورة
+RENEWAL FAILED (the current certificate stays in use): {0}	فشل التجديد (تبقى الشهادة الحالية مستخدمة): {0}
+Reason Code	رمز السبب
+Remaining Before This Invoice	المتبقي قبل هذه الفاتورة
+Renew	تجديد
+Renew Certificate	تجديد الشهادة
+Renew ZATCA certificate	تجديد شهادة الهيئة
+Renewal: generating a new private key and CSR	التجديد: إنشاء مفتاح خاص وطلب توقيع جديدين
+Renewing certificate	جارٍ تجديد الشهادة
+Requesting the renewed certificate with the OTP	طلب الشهادة المجددة برمز التحقق
+Row {0} of Original Invoices: choose an invoice or enter the number of an invoice outside ERPNext	السطر {0} من الفواتير الأصلية: اختر فاتورة أو أدخل رقم فاتورة خارج النظام
+Send In Batches	إرسال على دفعات
+Send On Submit	إرسال عند الترحيل
+Set the Advance Payment Item in Fatoora Settings before deducting advances	حدّد صنف الدفعة المقدمة في إعدادات فاتورة قبل خصم الدفعات
+Show Discounts	إظهار الخصومات
+Show Discounts sends item discounts as price discounts and the invoice discount as a document allowance with a reason	إظهار الخصومات يرسل خصم الصنف كخصم على السعر وخصم الفاتورة كخصم على مستوى المستند مع سبب
+Simplified (B2C) Invoices	الفواتير المبسطة
+Site	الموقع
+Summary	ملخصة
+Summary Invoice	فاتورة ملخصة
+Supply Date (if different)	تاريخ التوريد (إن اختلف)
+Supply End Date	تاريخ انتهاء التوريد
+Supply End Date cannot be before the Supply Date	لا يمكن أن يسبق تاريخ انتهاء التوريد تاريخ التوريد
+Tax row {0} ({1}) uses charge type '{2}'. ZATCA needs VAT as 'On Net Total', or 'On Previous Row Total' directly after standard-rated charge rows.	سطر الضريبة {0} ({1}) يستخدم نوع الاحتساب '{2}'. تتطلب الهيئة الضريبة "على صافي الإجمالي"، أو "على إجمالي السطر السابق" بعد أسطر الرسوم الخاضعة مباشرة.
+Tax-table rows on these accounts (freight, delivery, installation) are sent to ZATCA as document charges with their VAT category	أسطر الضرائب على هذه الحسابات (شحن، توصيل، تركيب) تُرسل للهيئة كرسوم على مستوى الفاتورة مع فئتها الضريبية
+The ZATCA certificate expires in {0} days.	تنتهي شهادة الهيئة خلال {0} يوماً.
+The ZATCA certificate has expired. Renew it now.	انتهت شهادة الهيئة. جدّدها الآن.
+The printed VAT differs from the VAT on the e-invoice. Usually row-wise tax rounding or a tax row that is not a VAT account.	الضريبة المطبوعة تختلف عن ضريبة الفاتورة الإلكترونية. السبب غالباً التقريب لكل سطر أو سطر ضريبة ليس على حساب ضريبة القيمة المضافة.
+Third party	طرف ثالث
+Third-party Invoice	فاتورة طرف ثالث
+This company has no ZATCA device, so advance payment invoices cannot be used	لا يوجد جهاز للهيئة لهذه الشركة، لذا لا يمكن استخدام فواتير الدفعات المقدمة
+This export invoice charges VAT. Exports are normally zero rated (VATEX-SA-32 goods, VATEX-SA-33 services).	فاتورة التصدير هذه تحتسب ضريبة. الصادرات عادةً خاضعة لنسبة صفر (VATEX-SA-32 للسلع، VATEX-SA-33 للخدمات).
+This invoice would be rejected by ZATCA:	سترفض الهيئة هذه الفاتورة:
+Transaction Code (KSA-2)	رمز المعاملة (KSA-2)
+VAT %	نسبة الضريبة %
+VAT Category	الفئة الضريبية
+VAT Deducted	الضريبة المخصومة
+VAT Difference (ERPNext - ZATCA)	فرق الضريبة (النظام - الهيئة)
+VAT in ERPNext - VAT to ZATCA	ضريبة النظام - ضريبة الهيئة
+Warn Only	تحذير فقط
+ZATCA - advance deduction	الهيئة - خصم الدفعة المقدمة
+ZATCA - check the invoice	الهيئة - تحقق من الفاتورة
+ZATCA Invoice Kind	نوع فاتورة الهيئة
+ZATCA References	مراجع الهيئة
+ZATCA asks for compliance checks again; running them now	تطلب الهيئة فحوص الامتثال مجدداً؛ جارٍ تشغيلها الآن
+ZATCA does not accept invoices dated in the future. Change the posting date to today or earlier.	لا تقبل الهيئة فواتير بتاريخ مستقبلي. غيّر تاريخ الترحيل إلى اليوم أو قبله.
+ZATCA kind: {0}	نوع الهيئة: {0}
+{0} UUIDs are used by more than one ZATCA record	{0} من معرّفات UUID مستخدمة في أكثر من سجل
+{0} is not a submitted advance payment invoice	{0} ليست فاتورة دفعة مقدمة مرحّلة
+15%, 15% inclusive, zero rated exports, transport, medicines, metals, education, healthcare, military, exempt and out of scope	15%، و15% شاملة، والصادرات الخاضعة لنسبة صفر، والنقل، والأدوية، والمعادن، والتعليم، والصحة، والعسكرية، والمعفاة، وخارج النطاق
+Account {0} does not belong to {1}	الحساب {0} لا يتبع {1}
+Already there, unchanged	موجودة مسبقاً، دون تغيير
+Company {0} not found	الشركة {0} غير موجودة
+Create	إنشاء
+Create KSA Tax Templates	إنشاء قوالب الضريبة السعودية
+Created	تم الإنشاء
+Creating tax templates	جارٍ إنشاء قوالب الضريبة
+Customers with Tax Category 'KSA Export' get the zero-rated export template automatically	العملاء ذوو الفئة الضريبية 'KSA Export' يحصلون على قالب التصدير بنسبة صفر تلقائياً
+Customers with Tax Category '{0}' now get the export template automatically	العملاء ذوو الفئة الضريبية '{0}' يحصلون الآن على قالب التصدير تلقائياً
+Export tax rule	قاعدة ضريبة التصدير
+Fill ZATCA fields on existing templates	تعبئة حقول الهيئة في القوالب الموجودة
+For items always taxed one way: 15%, medicines, metals, military goods, means of transport, exempt, out of scope	للأصناف ذات المعاملة الضريبية الثابتة: 15%، الأدوية، المعادن، السلع العسكرية، وسائل النقل، المعفاة، خارج النطاق
+Input VAT	ضريبة المدخلات
+Input VAT 15%, 15% inclusive, reverse charge for imported services, zero rated, exempt, out of scope	ضريبة المدخلات 15%، و15% شاملة، والاحتساب العكسي للخدمات المستوردة، ونسبة صفر، والمعفاة، وخارج النطاق
+Input VAT Account (purchases)	حساب ضريبة المدخلات (المشتريات)
+Input VAT {0}%	ضريبة المدخلات {0}%
+Item Tax Templates (9)	قوالب ضريبة الأصناف (9)
+KSA tax templates	قوالب الضريبة السعودية
+Leave empty to use the existing account or create {0}	اتركه فارغاً لاستخدام الحساب الموجود أو إنشاء {0}
+No 'Duties and Taxes' account group found for {0}. Choose the VAT accounts instead.	لم يُعثر على مجموعة حسابات "الرسوم والضرائب" لـ {0}. اختر حسابات الضريبة بدلاً من ذلك.
+Output VAT	ضريبة المخرجات
+Output VAT Account (sales)	حساب ضريبة المخرجات (المبيعات)
+Output VAT {0}% (reverse charge)	ضريبة المخرجات {0}% (احتساب عكسي)
+Output and input VAT need separate accounts so the VAT return can tell them apart	تحتاج ضريبة المخرجات والمدخلات إلى حسابين منفصلين ليميّز الإقرار الضريبي بينهما
+Purchase Taxes and Charges Templates (6)	قوالب ضرائب ورسوم المشتريات (6)
+Sales Taxes and Charges Templates (15)	قوالب ضرائب ورسوم المبيعات (15)
+Templates that already exist with the same name are kept; only empty ZATCA fields are filled	تُحفظ القوالب الموجودة بنفس الاسم؛ وتُعبأ حقول الهيئة الفارغة فقط
+Updated (ZATCA fields filled)	محدّثة (عُبئت حقول الهيئة)
+VAT accounts	حسابات الضريبة
+VAT {0}%	ضريبة القيمة المضافة {0}%
+created	تم الإنشاء
+{0} added to the VAT accounts in Fatoora Settings	أُضيف {0} إلى حسابات الضريبة في إعدادات فاتورة
+, due {0}	، تستحق في {0}
+0% purchases with no ZATCA category - fix the tax template or item	مشتريات بنسبة 0% بدون فئة ضريبية - صحّح قالب الضريبة أو الصنف
+0% sales with no ZATCA category - fix the tax template or item	مبيعات بنسبة 0% بدون فئة ضريبية - صحّح قالب الضريبة أو الصنف
+A reverse charge purchase cannot be self-billed. Self-billing is for VAT-registered suppliers in the Kingdom.	لا يمكن أن تكون مشتريات الاحتساب العكسي فوترة ذاتية. الفوترة الذاتية للموردين المسجلين في ضريبة القيمة المضافة داخل المملكة.
+A self-billed credit note must reference the original self-billed invoice (Return Against)	يجب أن يشير إشعار الدائن ذو الفوترة الذاتية إلى الفاتورة الأصلية (مرتجع مقابل)
+A self-billed invoice needs a ZATCA device for {0}	تحتاج فاتورة الفوترة الذاتية إلى جهاز هيئة لـ {0}
+A self-billed invoice needs the supplier's {0}. Complete the supplier and its address.	تحتاج فاتورة الفوترة الذاتية إلى {0} للمورد. أكمل بيانات المورد وعنوانه.
+Adjustment (SAR)	التعديلات (ريال)
+Amount (SAR)	المبلغ (ريال)
+Amount Due Now	المبلغ المستحق الآن
+An invoice from the customs authority cannot be self-billed	لا يمكن أن تكون فاتورة الجمارك فوترة ذاتية
+Another device for the same {0} has no cashiers listed. List the cashiers on each device so every invoice goes to the right one.	جهاز آخر لنفس {0} بدون كاشيرات. حدّد الكاشيرات في كل جهاز لتذهب كل فاتورة إلى الجهاز الصحيح.
+Box	الخانة
+Box 1 VAT includes reverse charge VAT	ضريبة الخانة 1 تشمل ضريبة الاحتساب العكسي
+Box 14 only accepts corrections between SAR -5,000 and 5,000. Larger errors need a corrected return.	الخانة 14 تقبل تصحيحات بين -5,000 و5,000 ريال فقط. الأخطاء الأكبر تحتاج إقراراً معدلاً.
+Box 14: Corrections	الخانة 14: التصحيحات
+Box 15: Credit Carried Forward	الخانة 15: الرصيد المرحّل
+Cashiers (optional)	الكاشيرات (اختياري)
+Check against the ledger	المطابقة مع دفتر الأستاذ
+Commercial Registration No. (ZATCA)	رقم السجل التجاري (الهيئة)
+Credit Note Reason	سبب إشعار الدائن
+Currency	العملة
+Customer Retention Balance	رصيد ضمان العميل
+Customs Authority (import VAT, VAT return box 8)	هيئة الجمارك (ضريبة الاستيراد، الخانة 8)
+Days To Due	أيام حتى الاستحقاق
+Description	الوصف
+Difference (box 12 VAT - ledger)	الفرق (ضريبة الخانة 12 - الدفتر)
+Difference (box 6 VAT - ledger)	الفرق (ضريبة الخانة 6 - الدفتر)
+Due	مستحق
+Due Date	تاريخ الاستحقاق
+Fatoora Device User	كاشير جهاز فاتورة
+Fatoora Retention Account	حساب ضمان فاتورة
+Fatoora Self-Billed Invoice	فاتورة فوترة ذاتية
+Import VAT Paid At Customs	ضريبة استيراد مدفوعة في الجمارك
+Input	مدخلات
+Input VAT in the ledger	ضريبة المدخلات في الدفتر
+Invoice Total	إجمالي الفاتورة
+Invoices by box	الفواتير حسب الخانة
+Journal Entry	قيد يومية
+KSA VAT Return	إقرار ضريبة القيمة المضافة
+No ZATCA category	بدون فئة ضريبية
+No due date	بدون تاريخ استحقاق
+No input VAT accounts are listed in Fatoora Settings: purchase VAT is taken from every tax row that adds tax.	لا توجد حسابات ضريبة مدخلات في إعدادات فاتورة: تؤخذ ضريبة المشتريات من كل سطر يضيف ضريبة.
+No input VAT accounts listed for {0}. List them in Fatoora Settings (type Input) for the VAT return and self-billing.	لا توجد حسابات ضريبة مدخلات لـ {0}. أضفها في إعدادات فاتورة (النوع مدخلات) للإقرار الضريبي والفوترة الذاتية.
+Not due	غير مستحق
+Not in the return	خارج الإقرار
+Out of scope	خارج النطاق
+Out of scope purchases	مشتريات خارج النطاق
+Out of scope sales	مبيعات خارج النطاق
+Output	مخرجات
+Output VAT in the ledger	ضريبة المخرجات في الدفتر
+Output VAT: only tax rows on these accounts are sent to ZATCA as VAT (all 'On Net Total' rows when none). Input VAT: used by self-billed invoices and the VAT return.	ضريبة المخرجات: تُرسل أسطر هذه الحسابات فقط للهيئة كضريبة (كل أسطر "على صافي الإجمالي" إن لم توجد). ضريبة المدخلات: للفوترة الذاتية والإقرار الضريبي.
+Post A Journal Entry For Retention	ترحيل قيد يومية للضمان
+Project	المشروع
+Retention	ضمان محتجز
+Retention %	نسبة الضمان %
+Retention % must be between 0 and 100	يجب أن تكون نسبة الضمان بين 0 و100
+Retention (company currency)	الضمان (عملة الشركة)
+Retention Accounts Per Company	حسابات الضمان لكل شركة
+Retention Amount	مبلغ الضمان
+Retention Due Date	تاريخ استحقاق الضمان
+Retention Journal Entry	قيد الضمان
+Retention Receivable Account	حساب ضمانات مستحقة القبض
+Retention Register	سجل الضمانات المحتجزة
+Retention cannot be more than the invoice total	لا يمكن أن يتجاوز الضمان إجمالي الفاتورة
+Retention withheld by customers is moved from the customer's balance to this account when the invoice is submitted	يُنقل الضمان المحتجز من رصيد العميل إلى هذا الحساب عند ترحيل الفاتورة
+Retention withheld on {0}	ضمان محتجز على {0}
+Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason on the invoice or its tax template.	السطر {0}: الصنف {1} بنسبة 0%. اختر سبب الإعفاء في الفاتورة أو قالب الضريبة.
+Self-billed Invoice (we issue it for the supplier)	فاتورة فوترة ذاتية (نصدرها نيابة عن المورد)
+Self-billed e-invoice	فاتورة إلكترونية بالفوترة الذاتية
+Self-billed invoices need a Phase 2 device	تحتاج فواتير الفوترة الذاتية إلى جهاز المرحلة الثانية
+Self-billing Agreement (we issue this supplier's invoices)	اتفاقية فوترة ذاتية (نصدر فواتير هذا المورد)
+Set the Retention Receivable account for {0} in Fatoora Settings > Retention	حدّد حساب الضمانات مستحقة القبض لـ {0} في إعدادات فاتورة > الضمان
+Show Invoices	عرض الفواتير
+Supplier Name (Arabic)	اسم المورد (عربي)
+Supplier {0} has no self-billing agreement. Tick it on the Supplier first.	المورد {0} ليس لديه اتفاقية فوترة ذاتية. فعّلها في المورد أولاً.
+The Retention Receivable account must be in {0}	يجب أن يكون حساب الضمانات بعملة {0}
+User	المستخدم
+User {0} is already a cashier on device {1} for the same {2}	المستخدم {0} كاشير مسبقاً على الجهاز {1} لنفس {2}
+VAT Amount (SAR)	مبلغ الضريبة (ريال)
+VAT number (15 digits, starting and ending with 3)	الرقم الضريبي (15 رقماً يبدأ وينتهي بـ 3)
+VAT on purchases	الضريبة على المشتريات
+VAT on sales	الضريبة على المبيعات
+With several devices on one POS profile, list the users whose invoices this device signs	عند وجود عدة أجهزة لنفس ملف نقاط البيع، حدّد المستخدمين الذين يوقّع هذا الجهاز فواتيرهم
+ZATCA - supplier details missing	الهيئة - بيانات المورد ناقصة
+building number (4 digits)	رقم المبنى (4 أرقام)
+postal code (5 digits)	الرمز البريدي (5 أرقام)
+supplier name	اسم المورد
+{0} was not a self-billed invoice	{0} ليست فاتورة فوترة ذاتية

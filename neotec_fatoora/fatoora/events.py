@@ -1,4 +1,5 @@
-"""Sales Invoice / POS Invoice hooks: sign, clear (B2B) or report (B2C) with ZATCA."""
+"""Sales Invoice / POS Invoice hooks: sign, clear (B2B) or report (B2C) with ZATCA.
+Self-billed Purchase Invoices are cleared the same way, with the supplier as seller."""
 
 import base64
 import json
@@ -15,21 +16,30 @@ from .zatca.api_client import ZatcaClient, interpret, messages
 from .zatca.constants import INITIAL_PIH
 
 FINAL_OK = ("Cleared", "Cleared with Warnings", "Reported", "Reported with Warnings")
-SUBTYPE_LABEL = {"invoice": "Invoice", "credit": "Credit Note", "debit": "Debit Note"}
+SUBTYPE_LABEL = {"invoice": "Invoice", "credit": "Credit Note", "debit": "Debit Note", "prepayment": "Prepayment Invoice"}
 
 
 def _skip(doc) -> bool:
+	if doc.doctype == "Purchase Invoice" and not cint(doc.get("fatoora_self_billed")):
+		return True  # only self-billed purchase invoices are e-invoices
 	if doc.doctype == "Sales Invoice" and cint(doc.get("is_consolidated")):
 		return True  # POS invoices were already handled individually
+	if cint(doc.get("fatoora_pmm")):
+		doc.add_comment("Info", _("Profit margin scheme invoice: not sent to ZATCA"))
+		return True
 	return bool(frappe.flags.in_import or frappe.flags.in_migrate)
 
 
 def on_submit(doc, method=None):
 	if _skip(doc):
 		return
-	device = get_device(doc.company, doc.get("pos_profile"))
+	device = get_device(doc.company, doc.get("pos_profile"), doc.get("branch"), doc.get("cost_center"), doc.get("owner"))
 	if not device:
+		if doc.doctype == "Purchase Invoice":
+			frappe.throw(_("A self-billed invoice needs a ZATCA device for {0}").format(doc.company), title=_("ZATCA"))
 		return
+	if doc.doctype == "Purchase Invoice" and device.phase.startswith("Phase 1"):
+		frappe.throw(_("Self-billed invoices need a Phase 2 device"), title=_("ZATCA"))
 	if device.phase.startswith("Phase 1"):
 		_phase1(doc, device)
 	else:
@@ -71,17 +81,38 @@ def _phase2(doc, device):
 	icv = cint(icv) + 1
 	pih = pih or INITIAL_PIH
 
-	data = mapper.invoice_to_dict(doc, device, icv, pih)
+	data = mapper.to_dict(doc, device, icv, pih)
 	xml, totals = ubl.build_unsigned(data)
 	token, secret, key = device_credentials(device)
 	signed = signer.sign(xml, totals, data, key, token)
 
-	diff = abs(flt(totals["tax_inclusive"]) - abs(flt(doc.grand_total)))
+	# local business-rule validation before anything is recorded or sent
+	from .monitor import settings as fatoora_settings
+	from .zatca import rules
+
+	mode = fatoora_settings().get("local_validation") or "Block On Errors"
+	issues = [] if mode == "Off" else rules.validate(signed["xml"])
+	errors = [i for i in issues if i["level"] == "error"]
+	if errors and mode == "Block On Errors":
+		frappe.throw(
+			_("This invoice would be rejected by ZATCA:") + "<ul>" + "".join(
+				f"<li><b>{frappe.utils.escape_html(i['code'])}</b> {frappe.utils.escape_html(i['message'])}</li>" for i in errors[:15]) + "</ul>",
+			title=_("ZATCA - check the invoice"),
+		)
+	local_notes = "\n".join(f"{i['code']} {i['message']}" for i in issues)[:2000] or None
+
+	expected = abs(flt(doc.rounded_total)) if (flt(totals["rounding"]) and doc.get("rounded_total")) else abs(flt(doc.grand_total))
+	diff = abs(flt(totals["payable"]) - expected)
+	erp_vat = _erp_vat(doc) + float(sum(p["tax"] for p in totals["prepayments"]))
 	fi = _new_log(doc, device, status="Pending")
 	fi.update(
 		{
 			"invoice_kind": data["type"].title(),
 			"invoice_subtype": SUBTYPE_LABEL[data["subtype"]],
+			"transaction_code": ubl.transaction_code(data["type"], data.get("flags")),
+			"prepaid_amount": flt(totals["prepaid"]),
+			"vat_difference": flt(erp_vat - float(totals["tax_total"]), 2),
+			"local_warnings": local_notes,
 			"uuid": data["uuid"],
 			"icv": icv,
 			"pih": pih,
@@ -95,7 +126,7 @@ def _phase2(doc, device):
 	if data["type"] != "standard":
 		fi.report_deadline = add_to_date(fi.issued_on, hours=24)
 	if diff > 0.01:
-		fi.zatca_response = json.dumps({"note": f"ERPNext total {doc.grand_total} differs from ZATCA total {totals['tax_inclusive']} by {diff:.2f} (rounding / non 'On Net Total' charges)"})
+		fi.zatca_response = json.dumps({"note": f"ERPNext amount due {expected} differs from the ZATCA amount due {totals['payable']} by {diff:.2f} (rounding or tax rows not sent as VAT)"})
 	fi.insert(ignore_permissions=True)
 	frappe.db.set_value("Fatoora Device", device.name, {"icv": icv, "last_invoice_hash": signed["invoice_hash"]}, update_modified=False)
 	_set_invoice_fields(doc, status="Pending", qr=signed["qr"], log=fi.name, uuid=data["uuid"])
@@ -104,6 +135,8 @@ def _phase2(doc, device):
 
 	if not enabled():
 		return  # sending paused in Fatoora Settings: the invoice waits as Pending
+	if data["type"] != "standard" and (fatoora_settings().get("b2c_mode") or "") == "Send In Batches":
+		return  # picked up by the 10-minute job, well inside the 24-hour limit
 	if data["type"] == "standard":
 		status = send(fi.name, raise_on_fail=cint(device.block_on_clearance_failure))
 		if status not in FINAL_OK and cint(device.block_on_clearance_failure):
@@ -116,6 +149,17 @@ def _phase2(doc, device):
 		frappe.enqueue(
 			"neotec_fatoora.fatoora.events.send", queue="short", fatoora_invoice=fi.name, enqueue_after_commit=True
 		)
+
+
+def _erp_vat(doc) -> float:
+	"""VAT on the ERPNext invoice: VAT-account rows only (charge accounts excluded)."""
+	from .tax_setup import charge_account_set, is_vat_row, vat_accounts
+
+	if doc.doctype == "Purchase Invoice":
+		return mapper.purchase_vat(doc)
+	accs, charges = vat_accounts(doc.company), charge_account_set(doc.company)
+	return abs(flt(sum(flt(t.tax_amount_after_discount_amount if t.get("tax_amount_after_discount_amount") is not None else t.tax_amount)
+		for t in doc.get("taxes") or [] if is_vat_row(t, accs, charges)), 2))
 
 
 def _new_log(doc, device, status):

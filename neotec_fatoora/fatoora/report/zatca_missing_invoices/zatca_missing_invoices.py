@@ -12,13 +12,19 @@ def execute(filters=None):
 	f.from_date, f.to_date = getdate(f.from_date), getdate(f.to_date)
 	now = now_datetime()
 	data = []
-	for dt in ("Sales Invoice", "POS Invoice"):
+	for dt in ("Sales Invoice", "POS Invoice", "Purchase Invoice"):
 		if not frappe.db.exists("DocType", dt) or not frappe.get_meta(dt).has_field("fatoora_status"):
 			continue
 		extra = "and ifnull(si.is_consolidated, 0) = 0" if frappe.get_meta(dt).has_field("is_consolidated") else ""
+		if frappe.get_meta(dt).has_field("fatoora_pmm"):
+			extra += " and ifnull(si.fatoora_pmm, 0) = 0"
+		party = "si.customer"
+		if dt == "Purchase Invoice":
+			extra += " and ifnull(si.fatoora_self_billed, 0) = 1"
+			party = "si.supplier as customer"
 		comp = "and si.company = %(company)s" if f.company else ""
 		for r in frappe.db.sql(
-			f"""select si.name, si.company, si.posting_date, si.posting_time, si.customer, si.grand_total, si.base_total_taxes_and_charges vat,
+			f"""select si.name, si.company, si.posting_date, si.posting_time, {party}, si.grand_total, si.base_total_taxes_and_charges vat,
 				si.fatoora_status, si.fatoora_invoice, fi.invoice_kind, fi.attempts, fi.last_message, fi.report_deadline
 			from `tab{dt}` si left join `tabFatoora Invoice` fi on fi.name = si.fatoora_invoice
 			where si.docstatus = 1 and si.posting_date between %(from_date)s and %(to_date)s {comp} {extra}

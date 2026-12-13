@@ -14,7 +14,9 @@ def build(doctype: str, name: str) -> bytes:
 	xml = (fi.cleared_xml or fi.signed_xml or "").encode("utf-8")
 	if not xml:
 		frappe.throw(_("This invoice has no ZATCA XML yet"))
-	fmt = "Fatoora Tax Invoice" if frappe.db.exists("Print Format", "Fatoora Tax Invoice") and doctype == "Sales Invoice" else None
+	fmt = {"Sales Invoice": "Fatoora Tax Invoice", "Purchase Invoice": "Fatoora Self-Billed Invoice"}.get(doctype)
+	if fmt and not frappe.db.exists("Print Format", fmt):
+		fmt = None
 	pdf = frappe.get_print(doctype, name, print_format=fmt, as_pdf=True)
 	title = f"{_('Tax Invoice')} {name}"
 	return embed_xml(pdf, xml, f"{name}.xml", title)

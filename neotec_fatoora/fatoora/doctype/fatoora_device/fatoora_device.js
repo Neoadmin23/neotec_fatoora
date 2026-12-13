@@ -8,7 +8,7 @@ frappe.ui.form.on("Fatoora Device", {
 				frm.reload_doc();
 			} else if (d.progress === 100) {
 				frappe.hide_progress();
-				frappe.show_alert({ message: __("Connected to ZATCA"), indicator: "green" }, 7);
+				frappe.show_alert({ message: d.message || __("Connected to ZATCA"), indicator: "green" }, 7);
 				frm.reload_doc();
 			} else {
 				frappe.show_progress(__("Connecting to ZATCA"), d.progress || 0, 100, d.message);
@@ -31,6 +31,28 @@ frappe.ui.form.on("Fatoora Device", {
 		const colors = { Active: "green", Failed: "red", "Not Onboarded": "orange" };
 		frm.page.set_indicator(__(frm.doc.status), colors[frm.doc.status] || "blue");
 		if (frm.is_new() || !frm.doc.phase.startsWith("Phase 2")) return;
+
+		if (frm.doc.status === "Active" && frm.doc.production_token) {
+			const days = frm.doc.certificate_expiry ? moment(frm.doc.certificate_expiry).diff(moment(), "days") : null;
+			if (days !== null && days <= 60)
+				frm.dashboard.set_headline_alert(days < 0 ? __("The ZATCA certificate has expired. Renew it now.") : __("The ZATCA certificate expires in {0} days.", [days]), days < 15 ? "red" : "orange");
+			frm.add_custom_button(__("Renew Certificate"), () => {
+				const d = new frappe.ui.Dialog({
+					title: __("Renew ZATCA certificate"),
+					fields: [
+						{ fieldtype: "HTML", options: `<p class="text-muted">${__("On fatoora.zatca.gov.sa choose Renew Existing Solution Unit, generate an OTP and paste it here. The invoice counter and chain continue unchanged.")}</p>` },
+						{ fieldname: "otp", fieldtype: "Data", label: "OTP", reqd: 1, default: frm.doc.environment === "Sandbox" ? "123345" : "" },
+					],
+					primary_action_label: __("Renew"),
+					primary_action(v) {
+						d.hide();
+						frappe.call({ method: "neotec_fatoora.fatoora.onboarding.start_renewal", args: { device: frm.doc.name, otp: v.otp } })
+							.then(() => frappe.show_progress(__("Renewing certificate"), 5, 100, __("Queued")));
+					},
+				});
+				d.show();
+			}, __("ZATCA"));
+		}
 
 		const label = frm.doc.status === "Active" ? __("Re-onboard (new OTP)") : __("Connect to ZATCA");
 		frm.add_custom_button(label, () => {

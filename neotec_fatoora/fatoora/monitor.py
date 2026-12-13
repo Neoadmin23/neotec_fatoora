@@ -293,6 +293,41 @@ def _tax_cache() -> dict:
 	return c
 
 
+def site_checks() -> dict:
+	"""Settings that make ZATCA data differ from ERPNext, and duplicated invoice identifiers."""
+	issues, level = [], "Healthy"
+	meta = frappe.get_meta("Accounts Settings")
+	for f in ("round_row_wise_tax", "round_row_wise_tax_amount"):
+		if meta.has_field(f) and cint(frappe.db.get_single_value("Accounts Settings", f)):
+			issues.append(_("Accounts Settings rounds tax row-wise. ZATCA rounds VAT once on the total, so printed VAT can differ from the e-invoice. Untick it."))
+			level = "Attention"
+			break
+	dups = duplicate_uuids()
+	if dups:
+		issues.append(_("{0} UUIDs are used by more than one ZATCA record").format(len(dups)))
+		level = "Critical"
+	s = settings()
+	from .tax_setup import input_vat_accounts
+
+	no_input = [c for c in frappe.get_all("Fatoora Device", pluck="company", distinct=True) if not input_vat_accounts(c)]
+	if no_input:
+		issues.append(_("No input VAT accounts listed for {0}. List them in Fatoora Settings (type Input) for the VAT return and self-billing.").format(", ".join(sorted(set(no_input)))))
+		level = "Attention" if level == "Healthy" else level
+	has_adv = frappe.get_meta("Sales Invoice").has_field("fatoora_is_prepayment") and frappe.db.exists(
+		"Sales Invoice", {"fatoora_is_prepayment": 1, "docstatus": 1})
+	if has_adv:
+		if not s.get("prepayment_item"):
+			issues.append(_("Advance payment invoices exist but no Advance Payment Item is set in Fatoora Settings"))
+			level = "Attention" if level == "Healthy" else level
+	return {"issues": issues, "level": level}
+
+
+def duplicate_uuids() -> list:
+	return frappe.db.sql(
+		"""select uuid, count(*) n, group_concat(name) names from `tabFatoora Invoice`
+		where ifnull(uuid, '') != '' group by uuid having count(*) > 1 limit 50""", as_dict=True)
+
+
 @frappe.whitelist()
 def health_check(notify: int = 1):
 	"""Hourly (and on demand): chain integrity, certificates, environment and deadlines per device."""
@@ -305,6 +340,9 @@ def health_check(notify: int = 1):
 			results.append(device_health(d, now))
 		except Exception:
 			frappe.log_error(title=f"ZATCA health check failed for {d.name}")
+	site = site_checks()
+	if site["issues"] and results:
+		results.append({"device": _("Site"), "level": site["level"], "issues": site["issues"], "chain_problems": [], "cert_days": None, "checked": str(now)})
 	order = {"Healthy": 0, "Attention": 1, "Critical": 2}
 	overall = max((r["level"] for r in results), key=lambda x: order[x], default="Healthy") if results else "Not Checked"
 	frappe.db.set_single_value("Fatoora Settings", {
@@ -457,8 +495,17 @@ def overview(company: str | None = None, from_date: str | None = None, to_date: 
 		if frappe.db.exists("Fatoora Device", {"company": c}):
 			tax_setup += [dict(x, company=c) for x in company_issues(c)]
 
+	vat_diff = frappe.get_all("Fatoora Invoice",
+		filters={"company": ["in", comps], "vat_difference": ["not between", [-0.01, 0.01]], "creation": [">=", f]},
+		fields=["name", "reference_doctype", "reference_name", "vat_difference", "vat_total", "status"], order_by="creation desc", limit=50)
+	local_warn = frappe.db.count("Fatoora Invoice", {"company": ["in", comps], "local_warnings": ["is", "set"], "creation": [">=", f]})
+	kinds = {r.k: r.n for r in frappe.db.sql(
+		f"select concat(ifnull(fi.invoice_subtype,''), ' ', ifnull(fi.transaction_code,'')) k, count(*) n from `tabFatoora Invoice` fi where {cond} group by k",
+		args, as_dict=True)}
+
 	s = settings()
 	return {
+		"vat_diff": vat_diff, "local_warnings": local_warn, "duplicates": duplicate_uuids(), "kinds": kinds,
 		"tax_setup": tax_setup,
 		"period": [str(f), str(t)], "companies": comps, "kpis": kpis, "trend": trend_out, "deadline": deadline, "b2b_open": b2b_open,
 		"errors": errors, "devices": devices, "missing": missing, "missing_count": missing_count, "reconciliation": recon,
@@ -473,10 +520,16 @@ def _missing(comps, f, t, limit=50):
 	start = {r.company: r.c for r in frappe.db.sql(
 		"select company, min(creation) c from `tabFatoora Device` group by company", as_dict=True)}
 	rows, count = [], 0
-	for dt in ("Sales Invoice", "POS Invoice"):
+	for dt in ("Sales Invoice", "POS Invoice", "Purchase Invoice"):
 		if not frappe.db.exists("DocType", dt) or not frappe.get_meta(dt).has_field("fatoora_status"):
 			continue
 		extra = "and ifnull(si.is_consolidated, 0) = 0" if frappe.get_meta(dt).has_field("is_consolidated") else ""
+		if frappe.get_meta(dt).has_field("fatoora_pmm"):
+			extra += " and ifnull(si.fatoora_pmm, 0) = 0"
+		party = "si.customer"
+		if dt == "Purchase Invoice":
+			extra += " and ifnull(si.fatoora_self_billed, 0) = 1"
+			party = "si.supplier as customer"
 		for c in comps:
 			if c not in start:
 				continue
@@ -485,7 +538,7 @@ def _missing(comps, f, t, limit=50):
 			a = {"c": c, "f": f, "t": t, "s": start[c]}
 			count += cint(frappe.db.sql(f"select count(*) {q}", a)[0][0])
 			rows += frappe.db.sql(
-				f"select %(dt)s as doctype, si.name, si.company, si.posting_date, si.grand_total, si.customer {q} order by si.posting_date desc limit {limit}",
+				f"select %(dt)s as doctype, si.name, si.company, si.posting_date, si.grand_total, {party} {q} order by si.posting_date desc limit {limit}",
 				dict(a, dt=dt), as_dict=True)
 	return rows[:limit], count
 
@@ -498,6 +551,8 @@ def reconciliation(comps, f, t) -> list:
 			if not frappe.db.exists("DocType", dt):
 				continue
 			extra = "and ifnull(is_consolidated, 0) = 0" if frappe.get_meta(dt).has_field("is_consolidated") else ""
+			if frappe.get_meta(dt).has_field("fatoora_pmm"):
+				extra += " and ifnull(fatoora_pmm, 0) = 0"
 			v = frappe.db.sql(
 				f"select count(*), sum(base_total_taxes_and_charges) from `tab{dt}` where docstatus = 1 and company = %s and posting_date between %s and %s {extra}",
 				(c, f, t))[0]

@@ -23,6 +23,8 @@ def execute(filters=None):
 		if not frappe.db.exists("DocType", dt):
 			continue
 		extra = "and ifnull(is_consolidated, 0) = 0" if frappe.get_meta(dt).has_field("is_consolidated") else ""
+		if frappe.get_meta(dt).has_field("fatoora_pmm"):
+			extra += " and ifnull(fatoora_pmm, 0) = 0"
 		for r in frappe.db.sql(
 			f"""select {key} k, company c, count(*) n, sum(base_total_taxes_and_charges) vat from `tab{dt}`
 			where docstatus = 1 and posting_date between %(from_date)s and %(to_date)s {comp} {extra} group by k, c""", f, as_dict=True):

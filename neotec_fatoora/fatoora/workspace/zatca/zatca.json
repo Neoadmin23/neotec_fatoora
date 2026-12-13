@@ -146,7 +146,7 @@
    "label": "Reports",
    "hidden": 0,
    "is_query_report": 0,
-   "link_count": 4,
+   "link_count": 6,
    "onboard": 0
   },
   {
@@ -187,6 +187,28 @@
    "label": "ZATCA Missing Invoices",
    "link_type": "Report",
    "link_to": "ZATCA Missing Invoices",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "KSA VAT Return",
+   "link_type": "Report",
+   "link_to": "KSA VAT Return",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Retention Register",
+   "link_type": "Report",
+   "link_to": "Retention Register",
    "hidden": 0,
    "is_query_report": 1,
    "link_count": 0,

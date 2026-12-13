@@ -24,11 +24,33 @@ class FatooraDevice(Document):
 			)
 			for o in others:
 				frappe.db.set_value("Fatoora Device", o, "is_default", 0)
+		self._check_shared_route()
 		if not self.is_new():
 			before = self.get_doc_before_save()
 			locked = ("vat_number", "environment", "invoice_types")
 			if before and before.status == "Active" and any(before.get(f) != self.get(f) for f in locked):
 				frappe.throw(_("VAT number, environment and invoice types are locked after onboarding. Create a new device instead."))
+
+	def _check_shared_route(self):
+		"""Several devices may share a POS profile, branch or cost center when cashiers tell them apart."""
+		mine = {r.user for r in (self.get("users") or [])}
+		for field in ("pos_profile", "branch", "cost_center"):
+			value = self.get(field)
+			if not value:
+				continue
+			others = frappe.get_all("Fatoora Device", filters={"company": self.company, field: value, "name": ["!=", self.name or ""]}, pluck="name")
+			if not others:
+				continue
+			theirs = {}
+			for r in frappe.get_all("Fatoora Device User", filters={"parent": ["in", others], "parenttype": "Fatoora Device"}, fields=["parent", "user"]):
+				theirs.setdefault(r.parent, set()).add(r.user)
+			for o in others:
+				clash = mine & theirs.get(o, set())
+				if clash:
+					frappe.throw(_("User {0} is already a cashier on device {1} for the same {2}").format(", ".join(sorted(clash)), o, _(self.meta.get_label(field))))
+			if not mine and any(not theirs.get(o) for o in others):
+				frappe.msgprint(_("Another device for the same {0} has no cashiers listed. List the cashiers on each device so every invoice goes to the right one.").format(
+					_(self.meta.get_label(field))), indicator="orange", alert=True)
 
 	def on_trash(self):
 		if self.status == "Active" and frappe.db.exists("Fatoora Invoice", {"device": self.name}):
