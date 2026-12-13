@@ -4,6 +4,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "0% VAT without a ZATCA exemption reason: invoices will ask for one"
+msgstr ""
+
 msgid "1100 = Standard + Simplified, 1000 = Standard (B2B) only, 0100 = Simplified (B2C) only"
 msgstr ""
 
@@ -115,6 +118,12 @@ msgstr ""
 msgid "Cash"
 msgstr ""
 
+msgid "Category is Standard but the VAT rate is 0%"
+msgstr ""
+
+msgid "Category is {0} but the VAT rate is {1}%"
+msgstr ""
+
 msgid "Certificate"
 msgstr ""
 
@@ -134,6 +143,9 @@ msgid "Checking invoice chain and devices…"
 msgstr ""
 
 msgid "Choose a period of one year or less"
+msgstr ""
+
+msgid "Choose the ZATCA exemption reason for {0}"
 msgstr ""
 
 msgid "City"
@@ -316,6 +328,12 @@ msgstr ""
 msgid "Every submitted invoice has a ZATCA record."
 msgstr ""
 
+msgid "Exempt (E)"
+msgstr ""
+
+msgid "Exemption reason {0} belongs to category {1}, not {2}"
+msgstr ""
+
 msgid "Expired"
 msgstr ""
 
@@ -356,6 +374,12 @@ msgid "Fatoora Tax Invoice"
 msgstr ""
 
 msgid "Fatoora User"
+msgstr ""
+
+msgid "Fatoora VAT Account"
+msgstr ""
+
+msgid "Filled on invoices automatically for 0% VAT lines"
 msgstr ""
 
 msgid "First Error / Warning"
@@ -490,6 +514,9 @@ msgstr ""
 msgid "Leave empty to use this device for all invoices of the company"
 msgstr ""
 
+msgid "Level"
+msgstr ""
+
 msgid "Log"
 msgstr ""
 
@@ -518,6 +545,15 @@ msgid "Network Error"
 msgstr ""
 
 msgid "Network errors"
+msgstr ""
+
+msgid "No VAT account row. Add a row for one of the VAT accounts in Fatoora Settings."
+msgstr ""
+
+msgid "No VAT accounts listed for {0} in Fatoora Settings: every 'On Net Total' tax row is treated as VAT"
+msgstr ""
+
+msgid "No VAT row and no ZATCA category"
 msgstr ""
 
 msgid "No ZATCA device yet. Create a Fatoora Device for each company or branch."
@@ -568,6 +604,9 @@ msgstr ""
 msgid "Only Needing Attention"
 msgstr ""
 
+msgid "Only tax rows on these accounts are sent to ZATCA as VAT. Leave empty to treat every 'On Net Total' row as VAT."
+msgstr ""
+
 msgid "Operation"
 msgstr ""
 
@@ -575,6 +614,9 @@ msgid "Other"
 msgstr ""
 
 msgid "Other ZATCA Apps On This Site"
+msgstr ""
+
+msgid "Out of scope (O)"
 msgstr ""
 
 msgid "PDF/A-3 with XML"
@@ -724,7 +766,16 @@ msgstr ""
 msgid "Result"
 msgstr ""
 
+msgid "Row {0}: account {1} does not belong to {2}"
+msgstr ""
+
+msgid "Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason (VATEX code) on the invoice, or set it on the tax template."
+msgstr ""
+
 msgid "Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason (VATEX code) on the invoice."
+msgstr ""
+
+msgid "Row {0}: {1} is listed twice"
 msgstr ""
 
 msgid "Run Health Check"
@@ -802,6 +853,15 @@ msgstr ""
 msgid "Standard"
 msgstr ""
 
+msgid "Standard (S)"
+msgstr ""
+
+msgid "Standard 15%, or zero rated / exempt / out of scope with a reason"
+msgstr ""
+
+msgid "Standard-rated templates must not have an exemption reason"
+msgstr ""
+
 msgid "Status"
 msgstr ""
 
@@ -812,6 +872,21 @@ msgid "Submitted invoices with no ZATCA record"
 msgstr ""
 
 msgid "Tax Invoice"
+msgstr ""
+
+msgid "Tax row {0} ({1}) is not a VAT account, so it is not sent to ZATCA as VAT. The ZATCA total will differ from the invoice total."
+msgstr ""
+
+msgid "Tax row {0} ({1}) uses charge type '{2}'. ZATCA needs VAT as 'On Net Total'. Fix the tax template or the row."
+msgstr ""
+
+msgid "Tax templates"
+msgstr ""
+
+msgid "Tax templates are set up correctly for ZATCA."
+msgstr ""
+
+msgid "Template"
 msgstr ""
 
 msgid "These invoices are in the ZATCA chain. If they reached ZATCA, issue a credit note."
@@ -877,6 +952,15 @@ msgstr ""
 msgid "VAT Accepted"
 msgstr ""
 
+msgid "VAT Account"
+msgstr ""
+
+msgid "VAT Accounts"
+msgstr ""
+
+msgid "VAT Accounts Per Company"
+msgstr ""
+
 msgid "VAT Exemption Reason (for 0% lines)"
 msgstr ""
 
@@ -905,6 +989,12 @@ msgid "VAT number or other ID (Customer > ZATCA ID)"
 msgstr ""
 
 msgid "VAT number, environment and invoice types are locked after onboarding. Create a new device instead."
+msgstr ""
+
+msgid "VAT rate is {0}%. The KSA standard rate is 15%."
+msgstr ""
+
+msgid "VAT row {0} uses charge type '{1}'. ZATCA needs 'On Net Total'."
 msgstr ""
 
 msgid "VAT: ERPNext vs ZATCA"
@@ -961,6 +1051,9 @@ msgstr ""
 msgid "ZATCA Error Analysis"
 msgstr ""
 
+msgid "ZATCA Exemption Reason"
+msgstr ""
+
 msgid "ZATCA Invoice Type"
 msgstr ""
 
@@ -989,6 +1082,9 @@ msgid "ZATCA Response"
 msgstr ""
 
 msgid "ZATCA Status"
+msgstr ""
+
+msgid "ZATCA Tax Category"
 msgstr ""
 
 msgid "ZATCA UUID"
@@ -1030,7 +1126,13 @@ msgstr ""
 msgid "ZATCA status"
 msgstr ""
 
+msgid "ZATCA tax setup"
+msgstr ""
+
 msgid "ZATCA: {0}"
+msgstr ""
+
+msgid "Zero rated (Z)"
 msgstr ""
 
 msgid "building number"
@@ -1072,6 +1174,9 @@ msgstr ""
 msgid "{0} is installed on this site and already includes ZATCA e-invoicing. Use it instead of Neotec Fatoora."
 msgstr ""
 
+msgid "{0} is not a ZATCA exemption reason"
+msgstr ""
+
 msgid "{0} is not a valid email address"
 msgstr ""
 
@@ -1079,6 +1184,12 @@ msgid "{0} rejected in 7 days"
 msgstr ""
 
 msgid "{0} simplified invoices passed the 24-hour reporting deadline"
+msgstr ""
+
+msgid "{0} tax template problems would send wrong VAT to ZATCA (see Tax templates on the monitor)"
+msgstr ""
+
+msgid "{0} tax template warnings"
 msgstr ""
 
 msgid "{} Rejected"

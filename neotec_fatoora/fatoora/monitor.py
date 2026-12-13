@@ -267,11 +267,30 @@ def device_health(d, now=None) -> dict:
 	if d.cr_expiry and (getdate(d.cr_expiry) - getdate(now)).days <= 30:
 		issues.append(_("Commercial Registration expires on {0}").format(d.cr_expiry))
 		level = "Attention" if level == "Healthy" else level
+	from .tax_setup import company_issues
+
+	tax = _tax_cache().get(d.company)
+	if tax is None:
+		tax = _tax_cache()[d.company] = company_issues(d.company)
+	tax_errors = [t for t in tax if t["level"] == "error"]
+	if tax_errors:
+		issues.append(_("{0} tax template problems would send wrong VAT to ZATCA (see Tax templates on the monitor)").format(len(tax_errors)))
+		level = "Critical"
+	elif tax:
+		issues.append(_("{0} tax template warnings").format(len(tax)))
+		level = "Attention" if level == "Healthy" else level
 	overdue = frappe.db.count("Fatoora Invoice", {"device": d.name, "status": ["in", ["Pending", "Failed"]], "report_deadline": ["<", now]})
 	if overdue:
 		issues.append(_("{0} simplified invoices passed the 24-hour reporting deadline").format(overdue))
 		level = "Critical"
 	return {"device": d.name, "level": level, "issues": issues, "chain_problems": problems[:20], "cert_days": cert_days, "checked": str(now)}
+
+
+def _tax_cache() -> dict:
+	c = getattr(frappe.local, "fatoora_tax_issues", None)
+	if c is None:
+		c = frappe.local.fatoora_tax_issues = {}
+	return c
 
 
 @frappe.whitelist()
@@ -431,8 +450,16 @@ def overview(company: str | None = None, from_date: str | None = None, to_date: 
 		fields=["name", "reference_doctype", "reference_name", "status", "invoice_kind", "invoice_subtype", "grand_total", "vat_total",
 			"modified", "attempts", "response_ms", "last_message"], order_by="modified desc", limit=15)
 
+	from .tax_setup import company_issues
+
+	tax_setup = []
+	for c in comps:
+		if frappe.db.exists("Fatoora Device", {"company": c}):
+			tax_setup += [dict(x, company=c) for x in company_issues(c)]
+
 	s = settings()
 	return {
+		"tax_setup": tax_setup,
 		"period": [str(f), str(t)], "companies": comps, "kpis": kpis, "trend": trend_out, "deadline": deadline, "b2b_open": b2b_open,
 		"errors": errors, "devices": devices, "missing": missing, "missing_count": missing_count, "reconciliation": recon,
 		"cancelled": cancelled, "api": api, "recent": recent,

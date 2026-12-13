@@ -10,7 +10,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(ROOT, "neotec_fatoora")
-CORE = {"Company", "POS Profile", "DocType", "User", "UOM", "Customer", "Address", "Sales Invoice", "POS Invoice", "Role", "Module Def"}
+CORE = {"Company", "POS Profile", "DocType", "User", "UOM", "Customer", "Address", "Sales Invoice", "POS Invoice", "Role", "Module Def", "Account"}
 errors = []
 
 

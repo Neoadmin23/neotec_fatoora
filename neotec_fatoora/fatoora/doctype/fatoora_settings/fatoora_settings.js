@@ -1,4 +1,10 @@
 frappe.ui.form.on("Fatoora Settings", {
+	setup(frm) {
+		frm.set_query("account", "vat_accounts", (doc, cdt, cdn) => {
+			const row = locals[cdt][cdn];
+			return { filters: { company: row.company, account_type: "Tax", is_group: 0 } };
+		});
+	},
 	refresh(frm) {
 		const c = { Healthy: "green", Attention: "orange", Critical: "red" }[frm.doc.health_status] || "gray";
 		frm.page.set_indicator(__(frm.doc.health_status || "Not Checked"), c);

@@ -13,11 +13,15 @@ after_install = "neotec_fatoora.install.after_install"
 after_migrate = "neotec_fatoora.install.after_migrate"
 
 doc_events = {
+	"Sales Taxes and Charges Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_template"},
+	"Item Tax Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_template"},
 	"Sales Invoice": {
+		"validate": "neotec_fatoora.fatoora.tax_setup.validate_invoice",
 		"on_submit": "neotec_fatoora.fatoora.events.on_submit",
 		"before_cancel": "neotec_fatoora.fatoora.events.before_cancel",
 	},
 	"POS Invoice": {
+		"validate": "neotec_fatoora.fatoora.tax_setup.validate_invoice",
 		"on_submit": "neotec_fatoora.fatoora.events.on_submit",
 		"before_cancel": "neotec_fatoora.fatoora.events.before_cancel",
 	},

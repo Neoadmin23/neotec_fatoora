@@ -81,6 +81,8 @@ def ensure_fatoora_fields():
 			{"fieldname": "fatoora_building_no", "fieldtype": "Data", "label": "Building No (ZATCA)", "insert_after": "address_line2", "length": 4},
 			{"fieldname": "fatoora_district", "fieldtype": "Data", "label": "District (ZATCA)", "insert_after": "fatoora_building_no"},
 		],
+		"Sales Taxes and Charges Template": _template_fields("tax_category"),
+		"Item Tax Template": _template_fields("company"),
 		"Customer": [
 			{"fieldname": "fatoora_id_scheme", "fieldtype": "Select", "label": "ZATCA Buyer ID Type", "options": "\nNAT\nIQA\nPAS\nCRN\nMOM\nMLS\n700\nSAG\nGCC\nTIN\nOTH", "insert_after": "tax_id"},
 			{"fieldname": "fatoora_id_number", "fieldtype": "Data", "label": "ZATCA Buyer ID Number", "insert_after": "fatoora_id_scheme"},
@@ -104,3 +106,16 @@ def ensure_fatoora_fields():
 	ensure_saudi_uoms()
 
 
+
+
+def _template_fields(after):
+	from neotec_fatoora.fatoora.tax_setup import CATEGORY_OPTIONS
+
+	return [
+		{"fieldname": "fatoora_section", "fieldtype": "Section Break", "label": "ZATCA", "insert_after": after, "collapsible": 1},
+		{"fieldname": "fatoora_tax_category", "fieldtype": "Select", "label": "ZATCA Tax Category", "options": CATEGORY_OPTIONS,
+			"insert_after": "fatoora_section", "description": "Standard 15%, or zero rated / exempt / out of scope with a reason"},
+		{"fieldname": "fatoora_exemption_code", "fieldtype": "Select", "label": "ZATCA Exemption Reason", "options": VATEX_OPTIONS,
+			"insert_after": "fatoora_tax_category", "depends_on": "eval:doc.fatoora_tax_category && doc.fatoora_tax_category.indexOf('(S)') < 0",
+			"description": "Filled on invoices automatically for 0% VAT lines"},
+	]

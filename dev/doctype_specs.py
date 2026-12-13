@@ -152,6 +152,9 @@ SPECS = [
 			F("enabled", "Check", "Send Invoices To ZATCA", default="1",
 				description="Untick to pause all ZATCA submissions on this site (invoices still get Phase 1 QR codes if a Phase 1 device exists)"),
 			F("other_zatca_apps", "Small Text", "Other ZATCA Apps On This Site", read_only=1),
+			S("VAT Accounts"),
+			F("vat_accounts", "Table", "VAT Accounts Per Company", "Fatoora VAT Account",
+				description="Only tax rows on these accounts are sent to ZATCA as VAT. Leave empty to treat every 'On Net Total' row as VAT."),
 			S("Alerts"),
 			F("alert_after_hours", "Int", "Alert When Not Accepted After (hours)", default="6"),
 			F("notify_on_rejection", "Check", "Alert Immediately On Rejection", default="1"),
@@ -172,6 +175,11 @@ SPECS = [
 			F("health_summary", "Long Text", "Health Summary", read_only=1),
 		],
 	),
+	dict(name="Fatoora VAT Account", module="Fatoora", istable=1, permissions=[],
+		fields=[
+			F("company", "Link", "Company", "Company", reqd=1, in_list_view=1),
+			F("account", "Link", "VAT Account", "Account", reqd=1, in_list_view=1),
+		]),
 	dict(
 		name="Fatoora API Log", module="Fatoora", autoname="hash", title_field="operation",
 		search_fields="reference_name,result",

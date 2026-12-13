@@ -74,11 +74,10 @@ def detect_kind(doc, device) -> str:
 
 
 def _rates(doc):
-	base = {}
-	for t in doc.get("taxes") or []:
-		if t.charge_type == "On Net Total":
-			base[t.account_head] = base.get(t.account_head, 0) + flt(t.rate)
-	return base
+	"""VAT rate per tax account; only accounts listed as VAT in Fatoora Settings (all when none listed)."""
+	from .tax_setup import vat_base_rates
+
+	return vat_base_rates(doc)
 
 
 def _payment_means(doc) -> str:
@@ -99,7 +98,8 @@ def invoice_to_dict(doc, device, icv: int, pih: str) -> dict:
 	kind = detect_kind(doc, device)
 	subtype = "credit" if doc.get("is_return") else ("debit" if doc.get("is_debit_note") else "invoice")
 	base_rates = _rates(doc)
-	exemption = doc.get("fatoora_exemption_code") or ""
+	from .tax_setup import exemption_for
+
 	lines = []
 	for i, it in enumerate(doc.items, start=1):
 		rates = dict(base_rates)
@@ -122,9 +122,10 @@ def invoice_to_dict(doc, device, icv: int, pih: str) -> dict:
 		if pct > 0:
 			line.update(tax_category="S", tax_percent=pct)
 		else:
+			exemption = exemption_for(doc, it)
 			if not exemption:
 				frappe.throw(
-					_("Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason (VATEX code) on the invoice.").format(i, it.item_code),
+					_("Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason (VATEX code) on the invoice, or set it on the tax template.").format(i, it.item_code),
 					title=_("ZATCA"),
 				)
 			cat, reason = VATEX.get(exemption, ("O", exemption))

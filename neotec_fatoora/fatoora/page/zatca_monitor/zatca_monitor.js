@@ -159,6 +159,15 @@ frappe.pages["zatca-monitor"].on_page_load = function (wrapper) {
 			<div class="muted small">${__("These invoices are in the ZATCA chain. If they reached ZATCA, issue a credit note.")}</div>` : empty("✅ " + __("None."))}</div></div>`;
 	}
 
+	function taxSec() {
+		const t = D.tax_setup || [];
+		const slug = (dt) => frappe.router.slug(dt);
+		return `<div class="zm-sec"><h5>🧾 ${__("Tax templates")}</h5>${t.length ? `<table><thead><tr><th>${__("Company")}</th><th>${__("Template")}</th><th>${__("Level")}</th><th>${__("Problem")}</th></tr></thead><tbody>
+			${t.map((x) => `<tr><td>${esc(x.company)}</td><td>${x.template ? `<a href="/app/${slug(x.doctype)}/${encodeURIComponent(x.template)}">${esc(x.template)}</a><div class="muted small">${__(x.doctype)}</div>` : `<a href="/app/fatoora-settings">${__("Fatoora Settings")}</a>`}</td>
+				<td>${x.level === "error" ? `<span class="indicator-pill red">${__("Error")}</span>` : `<span class="indicator-pill yellow">${__("Warning")}</span>`}</td><td>${esc(x.message)}</td></tr>`).join("")}</tbody></table>`
+			: empty("✅ " + __("Tax templates are set up correctly for ZATCA."))}</div>`;
+	}
+
 	function apiSec() {
 		const a = D.api;
 		const ops = Object.entries(a.by_operation || {}).map(([k, v]) => `${__(k)}: ${v}`).join(" · ");
@@ -180,7 +189,7 @@ frappe.pages["zatca-monitor"].on_page_load = function (wrapper) {
 
 	function render() {
 		$b.html(`${banners()}${kpis()}<div class="zm-sec"><h5>📈 ${__("Invoices per day")}</h5><div class="zm-chart"></div></div>
-			${deadlineSec()}${b2bSec()}${devicesSec()}${errorsSec()}${reconSec()}${missingSec()}${apiSec()}${recentSec()}`);
+			${deadlineSec()}${b2bSec()}${devicesSec()}${errorsSec()}${reconSec()}${taxSec()}${missingSec()}${apiSec()}${recentSec()}`);
 		const t = D.trend;
 		if (t.labels.length) {
 			chart = new frappe.Chart($b.find(".zm-chart")[0], {

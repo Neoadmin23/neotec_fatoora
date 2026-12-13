@@ -361,3 +361,41 @@ Rejected By ZATCA	مرفوضة من زاتكا
 {} Rejected	{} مرفوضة
 ZATCA E-Invoicing	الفوترة الإلكترونية (زاتكا)
 Setup	الإعداد
+0% VAT without a ZATCA exemption reason: invoices will ask for one	ضريبة 0% بدون سبب إعفاء لزاتكا: ستطلب الفواتير تحديده
+Category is Standard but the VAT rate is 0%	الفئة خاضعة للنسبة الأساسية لكن نسبة الضريبة 0%
+Category is {0} but the VAT rate is {1}%	الفئة {0} لكن نسبة الضريبة {1}%
+Choose the ZATCA exemption reason for {0}	اختر سبب الإعفاء لزاتكا لـ {0}
+Exemption reason {0} belongs to category {1}, not {2}	سبب الإعفاء {0} يتبع الفئة {1} وليس {2}
+Fatoora VAT Account	حساب ضريبة فاتورة
+Level	المستوى
+No VAT account row. Add a row for one of the VAT accounts in Fatoora Settings.	لا يوجد سطر لحساب ضريبة. أضف سطراً لأحد حسابات الضريبة المحددة في إعدادات فاتورة.
+No VAT accounts listed for {0} in Fatoora Settings: every 'On Net Total' tax row is treated as VAT	لا توجد حسابات ضريبة محددة لـ {0} في إعدادات فاتورة: يُعامل كل سطر ضريبة من نوع 'On Net Total' كضريبة قيمة مضافة
+No VAT row and no ZATCA category	لا يوجد سطر ضريبة ولا فئة لزاتكا
+Only tax rows on these accounts are sent to ZATCA as VAT. Leave empty to treat every 'On Net Total' row as VAT.	تُرسل إلى زاتكا كضريبة قيمة مضافة أسطر الضريبة على هذه الحسابات فقط. اتركه فارغاً لمعاملة كل سطر 'On Net Total' كضريبة.
+Row {0}: account {1} does not belong to {2}	السطر {0}: الحساب {1} لا يتبع {2}
+Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason (VATEX code) on the invoice, or set it on the tax template.	السطر {0}: الصنف {1} بنسبة ضريبة 0%. اختر سبب الإعفاء لزاتكا (رمز VATEX) في الفاتورة أو حدده في قالب الضريبة.
+Row {0}: {1} is listed twice	السطر {0}: {1} مكرر
+Standard-rated templates must not have an exemption reason	لا يجوز أن يكون لقالب النسبة الأساسية سبب إعفاء
+Tax row {0} ({1}) is not a VAT account, so it is not sent to ZATCA as VAT. The ZATCA total will differ from the invoice total.	سطر الضريبة {0} ({1}) ليس حساب ضريبة قيمة مضافة، لذلك لا يُرسل إلى زاتكا كضريبة. سيختلف إجمالي زاتكا عن إجمالي الفاتورة.
+Tax row {0} ({1}) uses charge type '{2}'. ZATCA needs VAT as 'On Net Total'. Fix the tax template or the row.	سطر الضريبة {0} ({1}) من نوع '{2}'. تتطلب زاتكا أن تكون الضريبة من نوع 'On Net Total'. صحّح قالب الضريبة أو السطر.
+Tax templates	قوالب الضريبة
+Tax templates are set up correctly for ZATCA.	قوالب الضريبة مضبوطة بشكل صحيح لزاتكا.
+Template	القالب
+VAT Account	حساب الضريبة
+VAT Accounts	حسابات الضريبة
+VAT Accounts Per Company	حسابات الضريبة لكل شركة
+VAT rate is {0}%. The KSA standard rate is 15%.	نسبة الضريبة {0}%. النسبة الأساسية في المملكة 15%.
+VAT row {0} uses charge type '{1}'. ZATCA needs 'On Net Total'.	سطر الضريبة {0} من نوع '{1}'. تتطلب زاتكا 'On Net Total'.
+ZATCA Exemption Reason	سبب الإعفاء لزاتكا
+ZATCA Tax Category	فئة الضريبة لزاتكا
+ZATCA tax setup	إعداد الضريبة لزاتكا
+{0} is not a ZATCA exemption reason	{0} ليس سبب إعفاء معتمد لدى زاتكا
+{0} tax template problems would send wrong VAT to ZATCA (see Tax templates on the monitor)	{0} مشكلات في قوالب الضريبة سترسل ضريبة خاطئة إلى زاتكا (راجع قوالب الضريبة في شاشة المراقبة)
+{0} tax template warnings	{0} تنبيهات في قوالب الضريبة
+ZATCA	زاتكا
+Standard 15%, or zero rated / exempt / out of scope with a reason	أساسية 15%، أو صفرية / معفاة / خارج النطاق مع ذكر السبب
+Filled on invoices automatically for 0% VAT lines	يُعبأ تلقائياً في الفواتير لأسطر الضريبة 0%
+Standard (S)	أساسية (S)
+Zero rated (Z)	صفرية (Z)
+Exempt (E)	معفاة (E)
+Out of scope (O)	خارج النطاق (O)

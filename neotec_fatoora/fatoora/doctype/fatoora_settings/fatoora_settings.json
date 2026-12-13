@@ -7,6 +7,8 @@
   "enabled",
   "other_zatca_apps",
   "section_break_1",
+  "vat_accounts",
+  "section_break_2",
   "alert_after_hours",
   "notify_on_rejection",
   "certificate_alert_days",
@@ -14,12 +16,12 @@
   "alert_recipients",
   "daily_digest",
   "digest_recipients",
-  "section_break_2",
+  "section_break_3",
   "log_api_calls",
   "api_log_retention_days",
   "column_break_2",
   "slow_call_seconds",
-  "section_break_3",
+  "section_break_4",
   "health_status",
   "last_health_check",
   "column_break_3",
@@ -42,6 +44,19 @@
   {
    "collapsible": 0,
    "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "VAT Accounts"
+  },
+  {
+   "description": "Only tax rows on these accounts are sent to ZATCA as VAT. Leave empty to treat every 'On Net Total' row as VAT.",
+   "fieldname": "vat_accounts",
+   "fieldtype": "Table",
+   "label": "VAT Accounts Per Company",
+   "options": "Fatoora VAT Account"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_2",
    "fieldtype": "Section Break",
    "label": "Alerts"
   },
@@ -87,7 +102,7 @@
   },
   {
    "collapsible": 0,
-   "fieldname": "section_break_2",
+   "fieldname": "section_break_3",
    "fieldtype": "Section Break",
    "label": "API Log"
   },
@@ -115,7 +130,7 @@
   },
   {
    "collapsible": 0,
-   "fieldname": "section_break_3",
+   "fieldname": "section_break_4",
    "fieldtype": "Section Break",
    "label": "Health"
   },

@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.0.0)
+# Neotec Fatoora (v1.1.0)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -14,6 +14,20 @@ The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) 
 - **Never lose an invoice**: invoices that cannot be sent wait and are retried (10, 10, 20, 40, then every 60 minutes,
   for 3 days); cleared or reported invoices cannot be cancelled; sending can be paused without breaking the chain.
 - **Phase 1**: QR code only, for companies not yet in a Phase 2 wave.
+
+## Tax templates and VAT accounts (v1.1)
+
+- **VAT accounts per company** (Fatoora Settings): only tax rows on these accounts are sent to ZATCA as VAT. With
+  none listed, every "On Net Total" row is VAT (v1.0 behaviour), and the health check reminds you to list them.
+- **Sales Taxes and Charges Template** and **Item Tax Template** get a ZATCA section: tax category (Standard,
+  Zero rated, Exempt, Out of scope) and the exemption reason (VATEX code). Saving checks the template: VAT rows must
+  be "On Net Total", the rate must fit the category (15% expected for Standard), and the reason must belong to the
+  category.
+- **Invoices**: the exemption reason comes from the line's Item Tax Template, then the invoice, then the invoice's
+  tax template, so zero-rated exports or medicines need no manual choice. Submitting is stopped if a VAT row uses a
+  charge type ZATCA cannot represent; non-VAT tax rows get a warning that the ZATCA total will differ.
+- **Monitor and health check**: a Tax templates section lists every template problem per company; errors make the
+  device Critical.
 
 ## Monitoring
 
@@ -39,7 +53,8 @@ The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) 
 1. Push this repository to GitHub, add it to your bench group, deploy, and install `neotec_fatoora` on the site.
 2. Roles: give **Fatoora Manager** to whoever owns ZATCA (setup, resend, alerts) and **Fatoora User** to anyone who
    should only watch the monitor.
-3. Fatoora Settings: alert emails, daily summary, API log retention.
+3. Fatoora Settings: VAT accounts per company, alert emails, daily summary, API log retention.
+   On each tax template set the ZATCA tax category (and the reason for 0% templates).
 4. Create a Fatoora Device, environment Simulation first, connect with the OTP, submit test invoices, then create a
    Production device.
 
@@ -56,5 +71,8 @@ invoices.
 
 ## Changelog
 
+- **1.1.0** Tax template link: VAT accounts per company, ZATCA category and exemption reason on Sales Taxes and
+  Charges Template and Item Tax Template, invoice checks on submit, tax template checks in the health check and the
+  monitor.
 - **1.0.0** First release: the ZATCA engine from Neotec SaaS Hub 1.2.1 as a standalone app, plus Fatoora Settings,
   Fatoora API Log, health checks, alerts, daily summary, ZATCA Monitor page, three new reports and the ZATCA workspace.

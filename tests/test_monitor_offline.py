@@ -77,3 +77,42 @@ except requests.ConnectionError:
     assert calls[-1][0] == "Clearance" and calls[-1][1] == 0 and "down" in calls[-1][4]
 requests.request = orig
 print("CLIENT OK")
+
+# tax templates
+from neotec_fatoora.fatoora.tax_setup import check_template, split_rows
+VAT = {"VAT 15% - DS"}
+std = [{"account": "VAT 15% - DS", "charge_type": "On Net Total", "rate": 15}]
+assert check_template("Standard (S)", None, std, VAT) == []
+assert check_template(None, None, std, set()) == []
+lv = lambda r: sorted(l for l, _ in r)
+assert lv(check_template("Standard (S)", None, [{"account": "VAT 15% - DS", "charge_type": "On Net Total", "rate": 5}], VAT)) == ["warning"]
+assert lv(check_template("Standard (S)", None, [{"account": "VAT 15% - DS", "charge_type": "Actual", "rate": 0}], VAT)) == ["error", "error"]
+zero = [{"account": "VAT 15% - DS", "charge_type": "On Net Total", "rate": 0}]
+assert check_template("Zero rated (Z)", "VATEX-SA-32", zero, VAT) == []
+assert lv(check_template("Zero rated (Z)", None, zero, VAT)) == ["error"]                 # reason missing
+assert lv(check_template("Zero rated (Z)", "VATEX-SA-29", zero, VAT)) == ["error"]        # exempt code on zero-rated
+assert lv(check_template("Exempt (E)", "VATEX-SA-29", std, VAT)) == ["error"]             # 15% on exempt
+assert lv(check_template(None, None, zero, VAT)) == ["warning"]                           # 0% with no reason
+assert lv(check_template("Standard (S)", None, [{"account": "Other - DS", "charge_type": "On Net Total", "rate": 15}], VAT)) == ["warning"]  # no VAT row
+assert check_template("Zero rated (Z)", "VATEX-SA-35", [{"account": "VAT 15% - DS", "charge_type": None, "rate": 0}], VAT, item_template=True) == []
+v, o = split_rows(std + [{"account": "Municipality - DS", "rate": 2}], VAT)
+assert len(v) == 1 and len(o) == 1 and split_rows(std, set()) == (std, [])
+print("TAX OK")
+
+# invoice-side: VAT rates only from VAT accounts; exemption reason fallbacks
+import types as _t
+from neotec_fatoora.fatoora import tax_setup as ts
+fr.local = _t.SimpleNamespace()
+fr.get_all = lambda dt, filters=None, pluck=None, **k: ["VAT 15% - DS"] if dt == "Fatoora VAT Account" else []
+CODES = {("Item Tax Template", "Zero Export"): "VATEX-SA-32", ("Sales Taxes and Charges Template", "KSA Exempt"): "VATEX-SA-29"}
+fr.get_cached_value = lambda dt, name, field: CODES.get((dt, name))
+class Row(dict):
+    __getattr__ = dict.get
+doc = Row(company="DS", taxes=[Row(charge_type="On Net Total", account_head="VAT 15% - DS", rate=15),
+                               Row(charge_type="On Net Total", account_head="Municipality - DS", rate=2),
+                               Row(charge_type="Actual", account_head="VAT 15% - DS", rate=0)])
+assert ts.vat_base_rates(doc) == {"VAT 15% - DS": 15}
+assert ts.exemption_for(Row(fatoora_exemption_code=None, taxes_and_charges="KSA Exempt"), Row(item_tax_template="Zero Export")) == "VATEX-SA-32"
+assert ts.exemption_for(Row(fatoora_exemption_code=None, taxes_and_charges="KSA Exempt"), Row()) == "VATEX-SA-29"
+assert ts.exemption_for(Row(fatoora_exemption_code="VATEX-SA-35", taxes_and_charges="KSA Exempt"), Row()) == "VATEX-SA-35"
+print("INVOICE TAX OK")
