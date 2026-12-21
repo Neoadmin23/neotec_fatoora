@@ -276,18 +276,21 @@
   {
    "fieldname": "signed_xml",
    "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
    "label": "Signed XML",
    "read_only": 1
   },
   {
    "fieldname": "cleared_xml",
    "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
    "label": "Cleared XML (from ZATCA)",
    "read_only": 1
   },
   {
    "fieldname": "zatca_response",
    "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
    "label": "ZATCA Response",
    "read_only": 1
   }

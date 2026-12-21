@@ -22,7 +22,24 @@ NS = {
 	"cac": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
 	"cbc": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
 }
-VAT_RE = re.compile(r"^3\d{13}3$")
+VAT_RE = re.compile(r"^3[0-9]{13}3$", re.ASCII)
+
+# Fixed formats of Saudi identifiers; other schemes must be letters and digits only
+ID_FORMATS = {
+	"NAT": (r"1[0-9]{9}", "national ID must be exactly 10 digits starting with 1"),
+	"IQA": (r"2[0-9]{9}", "Iqama must be exactly 10 digits starting with 2"),
+	"CRN": (r"[0-9]{10}", "commercial registration must be exactly 10 digits"),
+	"700": (r"7[0-9]{9}", "700 number must be exactly 10 digits starting with 7"),
+}
+
+
+def party_id_problem(scheme: str, value: str):
+	"""Why a party ID does not fit its scheme, or None (pure)."""
+	v = value or ""
+	fmt = ID_FORMATS.get((scheme or "").upper())
+	if fmt:
+		return None if re.fullmatch(fmt[0], v) else fmt[1]
+	return None if re.fullmatch(r"[A-Za-z0-9]+", v) else "letters and digits only, no spaces or symbols"
 EXEMPT_CODES = {
 	"E": {"VATEX-SA-29", "VATEX-SA-29-7", "VATEX-SA-30"},
 	"Z": {"VATEX-SA-32", "VATEX-SA-33", "VATEX-SA-34-1", "VATEX-SA-34-2", "VATEX-SA-34-3", "VATEX-SA-34-4",
@@ -86,7 +103,7 @@ def validate(xml, today: date | None = None) -> list:
 	except ValueError:
 		err("BR-KSA-04", f"Issue date '{issue}' is not a valid date")
 		issue_d = None
-	if not re.fullmatch(r"\d{2}:\d{2}:\d{2}", t("cbc:IssueTime")):
+	if not re.fullmatch(r"[0-9]{2}:[0-9]{2}:[0-9]{2}", t("cbc:IssueTime")):
 		err("BR-KSA-70", "Issue time must be HH:MM:SS")
 	supply, supply_end = t("cac:Delivery/cbc:ActualDeliveryDate"), t("cac:Delivery/cbc:LatestDeliveryDate")
 	if not simplified and type_code == "388" and not supply:
@@ -127,10 +144,18 @@ def validate(xml, today: date | None = None) -> list:
 			("cbc:CityName", "BR-KSA-09"), ("cbc:CitySubdivisionName", "BR-KSA-09")):
 		if not t(sp + tag):
 			err(code, f"Seller address is missing {tag.split(':')[1]}")
-	if t(sp + "cbc:BuildingNumber") and not re.fullmatch(r"\d{4}", t(sp + "cbc:BuildingNumber")):
+	if t(sp + "cbc:BuildingNumber") and not re.fullmatch(r"[0-9]{4}", t(sp + "cbc:BuildingNumber")):
 		err("BR-KSA-37", "Seller building number must be 4 digits")
-	if t(sp + "cbc:PostalZone") and not re.fullmatch(r"\d{5}", t(sp + "cbc:PostalZone")):
+	if t(sp + "cbc:PostalZone") and not re.fullmatch(r"[0-9]{5}", t(sp + "cbc:PostalZone")):
 		err("NF-POSTAL", "Seller postal code must be 5 digits")
+	if not re.fullmatch(r"[0-9]{4}", t(sp + "cbc:PlotIdentification") or ""):
+		err("NF-ADDITIONAL", "Seller additional number must be exactly 4 digits")
+	sid = t("cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID")
+	sid_scheme = (root.xpath("cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID/@schemeID", namespaces=NS) or [""])[0]
+	if not sid:
+		err("BR-KSA-08", "Seller ID (commercial registration or other ID) is missing")
+	elif party_id_problem(sid_scheme, sid):
+		err("BR-KSA-08", "Seller ID: " + party_id_problem(sid_scheme, sid))
 	if not t("cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"):
 		err("BR-06", "Seller name is missing")
 
@@ -138,6 +163,9 @@ def validate(xml, today: date | None = None) -> list:
 	buyer_vat = t(bp + "cac:PartyTaxScheme/cbc:CompanyID")
 	buyer_country = t(bp + "cac:PostalAddress/cac:Country/cbc:IdentificationCode") or ""
 	buyer_id = t(bp + "cac:PartyIdentification/cbc:ID")
+	bid_scheme = (root.xpath(bp + "cac:PartyIdentification/cbc:ID/@schemeID", namespaces=NS) or [""])[0]
+	if buyer_id and party_id_problem(bid_scheme, buyer_id):
+		err("BR-KSA-14", "Buyer ID: " + party_id_problem(bid_scheme, buyer_id))
 	if buyer_vat and buyer_country in ("", "SA") and not VAT_RE.match(buyer_vat):
 		err("BR-KSA-44", "Buyer VAT number must be 15 digits starting and ending with 3")
 	if not simplified:
@@ -150,10 +178,23 @@ def validate(xml, today: date | None = None) -> list:
 				if not t(bp + "cac:PostalAddress/" + tag):
 					err("NF-BUYER-ADDRESS", f"Buyer address in Saudi Arabia is missing {tag.split(':')[1]}")
 			bno = t(bp + "cac:PostalAddress/cbc:BuildingNumber")
-			if bno and not re.fullmatch(r"\d{4}", bno):
-				warn("BR-KSA-37", "Buyer building number should be 4 digits")
+			if bno and not re.fullmatch(r"[0-9]{4}", bno):
+				err("BR-KSA-37", "Buyer building number must be exactly 4 digits")
+			pz = t(bp + "cac:PostalAddress/cbc:PostalZone")
+			if pz and not re.fullmatch(r"[0-9]{5}", pz):
+				err("BR-KSA-67", "Buyer postal code must be exactly 5 digits")
+			if not re.fullmatch(r"[0-9]{4}", t(bp + "cac:PostalAddress/cbc:PlotIdentification") or ""):
+				err("NF-ADDITIONAL", "Buyer additional number must be exactly 4 digits")
 		elif not buyer_country:
 			err("BR-KSA-10", "Buyer country is missing")
+	elif buyer_country == "SA":
+		# simplified: no address is needed, but any address that is sent must be exact
+		pa = bp + "cac:PostalAddress/"
+		for tag, n, code, label in (("cbc:BuildingNumber", 4, "BR-KSA-37", "building number"), ("cbc:PlotIdentification", 4, "NF-ADDITIONAL", "additional number"),
+				("cbc:PostalZone", 5, "BR-KSA-67", "postal code")):
+			v = t(pa + tag)
+			if v and not re.fullmatch(f"[0-9]{{{n}}}", v):
+				err(code, f"Buyer {label} must be exactly {n} digits")
 		if export and buyer_country == "SA":
 			warn("NF-EXPORT-SA", "Export invoice with a buyer address in Saudi Arabia")
 	if simplified and summary and not t(bp + "cac:PartyLegalEntity/cbc:RegistrationName"):

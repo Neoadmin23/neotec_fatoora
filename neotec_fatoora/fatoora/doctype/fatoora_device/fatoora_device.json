@@ -205,7 +205,8 @@
   {
    "fieldname": "additional_no",
    "fieldtype": "Data",
-   "label": "Additional No"
+   "label": "Additional No (4 digits)",
+   "reqd": 1
   },
   {
    "fieldname": "district",
@@ -394,6 +395,7 @@
   {
    "fieldname": "onboarding_log",
    "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
    "label": "Log",
    "read_only": 1
   }

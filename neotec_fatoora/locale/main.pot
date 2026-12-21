@@ -22,7 +22,13 @@ msgstr ""
 msgid "15%, 15% inclusive, zero rated exports, transport, medicines, metals, education, healthcare, military, exempt and out of scope"
 msgstr ""
 
+msgid "700 number must be exactly 10 digits starting with 7"
+msgstr ""
+
 msgid "95% of calls faster than"
+msgstr ""
+
+msgid "A Saudi address needs the national address for ZATCA: {0}."
 msgstr ""
 
 msgid "A ZATCA credit or debit note must reference the original invoice. Set Return Against, or add it under Original Invoices."
@@ -47,6 +53,12 @@ msgid "A self-billed invoice needs a ZATCA device for {0}"
 msgstr ""
 
 msgid "A self-billed invoice needs the supplier's {0}. Complete the supplier and its address."
+msgstr ""
+
+msgid "A self-billing supplier needs its commercial registration (10 digits): ZATCA requires the seller's ID."
+msgstr ""
+
+msgid "A standard (B2B) invoice needs the customer's address"
 msgstr ""
 
 msgid "A summary invoice needs the Supply Date and the Supply End Date"
@@ -91,7 +103,22 @@ msgstr ""
 msgid "Additional No"
 msgstr ""
 
+msgid "Additional No (4 digits)"
+msgstr ""
+
+msgid "Additional No (ZATCA)"
+msgstr ""
+
+msgid "Additional number"
+msgstr ""
+
+msgid "Additional number must be exactly 4 digits (from the national address)."
+msgstr ""
+
 msgid "Adjustment (SAR)"
+msgstr ""
+
+msgid "Advance"
 msgstr ""
 
 msgid "Advance (386) Invoice"
@@ -134,6 +161,9 @@ msgid "Advance payment {0}"
 msgstr ""
 
 msgid "Advance payments can only be deducted on a Sales Invoice"
+msgstr ""
+
+msgid "After each save of a draft invoice, run the ZATCA check and show the result on the form. Nothing is sent."
 msgstr ""
 
 msgid "Age (hours)"
@@ -182,6 +212,9 @@ msgid "Another ZATCA app is installed on this site: {0}. Make sure only one app 
 msgstr ""
 
 msgid "Another device for the same {0} has no cashiers listed. List the cashiers on each device so every invoice goes to the right one."
+msgstr ""
+
+msgid "Another e-invoicing app is installed: {0}. Neotec Fatoora ignores its fields and QR, but it may still add its own QR or checks to invoices. Turn off its ZATCA features or uninstall it."
 msgstr ""
 
 msgid "Arabic If Available"
@@ -256,10 +289,16 @@ msgstr ""
 msgid "Building No (ZATCA)"
 msgstr ""
 
+msgid "Building number"
+msgstr ""
+
 msgid "Building number must be exactly 4 digits."
 msgstr ""
 
 msgid "Buyer Name On E-Invoice"
+msgstr ""
+
+msgid "Buyer and seller data for the e-invoice"
 msgstr ""
 
 msgid "CR Expiry Date"
@@ -307,10 +346,22 @@ msgstr ""
 msgid "Check Invoices Before Sending"
 msgstr ""
 
+msgid "Check ZATCA"
+msgstr ""
+
+msgid "Check ZATCA When A Draft Is Saved"
+msgstr ""
+
+msgid "Check again"
+msgstr ""
+
 msgid "Check against the ledger"
 msgstr ""
 
 msgid "Checking invoice chain and devices…"
+msgstr ""
+
+msgid "Checking with ZATCA rules"
 msgstr ""
 
 msgid "Checks the XML against ZATCA's main business rules before it is signed and sent"
@@ -335,6 +386,9 @@ msgid "Cleared (B2B)"
 msgstr ""
 
 msgid "Cleared XML (from ZATCA)"
+msgstr ""
+
+msgid "Cleared by ZATCA during submit; submit stops if ZATCA rejects it"
 msgstr ""
 
 msgid "Cleared with Warnings"
@@ -415,6 +469,9 @@ msgstr ""
 msgid "Connecting to ZATCA"
 msgstr ""
 
+msgid "Consolidated POS invoice: the POS invoices were sent individually."
+msgstr ""
+
 msgid "Contract Reference"
 msgstr ""
 
@@ -445,6 +502,9 @@ msgstr ""
 msgid "Credit / Debit Note Reason"
 msgstr ""
 
+msgid "Credit / debit note reason"
+msgstr ""
+
 msgid "Credit Note"
 msgstr ""
 
@@ -463,6 +523,9 @@ msgstr ""
 msgid "Customer"
 msgstr ""
 
+msgid "Customer ID"
+msgstr ""
+
 msgid "Customer Name (Arabic)"
 msgstr ""
 
@@ -472,7 +535,13 @@ msgstr ""
 msgid "Customer Type is Company"
 msgstr ""
 
+msgid "Customer VAT number"
+msgstr ""
+
 msgid "Customer has VAT number"
+msgstr ""
+
+msgid "Customer national address"
 msgstr ""
 
 msgid "Customers with Tax Category 'KSA Export' get the zero-rated export template automatically"
@@ -541,6 +610,9 @@ msgstr ""
 msgid "Download XML"
 msgstr ""
 
+msgid "Download XML preview"
+msgstr ""
+
 msgid "Due"
 msgstr ""
 
@@ -548,6 +620,9 @@ msgid "Due Date"
 msgstr ""
 
 msgid "Duplicate UUIDs"
+msgstr ""
+
+msgid "E-invoice built and signed"
 msgstr ""
 
 msgid "E-invoices"
@@ -562,10 +637,22 @@ msgstr ""
 msgid "ERPNext Invoices"
 msgstr ""
 
+msgid "ERPNext amount due {0} differs from the e-invoice amount due {1}"
+msgstr ""
+
+msgid "ERPNext and the e-invoice agree"
+msgstr ""
+
+msgid "Earlier invoices"
+msgstr ""
+
 msgid "Enter the 6-digit OTP from the Fatoora portal (Renew existing solution unit)."
 msgstr ""
 
 msgid "Enter the 6-digit OTP from the Fatoora portal (fatoora.zatca.gov.sa > Onboard new solution unit)."
+msgstr ""
+
+msgid "Enter the real reason for this credit or debit note, for example 'Goods returned damaged' or 'Price corrected'. ZATCA requires it."
 msgstr ""
 
 msgid "Environment"
@@ -718,6 +805,9 @@ msgstr ""
 msgid "Hours left"
 msgstr ""
 
+msgid "ID ({0}): {1}"
+msgstr ""
+
 msgid "ID Type"
 msgstr ""
 
@@ -766,7 +856,13 @@ msgstr ""
 msgid "Invoice Types"
 msgstr ""
 
+msgid "Invoice counter"
+msgstr ""
+
 msgid "Invoice counter (ICV)"
+msgstr ""
+
+msgid "Invoice kind, dates, reason, references and customer address"
 msgstr ""
 
 msgid "Invoice kinds (type and KSA-2 code)"
@@ -794,6 +890,9 @@ msgid "Invoices with local validation warnings"
 msgstr ""
 
 msgid "Invoices with no ZATCA record"
+msgstr ""
+
+msgid "Iqama must be exactly 10 digits starting with 2"
 msgstr ""
 
 msgid "Issue Date"
@@ -880,6 +979,12 @@ msgstr ""
 msgid "Local Validation Warnings"
 msgstr ""
 
+msgid "Local validation"
+msgstr ""
+
+msgid "Local validation is '{0}': this invoice would still be sent and ZATCA would likely reject it."
+msgstr ""
+
 msgid "Log"
 msgstr ""
 
@@ -887,6 +992,9 @@ msgid "Log Every ZATCA API Call"
 msgstr ""
 
 msgid "Log in to <b>fatoora.zatca.gov.sa</b> → Onboard New Solution Unit/Device → generate an OTP (valid 1 hour) and paste it here."
+msgstr ""
+
+msgid "Make Fatoora Tax Invoice The Default Sales Invoice Print"
 msgstr ""
 
 msgid "Message"
@@ -911,6 +1019,9 @@ msgid "Network Error"
 msgstr ""
 
 msgid "Network errors"
+msgstr ""
+
+msgid "Next ICV would be {0}"
 msgstr ""
 
 msgid "No 'Duties and Taxes' account group found for {0}. Choose the VAT accounts instead."
@@ -949,6 +1060,9 @@ msgstr ""
 msgid "No input VAT accounts listed for {0}. List them in Fatoora Settings (type Input) for the VAT return and self-billing."
 msgstr ""
 
+msgid "No rule broken"
+msgstr ""
+
 msgid "Nominal"
 msgstr ""
 
@@ -965,6 +1079,9 @@ msgid "Not Defined"
 msgstr ""
 
 msgid "Not Onboarded"
+msgstr ""
+
+msgid "Not an invoice"
 msgstr ""
 
 msgid "Not cleared - do not share with buyer"
@@ -985,13 +1102,22 @@ msgstr ""
 msgid "Not permitted"
 msgstr ""
 
+msgid "Not ready: fix {0} problem(s) before submitting"
+msgstr ""
+
 msgid "Nothing to send"
+msgstr ""
+
+msgid "Nothing was saved or sent: this check signs the e-invoice in memory and checks it against ZATCA's business rules. ZATCA itself gives the final answer on submit."
 msgstr ""
 
 msgid "Off"
 msgstr ""
 
 msgid "On fatoora.zatca.gov.sa choose Renew Existing Solution Unit, generate an OTP and paste it here. The invoice counter and chain continue unchanged."
+msgstr ""
+
+msgid "On submit"
 msgstr ""
 
 msgid "Onboarded On"
@@ -1004,6 +1130,9 @@ msgid "Only Needing Attention"
 msgstr ""
 
 msgid "Only an active device can renew its certificate. Use 'Connect to ZATCA' instead."
+msgstr ""
+
+msgid "Only self-billed purchase invoices are e-invoices. Nothing will be sent to ZATCA."
 msgstr ""
 
 msgid "Only tax rows on these accounts are sent to ZATCA as VAT. Leave empty to treat every 'On Net Total' row as VAT."
@@ -1069,6 +1198,12 @@ msgstr ""
 msgid "POS Profile (optional)"
 msgstr ""
 
+msgid "POS return: the reason from Fatoora Settings will be used"
+msgstr ""
+
+msgid "POS returns are made at the till, where there is no reason field; this reason is sent to ZATCA for them"
+msgstr ""
+
 msgid "Past 24-hour deadline"
 msgstr ""
 
@@ -1076,6 +1211,9 @@ msgid "Past 24h Deadline"
 msgstr ""
 
 msgid "Past the 24-hour reporting deadline by {0} hours"
+msgstr ""
+
+msgid "Payable"
 msgstr ""
 
 msgid "Payload"
@@ -1103,6 +1241,9 @@ msgid "Post A Journal Entry For Retention"
 msgstr ""
 
 msgid "Postal Code (5 digits)"
+msgstr ""
+
+msgid "Postal code"
 msgstr ""
 
 msgid "Postal code must be exactly 5 digits."
@@ -1147,6 +1288,9 @@ msgstr ""
 msgid "Profit margin - not sent"
 msgstr ""
 
+msgid "Profit margin scheme invoice: it is not sent to ZATCA."
+msgstr ""
+
 msgid "Profit margin scheme invoice: not sent to ZATCA"
 msgstr ""
 
@@ -1174,10 +1318,16 @@ msgstr ""
 msgid "Re-onboard the device with a new OTP before expiry to keep issuing invoices."
 msgstr ""
 
+msgid "Ready to submit"
+msgstr ""
+
 msgid "Reason"
 msgstr ""
 
 msgid "Reason Code"
+msgstr ""
+
+msgid "Reason Used For POS Returns"
 msgstr ""
 
 msgid "Reference Type"
@@ -1229,6 +1379,12 @@ msgid "Reported"
 msgstr ""
 
 msgid "Reported (B2C)"
+msgstr ""
+
+msgid "Reported in the next 10-minute batch (24-hour limit)"
+msgstr ""
+
+msgid "Reported right after submit (24-hour limit)"
 msgstr ""
 
 msgid "Reported with Warnings"
@@ -1384,13 +1540,25 @@ msgstr ""
 msgid "Send to ZATCA again"
 msgstr ""
 
+msgid "Sending"
+msgstr ""
+
 msgid "Sending to ZATCA is paused in Fatoora Settings. Invoices are signed and wait as Pending."
+msgstr ""
+
+msgid "Sending to ZATCA is paused in Fatoora Settings: the invoice will wait as Pending."
 msgstr ""
 
 msgid "Sending to ZATCA is paused. Invoices are still signed and wait as Pending; they are sent when you switch it back on."
 msgstr ""
 
 msgid "Sending to ZATCA…"
+msgstr ""
+
+msgid "Sent as"
+msgstr ""
+
+msgid "Sent for clearance during submit"
 msgstr ""
 
 msgid "Set the Advance Payment Item in Fatoora Settings before deducting advances"
@@ -1420,6 +1588,9 @@ msgstr ""
 msgid "Simplified"
 msgstr ""
 
+msgid "Simplified (B2C)"
+msgstr ""
+
 msgid "Simplified (B2C) Invoices"
 msgstr ""
 
@@ -1441,7 +1612,13 @@ msgstr ""
 msgid "Slow Call Threshold (seconds)"
 msgstr ""
 
+msgid "So printed invoices carry this app's ZATCA QR, not one made by another app"
+msgstr ""
+
 msgid "Standard"
+msgstr ""
+
+msgid "Standard (B2B)"
 msgstr ""
 
 msgid "Standard (S)"
@@ -1468,10 +1645,16 @@ msgstr ""
 msgid "Summary Invoice"
 msgstr ""
 
+msgid "Supplier (seller) details"
+msgstr ""
+
 msgid "Supplier Name (Arabic)"
 msgstr ""
 
 msgid "Supplier {0} has no self-billing agreement. Tick it on the Supplier first."
+msgstr ""
+
+msgid "Supplier, reason and invoice details"
 msgstr ""
 
 msgid "Supply Date (if different)"
@@ -1504,6 +1687,9 @@ msgstr ""
 msgid "Tax-table rows on these accounts (freight, delivery, installation) are sent to ZATCA as document charges with their VAT category"
 msgstr ""
 
+msgid "Taxable"
+msgstr ""
+
 msgid "Template"
 msgstr ""
 
@@ -1513,13 +1699,28 @@ msgstr ""
 msgid "The Retention Receivable account must be in {0}"
 msgstr ""
 
+msgid "The ZATCA certificate expired. Renew it on the device."
+msgstr ""
+
 msgid "The ZATCA certificate expires in {0} days."
+msgstr ""
+
+msgid "The ZATCA certificate expires in {0} days. Renew it on the device."
 msgstr ""
 
 msgid "The ZATCA certificate has expired. Renew it now."
 msgstr ""
 
+msgid "The credit or debit note reason is too short. Describe why the original invoice changed."
+msgstr ""
+
+msgid "The customer's address {0} needs the national address for ZATCA: {1}."
+msgstr ""
+
 msgid "The printed VAT differs from the VAT on the e-invoice. Usually row-wise tax rounding or a tax row that is not a VAT account."
+msgstr ""
+
+msgid "The stored XML of {0} was damaged and could not be restored exactly. Create a new credit note and invoice instead."
 msgstr ""
 
 msgid "These invoices are in the ZATCA chain. If they reached ZATCA, issue a credit note."
@@ -1544,6 +1745,9 @@ msgid "This export invoice charges VAT. Exports are normally zero rated (VATEX-S
 msgstr ""
 
 msgid "This invoice has no ZATCA XML yet"
+msgstr ""
+
+msgid "This invoice is already submitted. ZATCA status: {0}"
 msgstr ""
 
 msgid "This invoice was already {0} by ZATCA and cannot be cancelled. Issue a Credit Note (Return) instead."
@@ -1573,6 +1777,12 @@ msgstr ""
 msgid "Total With VAT"
 msgstr ""
 
+msgid "Totals"
+msgstr ""
+
+msgid "Totals sent"
+msgstr ""
+
 msgid "Transaction Code (KSA-2)"
 msgstr ""
 
@@ -1580,6 +1790,9 @@ msgid "Treat As Standard (B2B) When"
 msgstr ""
 
 msgid "Type"
+msgstr ""
+
+msgid "UBL 2.1 XML, XAdES signature and QR code"
 msgstr ""
 
 msgid "UOM"
@@ -1663,10 +1876,16 @@ msgstr ""
 msgid "VAT in ERPNext - VAT to ZATCA"
 msgstr ""
 
+msgid "VAT in ERPNext differs from the e-invoice VAT by {0}"
+msgstr ""
+
 msgid "VAT number (15 digits, starting and ending with 3)"
 msgstr ""
 
 msgid "VAT number must be 15 digits, starting and ending with 3."
+msgstr ""
+
+msgid "VAT number must be exactly 15 digits (0-9), starting and ending with 3. It has {0} characters."
 msgstr ""
 
 msgid "VAT number or other ID (Customer > ZATCA ID)"
@@ -1687,10 +1906,16 @@ msgstr ""
 msgid "VAT row {0} uses charge type '{1}'. ZATCA needs 'On Net Total'."
 msgstr ""
 
+msgid "VAT rows and tax templates"
+msgstr ""
+
 msgid "VAT {0}%"
 msgstr ""
 
 msgid "VAT: ERPNext vs ZATCA"
+msgstr ""
+
+msgid "Valid for {0} more days"
 msgstr ""
 
 msgid "Waiting"
@@ -1726,13 +1951,40 @@ msgstr ""
 msgid "ZATCA"
 msgstr ""
 
+msgid "ZATCA - Credit / Debit Note Reason"
+msgstr ""
+
+msgid "ZATCA - Credit Note Reason"
+msgstr ""
+
+msgid "ZATCA - address incomplete"
+msgstr ""
+
 msgid "ZATCA - advance deduction"
+msgstr ""
+
+msgid "ZATCA - buyer ID"
+msgstr ""
+
+msgid "ZATCA - buyer address incomplete"
 msgstr ""
 
 msgid "ZATCA - buyer details missing"
 msgstr ""
 
 msgid "ZATCA - check the invoice"
+msgstr ""
+
+msgid "ZATCA - customer VAT number"
+msgstr ""
+
+msgid "ZATCA - stored XML damaged"
+msgstr ""
+
+msgid "ZATCA - supplier CR"
+msgstr ""
+
+msgid "ZATCA - supplier VAT number"
 msgstr ""
 
 msgid "ZATCA - supplier details missing"
@@ -1813,10 +2065,34 @@ msgstr ""
 msgid "ZATCA asks for compliance checks again; running them now"
 msgstr ""
 
+msgid "ZATCA business rule"
+msgstr ""
+
+msgid "ZATCA business rules"
+msgstr ""
+
 msgid "ZATCA certificate for {0} expires on {1}"
 msgstr ""
 
+msgid "ZATCA check: ready to submit"
+msgstr ""
+
+msgid "ZATCA check: ready, {0} warning(s)"
+msgstr ""
+
+msgid "ZATCA check: {0}"
+msgstr ""
+
+msgid "ZATCA check: {0} problem(s)"
+msgstr ""
+
+msgid "ZATCA check: {0} problem(s). Click 'Check ZATCA' for details."
+msgstr ""
+
 msgid "ZATCA clearance failed: {0}"
+msgstr ""
+
+msgid "ZATCA device"
 msgstr ""
 
 msgid "ZATCA device {0} is not onboarded yet (status: {1}). Open it and click 'Connect to ZATCA'."
@@ -1858,6 +2134,9 @@ msgstr ""
 msgid "Zero rated (Z)"
 msgstr ""
 
+msgid "additional number (4 digits)"
+msgstr ""
+
 msgid "building number"
 msgstr ""
 
@@ -1865,6 +2144,12 @@ msgid "building number (4 digits)"
 msgstr ""
 
 msgid "city"
+msgstr ""
+
+msgid "commercial registration (10 digits)"
+msgstr ""
+
+msgid "commercial registration must be exactly 10 digits"
 msgstr ""
 
 msgid "created"
@@ -1882,6 +2167,12 @@ msgstr ""
 msgid "district"
 msgstr ""
 
+msgid "letters and digits only, no spaces or symbols"
+msgstr ""
+
+msgid "national ID must be exactly 10 digits starting with 1"
+msgstr ""
+
 msgid "postal code"
 msgstr ""
 
@@ -1891,16 +2182,31 @@ msgstr ""
 msgid "street (Address Line 1)"
 msgstr ""
 
+msgid "street and city"
+msgstr ""
+
 msgid "supplier name"
+msgstr ""
+
+msgid "type"
 msgstr ""
 
 msgid "{0} UUIDs are used by more than one ZATCA record"
 msgstr ""
 
+msgid "{0} ZATCA records have damaged XML; they are restored automatically when sent: {1}"
+msgstr ""
+
 msgid "{0} added to the VAT accounts in Fatoora Settings"
 msgstr ""
 
+msgid "{0} earlier invoices of this device are not accepted yet (Pending, Failed or Rejected). Check the ZATCA Monitor."
+msgstr ""
+
 msgid "{0} h late"
+msgstr ""
+
+msgid "{0} has no ZATCA device. Nothing will be sent to ZATCA."
 msgstr ""
 
 msgid "{0} hours left to report"
@@ -1910,6 +2216,9 @@ msgid "{0} hours left to report this invoice to ZATCA"
 msgstr ""
 
 msgid "{0} invoices are not yet accepted by ZATCA"
+msgstr ""
+
+msgid "{0} is Phase 1: a QR code is printed and nothing is sent to ZATCA."
 msgstr ""
 
 msgid "{0} is installed on this site and already includes ZATCA e-invoicing. Use it instead of Neotec Fatoora."
@@ -1924,6 +2233,15 @@ msgstr ""
 msgid "{0} is not a valid email address"
 msgstr ""
 
+msgid "{0} is not connected to ZATCA (status: {1}). Open it and click 'Connect to ZATCA'."
+msgstr ""
+
+msgid "{0} must be exactly {1} digits (0-9). It has {2} characters."
+msgstr ""
+
+msgid "{0} needs: {1}"
+msgstr ""
+
 msgid "{0} rejected in 7 days"
 msgstr ""
 
@@ -1936,7 +2254,13 @@ msgstr ""
 msgid "{0} tax template warnings"
 msgstr ""
 
+msgid "{0} warning(s) to review"
+msgstr ""
+
 msgid "{0} was not a self-billed invoice"
+msgstr ""
+
+msgid "{0} · {1} · connected"
 msgstr ""
 
 msgid "{} Rejected"

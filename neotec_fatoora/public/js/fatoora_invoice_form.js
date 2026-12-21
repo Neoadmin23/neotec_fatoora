@@ -60,6 +60,80 @@ neotec_fatoora.tax_setup_dialog = function (company, after) {
 	suggest();
 };
 
+// ---- Check ZATCA on a draft: everything submit would do, nothing saved or sent
+neotec_fatoora.zatca_check = function (frm, quiet) {
+	const run = () => frappe.call({
+		method: "neotec_fatoora.fatoora.precheck." + (quiet ? "check_after_save" : "check"),
+		args: { doctype: frm.doctype, name: frm.doc.name },
+		freeze: !quiet, freeze_message: __("Checking with ZATCA rules"),
+	}).then((r) => {
+		const res = r.message;
+		if (!res) return;
+		frm.__zatca_check = res;
+		neotec_fatoora.zatca_check_indicator(frm);
+		if (!quiet) neotec_fatoora.zatca_check_dialog(frm, res);
+		else if (res.applies && !res.ready) frappe.show_alert({ message: __("ZATCA check: {0} problem(s). Click 'Check ZATCA' for details.", [res.errors]), indicator: "red" }, 7);
+	});
+	if (!quiet && frm.is_dirty()) frm.save().then(run); else run();
+};
+
+neotec_fatoora.zatca_check_indicator = function (frm) {
+	const res = frm.__zatca_check;
+	if (!res || !res.applies || frm.doc.docstatus !== 0) return;
+	if (res.ready) frm.dashboard.add_indicator(res.warnings ? __("ZATCA check: ready, {0} warning(s)", [res.warnings]) : __("ZATCA check: ready to submit"), res.warnings ? "orange" : "green");
+	else frm.dashboard.add_indicator(__("ZATCA check: {0} problem(s)", [res.errors]), "red");
+};
+
+neotec_fatoora.zatca_check_dialog = function (frm, res) {
+	const esc = frappe.utils.escape_html;
+	const icon = { ok: "✅", warning: "⚠️", error: "❌", info: "ℹ️" };
+	const color = { ok: "var(--green-600)", warning: "var(--orange-600)", error: "var(--red-600)", info: "var(--text-muted)" };
+	let html;
+	if (!res.applies) {
+		html = `<div class="alert alert-info">${esc(res.message || "")}</div>`;
+	} else {
+		const banner = res.ready
+			? `<div style="padding:12px;border-radius:8px;background:var(--green-50);color:var(--green-700);font-weight:600">✅ ${__("Ready to submit")}${res.warnings ? " · " + __("{0} warning(s) to review", [res.warnings]) : ""}</div>`
+			: `<div style="padding:12px;border-radius:8px;background:var(--red-50);color:var(--red-700);font-weight:600">❌ ${__("Not ready: fix {0} problem(s) before submitting", [res.errors])}</div>`;
+		const order = { error: 0, warning: 1, info: 2, ok: 3 };
+		const rows = [...res.items].sort((a, b) => order[a.status] - order[b.status]).map((i) => `<tr>
+			<td style="width:28px">${icon[i.status]}</td>
+			<td><b style="color:${color[i.status]}">${esc(i.title)}</b>${i.code ? ` <code>${esc(i.code)}</code>` : ""}${i.detail ? `<div class="small">${esc(i.detail)}</div>` : ""}</td></tr>`).join("");
+		const s = res.summary || {};
+		const money = (v) => format_currency(v, s.currency);
+		const sum = s.kind ? `<table class="table table-bordered small" style="margin-top:12px">
+			<tr><td>${__("Device")}</td><td>${esc(s.device)} · ${esc(__(s.environment || ""))}</td></tr>
+			<tr><td>${__("Sent as")}</td><td>${esc(s.kind)} · ${esc(s.document)} · ${__("type")} ${esc(s.type_code)} · KSA-2 ${esc(s.transaction_code)}</td></tr>
+			<tr><td>${__("On submit")}</td><td>${esc(s.on_submit)}</td></tr>
+			<tr><td>${__("Totals sent")}</td><td>${__("Taxable")} ${money(s.taxable)} · ${__("VAT")} ${money(s.vat)} · ${__("Total")} ${money(s.total)}${s.prepaid ? " · " + __("Advance") + " " + money(s.prepaid) : ""} · <b>${__("Payable")} ${money(s.payable)}</b></td></tr>
+			<tr><td>${__("Invoice counter")}</td><td>${__("Next ICV would be {0}", [s.next_icv])}</td></tr></table>` : "";
+		html = banner + `<table class="table" style="margin-top:12px">${rows}</table>` + sum
+			+ `<div class="text-muted small">${__("Nothing was saved or sent: this check signs the e-invoice in memory and checks it against ZATCA's business rules. ZATCA itself gives the final answer on submit.")}</div>`;
+	}
+	const d = new frappe.ui.Dialog({ title: __("ZATCA check: {0}", [frm.doc.name]), size: "large", fields: [{ fieldtype: "HTML", fieldname: "body" }] });
+	d.fields_dict.body.$wrapper.html(html);
+	if (res.xml) {
+		d.set_secondary_action_label(__("Download XML preview"));
+		d.set_secondary_action(() => {
+			const blob = new Blob([res.xml], { type: "application/xml" });
+			const a = document.createElement("a");
+			a.href = URL.createObjectURL(blob);
+			a.download = `${frm.doc.name}-zatca-preview.xml`;
+			a.click();
+			URL.revokeObjectURL(a.href);
+		});
+	}
+	d.set_primary_action(__("Check again"), () => { d.hide(); neotec_fatoora.zatca_check(frm); });
+	d.show();
+};
+
+neotec_fatoora.zatca_check_button = function (frm) {
+	if (frm.doc.docstatus !== 0 || frm.is_new()) return;
+	if (frm.doctype === "Purchase Invoice" && !frm.doc.fatoora_self_billed) return;
+	frm.add_custom_button(__("Check ZATCA"), () => neotec_fatoora.zatca_check(frm), __("ZATCA"));
+	neotec_fatoora.zatca_check_indicator(frm);
+};
+
 // Shared by Sales Invoice and POS Invoice forms
 (function () {
 	const OK = ["Cleared", "Cleared with Warnings", "Reported", "Reported with Warnings", "Phase 1"];
@@ -72,7 +146,11 @@ neotec_fatoora.tax_setup_dialog = function (company, after) {
 		fatoora_export(frm) {
 			if (frm.doc.fatoora_export && (frm.doc.fatoora_invoice_type || "Auto") === "Auto") frm.set_value("fatoora_invoice_type", "Standard");
 		},
+		after_save(frm) {
+			if (frm.doc.docstatus === 0) neotec_fatoora.zatca_check(frm, true);
+		},
 		refresh(frm) {
+			neotec_fatoora.zatca_check_button(frm);
 			const kinds = [["fatoora_export", __("Export")], ["fatoora_third_party", __("Third party")], ["fatoora_nominal", __("Nominal")],
 				["fatoora_summary", __("Summary")], ["fatoora_is_prepayment", __("Advance payment (386)")], ["fatoora_pmm", __("Profit margin - not sent")]]
 				.filter(([f]) => frm.doc[f]).map(([, l]) => l);
@@ -114,6 +192,9 @@ neotec_fatoora.tax_setup_dialog = function (company, after) {
 	frappe.ui.form.on("POS Invoice", handler);
 	// self-billed Purchase Invoices: status and ZATCA buttons
 	frappe.ui.form.on("Purchase Invoice", {
+		after_save(frm) {
+			if (frm.doc.docstatus === 0 && frm.doc.fatoora_self_billed) neotec_fatoora.zatca_check(frm, true);
+		},
 		refresh(frm) {
 			if (frm.doc.fatoora_self_billed) frm.dashboard.add_indicator(__("Self-billed e-invoice"), "blue");
 			if (frm.doc.fatoora_self_billed || frm.doc.fatoora_status) handler.refresh.call(this, frm);

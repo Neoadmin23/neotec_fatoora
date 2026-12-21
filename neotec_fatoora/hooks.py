@@ -31,6 +31,9 @@ doc_events = {
 		"before_cancel": "neotec_fatoora.fatoora.events.before_cancel",
 	},
 	"Purchase Taxes and Charges Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_purchase_template"},
+	"Address": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_address"},
+	"Customer": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_customer"},
+	"Supplier": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_supplier"},
 	"POS Invoice": {
 		"validate": [
 			"neotec_fatoora.fatoora.tax_setup.validate_invoice",

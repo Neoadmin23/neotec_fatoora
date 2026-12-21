@@ -16,6 +16,9 @@
   "column_break_1",
   "prepayment_item",
   "allow_legacy_credit_notes",
+  "check_on_save",
+  "use_fatoora_print_format",
+  "pos_return_reason",
   "allow_pmm",
   "bank_account",
   "section_break_3",
@@ -121,6 +124,27 @@
    "fieldname": "allow_legacy_credit_notes",
    "fieldtype": "Check",
    "label": "Allow Credit Notes For Invoices Outside ERPNext"
+  },
+  {
+   "default": "1",
+   "description": "After each save of a draft invoice, run the ZATCA check and show the result on the form. Nothing is sent.",
+   "fieldname": "check_on_save",
+   "fieldtype": "Check",
+   "label": "Check ZATCA When A Draft Is Saved"
+  },
+  {
+   "default": "1",
+   "description": "So printed invoices carry this app's ZATCA QR, not one made by another app",
+   "fieldname": "use_fatoora_print_format",
+   "fieldtype": "Check",
+   "label": "Make Fatoora Tax Invoice The Default Sales Invoice Print"
+  },
+  {
+   "default": "Goods returned by the customer / إرجاع بضاعة من العميل",
+   "description": "POS returns are made at the till, where there is no reason field; this reason is sent to ZATCA for them",
+   "fieldname": "pos_return_reason",
+   "fieldtype": "Data",
+   "label": "Reason Used For POS Returns"
   },
   {
    "fieldname": "allow_pmm",
@@ -266,6 +290,7 @@
   {
    "fieldname": "health_summary",
    "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
    "label": "Health Summary",
    "read_only": 1
   }

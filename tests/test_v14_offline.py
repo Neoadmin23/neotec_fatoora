@@ -94,10 +94,11 @@ assert pick_device([], "a@x") is None
 print("DEVICES OK")
 
 # ---- self-billing supplier data
-good = {"name": "مورد", "vat": "300000000000003", "street": "Olaya", "building_no": "1234", "district": "Olaya", "city": "Riyadh", "postal_code": "12345"}
+good = {"name": "مورد", "vat": "300000000000003", "street": "Olaya", "building_no": "1234", "additional_no": "6829", "district": "Olaya", "city": "Riyadh", "postal_code": "12345", "crn": "1010101010"}
 assert seller_errors(good) == []
-bad = dict(good, vat="123", building_no="12", postal_code="", district="")
+bad = dict(good, vat="123", building_no="12", postal_code="", district="", additional_no="", crn="10101")
 errs = seller_errors(bad)
-assert len(errs) == 4, errs
+assert len(errs) == 6, errs
+assert any("commercial registration" in e for e in seller_errors(dict(good, crn="")))
 print("SELF-BILLING OK")
 print("ALL OK")

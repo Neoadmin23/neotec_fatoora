@@ -118,7 +118,6 @@ def _phase2(doc, device):
 			"pih": pih,
 			"invoice_hash": signed["invoice_hash"],
 			"qr_code": signed["qr"],
-			"signed_xml": signed["xml"],
 			"grand_total": flt(totals["tax_inclusive"]),
 			"vat_total": flt(totals["tax_total"]),
 		}
@@ -128,6 +127,9 @@ def _phase2(doc, device):
 	if diff > 0.01:
 		fi.zatca_response = json.dumps({"note": f"ERPNext amount due {expected} differs from the ZATCA amount due {totals['payable']} by {diff:.2f} (rounding or tax rows not sent as VAT)"})
 	fi.insert(ignore_permissions=True)
+	from . import xml_store
+
+	xml_store.save(fi.name, {"signed_xml": signed["xml"]})  # direct write: doc.insert would clean it as HTML
 	frappe.db.set_value("Fatoora Device", device.name, {"icv": icv, "last_invoice_hash": signed["invoice_hash"]}, update_modified=False)
 	_set_invoice_fields(doc, status="Pending", qr=signed["qr"], log=fi.name, uuid=data["uuid"])
 
@@ -235,7 +237,16 @@ def send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 	token, secret, _key = device_credentials(device)
 	frappe.local.fatoora_last_call = None
 	client = ZatcaClient(device.environment, logger=api_logger(device, fi))
-	xml_b64 = base64.b64encode(fi.signed_xml.encode("utf-8")).decode()
+	from . import xml_store
+
+	try:
+		xml = xml_store.signed_xml(fi)
+	except frappe.ValidationError as exc:
+		frappe.db.set_value("Fatoora Invoice", fi.name, {"status": "Failed", "last_message": str(exc)[:1000], "attempts": cint(fi.attempts) + 1,
+			"last_attempt": now_datetime()}, update_modified=True)
+		frappe.db.set_value(fi.reference_doctype, fi.reference_name, "fatoora_status", "Failed", update_modified=False)
+		return "Failed"
+	xml_b64 = base64.b64encode(xml.encode("utf-8")).decode()
 	mode = "clearance" if fi.invoice_kind == "Standard" else "reporting"
 	try:
 		if mode == "clearance":

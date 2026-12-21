@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.0)
+# Neotec Fatoora (v1.4.3)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -147,10 +147,35 @@ invoices.
 - `python verify_tree.py`, `python tests/test_zatca_offline.py`, `python tests/test_monitor_offline.py`,
   `python tests/test_rules_offline.py`,
   `python tests/test_tax_templates_offline.py`,
-  `python tests/test_v14_offline.py`
+  `python tests/test_v14_offline.py`,
+  `python tests/test_v141_offline.py`, `python tests/test_v142_offline.py`,
+  `python tests/test_v143_offline.py`
 - Staging: `bench --site <site> run-tests --app neotec_fatoora`
 
 ## Changelog
+
+- **1.4.3** Check ZATCA on drafts: a button on draft Sales, POS and self-billed Purchase Invoices runs every check
+  that submitting runs, builds and signs the e-invoice in memory with the device's real key and next counter, and
+  checks it against ZATCA's business rules. It lists every problem at once (reason, customer VAT, ID and national
+  address, supplier details, VAT rows, device and certificate, totals, earlier invoices waiting) and says whether the
+  invoice is ready to submit, how it will be sent and what totals ZATCA will receive, with an XML preview to
+  download. Nothing is saved or sent and the counter does not move. Optionally runs after every draft save.
+
+- **1.4.2** Exact formats for buyer and seller, checked on save and again before sending: VAT exactly 15 digits
+  starting and ending with 3; CR exactly 10 digits; national ID (10, starts with 1), Iqama (10, starts with 2) and
+  700 number (10, starts with 7); building and additional numbers exactly 4 digits; postal code exactly 5 digits;
+  OTP exactly 6 digits. Only 0-9 count as digits; Arabic-Indic digits and spaces typed in are converted on save.
+  Checked on Customer, Supplier, Address and Fatoora Device. The seller ID is mandatory; a self-billing supplier
+  needs its CR; simplified invoices that carry a buyer address are checked too. Fix: self-billed invoices now
+  include the company's additional number as buyer.
+
+- **1.4.1** Fix: signed XML was damaged by Frappe's HTML clean-up when the ZATCA record was saved, so ZATCA could
+  not read it. XML is now written directly and excluded from the clean-up; damaged records are restored on migrate
+  and on send, only when the restored invoice's hash equals the hash recorded at signing. Credit and debit notes
+  need a real reason ("No Remarks" and similar are refused; POS returns use a reason from settings). Every Saudi
+  address needs the full national address, including the 4-digit additional number, which is now sent for the buyer
+  too; devices need it as well. The app reads only its own fields; other e-invoicing apps are flagged by the health
+  check and Fatoora Tax Invoice becomes the default Sales Invoice print.
 
 - **1.4.0** Self-billed Purchase Invoices cleared with ZATCA, retention on Sales Invoices with journal entry and
   Retention Register, KSA VAT Return report (boxes 1-16 with ledger check), input and output VAT account types,

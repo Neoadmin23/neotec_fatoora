@@ -648,3 +648,111 @@ building number (4 digits)	رقم المبنى (4 أرقام)
 postal code (5 digits)	الرمز البريدي (5 أرقام)
 supplier name	اسم المورد
 {0} was not a self-billed invoice	{0} ليست فاتورة فوترة ذاتية
+A Saudi address needs the national address for ZATCA: {0}.	العنوان السعودي يحتاج إلى العنوان الوطني للهيئة: {0}.
+Additional No (4 digits)	الرقم الإضافي (4 أرقام)
+Additional No (ZATCA)	الرقم الإضافي (الهيئة)
+Additional number must be exactly 4 digits (from the national address).	يجب أن يكون الرقم الإضافي 4 أرقام بالضبط (من العنوان الوطني).
+Another e-invoicing app is installed: {0}. Neotec Fatoora ignores its fields and QR, but it may still add its own QR or checks to invoices. Turn off its ZATCA features or uninstall it.	يوجد تطبيق فوترة إلكترونية آخر مثبت: {0}. يتجاهل Neotec Fatoora حقوله ورمز QR الخاص به، لكنه قد يضيف رمز QR أو فحوصات خاصة به إلى الفواتير. أوقف ميزات الهيئة فيه أو أزل تثبيته.
+Enter the real reason for this credit or debit note, for example 'Goods returned damaged' or 'Price corrected'. ZATCA requires it.	أدخل السبب الفعلي لإشعار الدائن أو المدين، مثل "إرجاع بضاعة تالفة" أو "تصحيح السعر". الهيئة تشترطه.
+Make Fatoora Tax Invoice The Default Sales Invoice Print	جعل "فاتورة ضريبية - فاتورة" التنسيق الافتراضي لطباعة فواتير المبيعات
+POS returns are made at the till, where there is no reason field; this reason is sent to ZATCA for them	مرتجعات نقاط البيع تتم عند الكاشير حيث لا يوجد حقل للسبب؛ يُرسل هذا السبب للهيئة لها
+Reason Used For POS Returns	السبب المستخدم لمرتجعات نقاط البيع
+So printed invoices carry this app's ZATCA QR, not one made by another app	لتحمل الفواتير المطبوعة رمز QR من هذا التطبيق وليس من تطبيق آخر
+The credit or debit note reason is too short. Describe why the original invoice changed.	سبب إشعار الدائن أو المدين قصير جداً. وضّح سبب تغيير الفاتورة الأصلية.
+The customer's address {0} needs the national address for ZATCA: {1}.	عنوان العميل {0} يحتاج إلى العنوان الوطني للهيئة: {1}.
+The stored XML of {0} was damaged and could not be restored exactly. Create a new credit note and invoice instead.	ملف XML المحفوظ لـ {0} تالف ولم يمكن استعادته بدقة. أنشئ إشعار دائن وفاتورة جديدين بدلاً من ذلك.
+ZATCA - Credit / Debit Note Reason	الهيئة - سبب إشعار الدائن / المدين
+ZATCA - Credit Note Reason	الهيئة - سبب إشعار الدائن
+ZATCA - address incomplete	الهيئة - العنوان غير مكتمل
+ZATCA - buyer address incomplete	الهيئة - عنوان المشتري غير مكتمل
+ZATCA - stored XML damaged	الهيئة - ملف XML المحفوظ تالف
+additional number (4 digits)	الرقم الإضافي (4 أرقام)
+street and city	الشارع والمدينة
+{0} ZATCA records have damaged XML; they are restored automatically when sent: {1}	{0} من سجلات الهيئة بها ملفات XML تالفة؛ تُستعاد تلقائياً عند الإرسال: {1}
+A self-billing supplier needs its commercial registration (10 digits): ZATCA requires the seller's ID.	مورد الفوترة الذاتية يحتاج إلى السجل التجاري (10 أرقام): الهيئة تشترط معرّف البائع.
+Additional number	الرقم الإضافي
+Building number	رقم المبنى
+ID ({0}): {1}	المعرّف ({0}): {1}
+Postal code	الرمز البريدي
+VAT number must be exactly 15 digits (0-9), starting and ending with 3. It has {0} characters.	يجب أن يكون الرقم الضريبي 15 رقماً بالضبط (0-9) يبدأ وينتهي بـ 3. عدد خاناته الحالي {0}.
+ZATCA - buyer ID	الهيئة - معرّف المشتري
+ZATCA - customer VAT number	الهيئة - الرقم الضريبي للعميل
+ZATCA - supplier CR	الهيئة - السجل التجاري للمورد
+ZATCA - supplier VAT number	الهيئة - الرقم الضريبي للمورد
+commercial registration (10 digits)	السجل التجاري (10 أرقام)
+{0} must be exactly {1} digits (0-9). It has {2} characters.	يجب أن يكون {0} {1} أرقام بالضبط (0-9). عدد خاناته الحالي {2}.
+national ID must be exactly 10 digits starting with 1	رقم الهوية الوطنية يجب أن يكون 10 أرقام بالضبط ويبدأ بـ 1
+Iqama must be exactly 10 digits starting with 2	رقم الإقامة يجب أن يكون 10 أرقام بالضبط ويبدأ بـ 2
+commercial registration must be exactly 10 digits	السجل التجاري يجب أن يكون 10 أرقام بالضبط
+700 number must be exactly 10 digits starting with 7	الرقم 700 يجب أن يكون 10 أرقام بالضبط ويبدأ بـ 7
+letters and digits only, no spaces or symbols	أحرف وأرقام فقط، بدون مسافات أو رموز
+A standard (B2B) invoice needs the customer's address	الفاتورة الضريبية (B2B) تحتاج إلى عنوان العميل
+Advance	الدفعة المقدمة
+After each save of a draft invoice, run the ZATCA check and show the result on the form. Nothing is sent.	بعد كل حفظ لمسودة فاتورة، يُشغَّل فحص الهيئة وتظهر النتيجة في النموذج. لا يُرسل شيء.
+Buyer and seller data for the e-invoice	بيانات المشتري والبائع للفاتورة الإلكترونية
+Check ZATCA	فحص الهيئة
+Check ZATCA When A Draft Is Saved	فحص الهيئة عند حفظ المسودة
+Check again	فحص مجدداً
+Checking with ZATCA rules	جارٍ الفحص وفق قواعد الهيئة
+Cleared by ZATCA during submit; submit stops if ZATCA rejects it	تُعتمد من الهيئة أثناء الترحيل؛ ويتوقف الترحيل إذا رفضتها الهيئة
+Consolidated POS invoice: the POS invoices were sent individually.	فاتورة نقاط بيع مجمعة: أُرسلت فواتير نقاط البيع كل على حدة.
+Credit / debit note reason	سبب إشعار الدائن / المدين
+Customer ID	معرّف العميل
+Customer VAT number	الرقم الضريبي للعميل
+Customer national address	العنوان الوطني للعميل
+Download XML preview	تنزيل معاينة XML
+E-invoice built and signed	إنشاء الفاتورة الإلكترونية وتوقيعها
+ERPNext amount due {0} differs from the e-invoice amount due {1}	المبلغ المستحق في النظام {0} يختلف عن المبلغ المستحق في الفاتورة الإلكترونية {1}
+ERPNext and the e-invoice agree	النظام والفاتورة الإلكترونية متطابقان
+Earlier invoices	الفواتير السابقة
+Invoice counter	عداد الفواتير
+Invoice kind, dates, reason, references and customer address	نوع الفاتورة والتواريخ والسبب والمراجع وعنوان العميل
+Local validation	الفحص المحلي
+Local validation is '{0}': this invoice would still be sent and ZATCA would likely reject it.	الفحص المحلي '{0}': ستُرسل هذه الفاتورة رغم ذلك والأرجح أن ترفضها الهيئة.
+Next ICV would be {0}	سيكون العداد التالي {0}
+No rule broken	لا توجد مخالفة
+Not an invoice	ليست فاتورة
+Not ready: fix {0} problem(s) before submitting	غير جاهزة: صحّح {0} مشكلة قبل الترحيل
+Nothing was saved or sent: this check signs the e-invoice in memory and checks it against ZATCA's business rules. ZATCA itself gives the final answer on submit.	لم يُحفظ أو يُرسل شيء: يوقّع هذا الفحص الفاتورة الإلكترونية في الذاكرة ويفحصها وفق قواعد الهيئة. القرار النهائي للهيئة عند الترحيل.
+On submit	عند الترحيل
+Only self-billed purchase invoices are e-invoices. Nothing will be sent to ZATCA.	فواتير الشراء ذات الفوترة الذاتية فقط هي فواتير إلكترونية. لن يُرسل شيء للهيئة.
+POS return: the reason from Fatoora Settings will be used	مرتجع نقاط بيع: سيُستخدم السبب المحدد في إعدادات فاتورة
+Payable	المستحق
+Profit margin scheme invoice: it is not sent to ZATCA.	فاتورة نظام هامش الربح: لا تُرسل للهيئة.
+Ready to submit	جاهزة للترحيل
+Reported in the next 10-minute batch (24-hour limit)	تُبلّغ في الدفعة التالية خلال 10 دقائق (مهلة 24 ساعة)
+Reported right after submit (24-hour limit)	تُبلّغ مباشرة بعد الترحيل (مهلة 24 ساعة)
+Sending	الإرسال
+Sending to ZATCA is paused in Fatoora Settings: the invoice will wait as Pending.	الإرسال للهيئة متوقف في إعدادات فاتورة: ستبقى الفاتورة معلقة.
+Sent as	تُرسل كـ
+Sent for clearance during submit	تُرسل للاعتماد أثناء الترحيل
+Simplified (B2C)	مبسطة (B2C)
+Standard (B2B)	ضريبية (B2B)
+Supplier (seller) details	بيانات المورد (البائع)
+Supplier, reason and invoice details	بيانات المورد والسبب والفاتورة
+Taxable	الخاضع للضريبة
+The ZATCA certificate expired. Renew it on the device.	انتهت شهادة الهيئة. جدّدها من الجهاز.
+The ZATCA certificate expires in {0} days. Renew it on the device.	تنتهي شهادة الهيئة خلال {0} يوماً. جدّدها من الجهاز.
+This invoice is already submitted. ZATCA status: {0}	هذه الفاتورة مرحّلة مسبقاً. حالة الهيئة: {0}
+Totals	الإجماليات
+Totals sent	الإجماليات المرسلة
+UBL 2.1 XML, XAdES signature and QR code	ملف UBL 2.1 وتوقيع XAdES ورمز QR
+VAT in ERPNext differs from the e-invoice VAT by {0}	ضريبة النظام تختلف عن ضريبة الفاتورة الإلكترونية بمقدار {0}
+VAT rows and tax templates	أسطر الضريبة وقوالبها
+Valid for {0} more days	صالحة لمدة {0} يوماً أخرى
+ZATCA business rule	قاعدة من قواعد الهيئة
+ZATCA business rules	قواعد الهيئة
+ZATCA check: ready to submit	فحص الهيئة: جاهزة للترحيل
+ZATCA check: ready, {0} warning(s)	فحص الهيئة: جاهزة، {0} تحذير
+ZATCA check: {0}	فحص الهيئة: {0}
+ZATCA check: {0} problem(s)	فحص الهيئة: {0} مشكلة
+ZATCA check: {0} problem(s). Click 'Check ZATCA' for details.	فحص الهيئة: {0} مشكلة. اضغط "فحص الهيئة" للتفاصيل.
+ZATCA device	جهاز الهيئة
+type	النوع
+{0} earlier invoices of this device are not accepted yet (Pending, Failed or Rejected). Check the ZATCA Monitor.	{0} فاتورة سابقة لهذا الجهاز لم تُقبل بعد (معلقة أو فاشلة أو مرفوضة). راجع مراقب الهيئة.
+{0} has no ZATCA device. Nothing will be sent to ZATCA.	{0} ليس لديها جهاز هيئة. لن يُرسل شيء للهيئة.
+{0} is Phase 1: a QR code is printed and nothing is sent to ZATCA.	{0} في المرحلة الأولى: يُطبع رمز QR ولا يُرسل شيء للهيئة.
+{0} is not connected to ZATCA (status: {1}). Open it and click 'Connect to ZATCA'.	{0} غير مربوط بالهيئة (الحالة: {1}). افتحه واضغط "الربط مع الهيئة".
+{0} needs: {1}	{0} يحتاج: {1}
+{0} warning(s) to review	{0} تحذير للمراجعة
+{0} · {1} · connected	{0} · {1} · مربوط
