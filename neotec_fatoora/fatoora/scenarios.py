@@ -38,6 +38,7 @@ def prepayment_from_xml(xml: str) -> dict:
 
 def seller_errors(seller: dict) -> list:
 	"""Missing or invalid supplier data for a self-billed invoice (the supplier is the seller)."""
+	from .ksa_data import address_errors
 	from .utils import is_valid_vat
 
 	out = []
@@ -45,15 +46,13 @@ def seller_errors(seller: dict) -> list:
 		out.append(_("supplier name"))
 	if not is_valid_vat(seller.get("vat") or ""):
 		out.append(_("VAT number (15 digits, starting and ending with 3)"))
-	b, p = seller.get("building_no") or "", seller.get("postal_code") or ""
-	for key, label in (("street", _("street (Address Line 1)")), ("district", _("district")), ("city", _("city"))):
-		if not seller.get(key):
-			out.append(label)
-	if not (len(b) == 4 and b.isdigit()):
-		out.append(_("building number (4 digits)"))
-	if not (len(p) == 5 and p.isdigit()):
-		out.append(_("postal code (5 digits)"))
-	return out
+	from .ksa_data import party_id_error
+
+	if not seller.get("crn"):
+		out.append(_("commercial registration (10 digits)"))
+	elif party_id_error(seller.get("crn_scheme") or "CRN", seller["crn"]):
+		out.append(party_id_error(seller.get("crn_scheme") or "CRN", seller["crn"]))
+	return out + address_errors(seller)
 
 
 # ------------------------------------------------------------------ hooks
@@ -71,6 +70,12 @@ def validate_purchase(doc, method=None):
 	if missing:
 		frappe.throw(_("A self-billed invoice needs the supplier's {0}. Complete the supplier and its address.").format(", ".join(missing)),
 			title=_("ZATCA - supplier details missing"))
+	if doc.get("is_return"):
+		from .ksa_data import reason_error
+
+		err = reason_error(doc.get("fatoora_reason"))
+		if err:
+			frappe.throw(err, title=_("ZATCA - Credit Note Reason"))
 	if any((t.get("add_deduct_tax") or "Add") == "Deduct" for t in doc.get("taxes") or []):
 		frappe.throw(_("A reverse charge purchase cannot be self-billed. Self-billing is for VAT-registered suppliers in the Kingdom."), title=_("ZATCA"))
 	if cint(doc.docstatus) == 1:
@@ -120,7 +125,45 @@ def validate_invoice(doc, method=None):
 	if submitting and getdate(doc.posting_date) > getdate(nowdate()):
 		frappe.throw(_("ZATCA does not accept invoices dated in the future. Change the posting date to today or earlier."), title=_("ZATCA"))
 
-	# ---- credit / debit notes
+	# ---- credit / debit notes: a real reason is mandatory (KSA-10)
+	from .ksa_data import address_errors, from_address_doc, is_saudi, reason_error
+
+	if (doc.get("is_return") or doc.get("is_debit_note")) and not cint(doc.get("is_consolidated")):
+		if doc.doctype == "POS Invoice" and not (doc.get("fatoora_reason") or "").strip():
+			doc.fatoora_reason = s.get("pos_return_reason") or "Goods returned by the customer / إرجاع بضاعة من العميل"
+		err = reason_error(doc.get("fatoora_reason"))
+		if err:
+			frappe.throw(err, title=_("ZATCA - Credit / Debit Note Reason"))
+
+	# ---- the customer's ZATCA type and IDs (customers saved before v1.4.4 are checked here)
+	if submitting and doc.get("customer"):
+		from .ksa_data import INDIVIDUAL, customer_errors, infer_buyer_type
+
+		cust = frappe.get_cached_doc("Customer", doc.customer)
+		caddr = cust.get("customer_primary_address")
+		foreign = bool(caddr) and not is_saudi(frappe.db.get_value("Address", caddr, "country"))
+		btype = cust.get("fatoora_buyer_type") or infer_buyer_type(cust.get("customer_type"), doc.get("tax_id") or cust.get("tax_id"), foreign)
+		problems = customer_errors(btype, doc.get("tax_id") or cust.get("tax_id"), cust.get("fatoora_id_scheme"), cust.get("fatoora_id_number"))
+		if problems:
+			frappe.throw(_("Customer {0} ({1}) is not complete for ZATCA:").format(doc.customer, _(btype)) + "<br>" + "<br>".join(problems),
+				title=_("ZATCA - customer details"))
+		if btype != INDIVIDUAL and device and not device.phase.startswith("Phase 1"):
+			kind = detect_kind(doc, device)
+			if kind == "simplified" and (doc.get("fatoora_invoice_type") or "Auto") != "Simplified":
+				frappe.throw(_("Customer {0} is a {1}, but device {2} only issues simplified (B2C) invoices. Use a device that issues standard invoices.").format(
+					doc.customer, _(btype), device.name), title=_("ZATCA - invoice type"))
+
+	# ---- buyer's national address: complete whenever an address is on the invoice
+	if submitting and doc.get("customer"):
+		addr = doc.get("customer_address") or frappe.get_cached_value("Customer", doc.customer, "customer_primary_address")
+		if addr:
+			a = frappe.get_doc("Address", addr)
+			if is_saudi(a.country):
+				missing = address_errors(from_address_doc(a))
+				if missing:
+					frappe.throw(_("The customer's address {0} needs the national address for ZATCA: {1}.").format(addr, ", ".join(missing)),
+						title=_("ZATCA - buyer address incomplete"))
+
 	if doc.get("is_return") or doc.get("is_debit_note"):
 		legacy = [r for r in doc.get("fatoora_billing_references") or [] if not r.get("reference_invoice") and r.get("legacy_invoice_no")]
 		if legacy and not cint(s.get("allow_legacy_credit_notes")):
@@ -164,7 +207,9 @@ def _validate_prepayments(doc, s, submitting):
 			frappe.throw(_("Advance invoice {0} is in {1}; this invoice is in {2}").format(r.prepayment_invoice, adv.currency, doc.currency))
 		if adv.fatoora_status not in FINAL_OK:
 			frappe.throw(_("Advance invoice {0} is not yet accepted by ZATCA ({1})").format(r.prepayment_invoice, adv.fatoora_status or "-"))
-		xml = frappe.db.get_value("Fatoora Invoice", adv.fatoora_invoice, "signed_xml")
+		from .xml_store import restore
+
+		xml = restore(frappe.db.get_value("Fatoora Invoice", adv.fatoora_invoice, "signed_xml") or "")
 		info = prepayment_from_xml(xml) if xml else {"category": "S", "percent": 15, "taxable": 0, "exemption_code": None, "categories": 1}
 		if info["categories"] > 1:
 			frappe.throw(_("Advance invoice {0} has more than one VAT category; deduct it in separate advance invoices per category").format(r.prepayment_invoice))

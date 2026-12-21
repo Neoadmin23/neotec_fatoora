@@ -51,6 +51,7 @@ def buyer_from_invoice(doc, prefer_arabic=True) -> dict:
 			street=a.address_line1,
 			additional_street=a.address_line2,
 			building_no=a.get("fatoora_building_no"),
+			additional_no=a.get("fatoora_additional_no"),
 			district=a.get("fatoora_district"),
 			city=a.city,
 			postal_code=a.pincode,
@@ -70,6 +71,9 @@ def detect_kind(doc, device) -> str:
 		return "simplified"
 	cust = frappe.get_cached_doc("Customer", doc.customer) if doc.get("customer") else None
 	vat = (doc.get("tax_id") or (cust and cust.get("tax_id")) or "").strip()
+	btype = cust and cust.get("fatoora_buyer_type")
+	if btype:  # chosen on the customer: businesses (VAT or not) and foreign customers get tax invoices
+		return "simplified" if btype == "Individual" else "standard"
 	if device.b2b_rule == "Customer Type is Company":
 		return "standard" if (cust and cust.customer_type == "Company" and vat) else "simplified"
 	return "standard" if vat else "simplified"
@@ -253,7 +257,7 @@ def invoice_to_dict(doc, device, icv: int, pih: str) -> dict:
 		"icv": icv,
 		"pih": pih,
 		"billing_references": billing_references(doc),
-		"instruction_note": doc.get("fatoora_reason") or doc.get("remarks") or ("Return" if subtype == "credit" else "Adjustment"),
+		"instruction_note": (doc.get("fatoora_reason") or "").strip() or None,
 		"payment_means_code": _payment_means(doc),
 		"supply_date": str(getdate(doc.get("fatoora_supply_date") or doc.posting_date)),
 		"supply_end_date": str(getdate(doc.fatoora_supply_end_date)) if doc.get("fatoora_supply_end_date") else None,
@@ -290,16 +294,16 @@ def _validate_standard_buyer(buyer, export=False):
 		missing.append(_("customer name"))
 	if not export and not buyer.get("vat") and not buyer.get("id"):
 		missing.append(_("VAT number or other ID (Customer > ZATCA ID)"))
+	from .ksa_data import address_errors, party_id_error, vat_error
+
+	if buyer.get("vat") and buyer.get("country", "SA") == "SA" and vat_error(buyer["vat"]):
+		missing.append(vat_error(buyer["vat"]))
+	if buyer.get("id") and party_id_error(buyer.get("id_scheme"), buyer["id"]):
+		missing.append(party_id_error(buyer.get("id_scheme"), buyer["id"]))
 	if buyer.get("country", "SA") == "SA":
-		for key, label in (
-			("street", _("street (Address Line 1)")),
-			("building_no", _("building number")),
-			("district", _("district")),
-			("city", _("city")),
-			("postal_code", _("postal code")),
-		):
-			if not buyer.get(key):
-				missing.append(label)
+		missing += address_errors(buyer)
+	elif not (buyer.get("street") and buyer.get("city")):
+		missing.append(_("street and city"))
 	if missing:
 		frappe.throw(
 			_("A ZATCA standard (B2B) invoice needs the buyer's {0}. Complete the customer and address, or set Invoice Type to Simplified.").format(", ".join(missing)),
@@ -317,7 +321,7 @@ def seller_from_supplier(doc, prefer_arabic=True) -> dict:
 	addr = doc.get("supplier_address") or sup.get("supplier_primary_address")
 	if addr:
 		a = frappe.get_cached_doc("Address", addr)
-		seller.update(street=a.address_line1, building_no=a.get("fatoora_building_no"), district=a.get("fatoora_district"),
+		seller.update(street=a.address_line1, building_no=a.get("fatoora_building_no"), additional_no=a.get("fatoora_additional_no"), district=a.get("fatoora_district"),
 			city=a.city, postal_code=a.pincode, country=_country_code(a.country))
 	return seller
 
@@ -325,7 +329,7 @@ def seller_from_supplier(doc, prefer_arabic=True) -> dict:
 def buyer_from_device(device) -> dict:
 	"""Self-billed invoice: our company (the device's taxpayer) is the buyer."""
 	s = seller_from_device(device)
-	return {k: s.get(k) for k in ("name", "vat", "street", "building_no", "district", "city", "postal_code", "country")}
+	return {k: s.get(k) for k in ("name", "vat", "street", "building_no", "additional_no", "district", "city", "postal_code", "country")}
 
 
 def purchase_vat_rates(doc) -> dict:
@@ -388,7 +392,7 @@ def purchase_to_dict(doc, device, icv: int, pih: str) -> dict:
 		"icv": icv,
 		"pih": pih,
 		"billing_references": refs,
-		"instruction_note": doc.get("fatoora_reason") or doc.get("remarks") or ("Return" if subtype == "credit" else "Adjustment"),
+		"instruction_note": (doc.get("fatoora_reason") or "").strip() or None,
 		"payment_means_code": "30",
 		"supply_date": str(getdate(doc.get("fatoora_supply_date") or doc.posting_date)),
 		"order_reference": None,

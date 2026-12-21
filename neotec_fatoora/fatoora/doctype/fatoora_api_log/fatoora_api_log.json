@@ -150,6 +150,7 @@
   {
    "fieldname": "response",
    "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
    "label": "Response Body",
    "read_only": 1
   }

@@ -29,6 +29,8 @@
   "error_count",
   "warning_count",
   "last_message",
+  "sync_note",
+  "next_attempt",
   "vat_difference",
   "local_warnings",
   "section_break_2",
@@ -43,6 +45,7 @@
   "qr_code",
   "signed_xml",
   "cleared_xml",
+  "zatca_messages",
   "zatca_response"
  ],
  "fields": [
@@ -204,6 +207,19 @@
    "read_only": 1
   },
   {
+   "fieldname": "sync_note",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Why Not Synced / Last Result",
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_attempt",
+   "fieldtype": "Datetime",
+   "label": "Next Try",
+   "read_only": 1
+  },
+  {
    "fieldname": "vat_difference",
    "fieldtype": "Currency",
    "label": "VAT Difference (ERPNext - ZATCA)",
@@ -276,18 +292,28 @@
   {
    "fieldname": "signed_xml",
    "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
    "label": "Signed XML",
    "read_only": 1
   },
   {
    "fieldname": "cleared_xml",
    "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
    "label": "Cleared XML (from ZATCA)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "zatca_messages",
+   "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
+   "label": "All ZATCA Errors And Warnings",
    "read_only": 1
   },
   {
    "fieldname": "zatca_response",
    "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
    "label": "ZATCA Response",
    "read_only": 1
   }

@@ -43,7 +43,7 @@ cert = (x509.CertificateBuilder().subject_name(csr.subject)
         .not_valid_before(now).not_valid_after(now + datetime.timedelta(days=365)).sign(ca_key, hashes.SHA256()))
 bst = base64.b64encode(base64.b64encode(cert.public_bytes(serialization.Encoding.DER))).decode()
 
-seller = {"name": "شركة اختبار", "vat": "399999999900003", "crn": "1010010000", "street": "King Fahd", "building_no": "1234",
+seller = {"name": "شركة اختبار", "vat": "399999999900003", "crn": "1010010000", "street": "King Fahd", "building_no": "1234", "additional_no": "6829",
           "district": "Olaya", "city": "Riyadh", "postal_code": "12345", "country": "SA"}
 PIH = "NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ=="
 docs = samples.sample_documents(seller, "1100")
@@ -62,7 +62,7 @@ SCEN = {
     "advance deduct": {"prepayments": [{"id": "ADV-1", "uuid": "3cf5ee18-ee25-44ea-a444-2c37ba7f28be", "issue_date": "2026-11-01",
                        "issue_time": "10:00:00", "taxable": 50, "category": "S", "percent": 15}], "rounding": 0.03},
     "self-billed": {"flags": {"self_billed": 1}, "seller": {"name": "مورد", "vat": "300000000000003", "crn": "1010101010", "street": "Olaya",
-                    "building_no": "1111", "district": "Olaya", "city": "Riyadh", "postal_code": "12222", "country": "SA"}},
+                    "building_no": "1111", "additional_no": "5555", "district": "Olaya", "city": "Riyadh", "postal_code": "12222", "country": "SA"}},
     "self-billed credit": {"flags": {"self_billed": 1}, "subtype": "credit", "billing_references": ["PINV-1"], "instruction_note": "Return"},
     "retention note": {"note": "Retention 10% SAR 115.00 withheld until 2027-06-30. / محتجز ضمان 10% SAR 115.00 حتى 2027-06-30."},
     "zero-rated deduct": {"lines": [{"id": 1, "name": "Export", "qty": 1, "unit_price": 100, "tax_category": "Z", "tax_percent": 0,

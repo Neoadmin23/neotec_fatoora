@@ -22,6 +22,7 @@ def sample_documents(seller: dict, invoice_types: str = "1100") -> list:
 		"vat": "399999999800003",
 		"street": "Prince Sultan",
 		"building_no": "2322",
+		"additional_no": "8711",
 		"district": "Al-Murabba",
 		"city": "Riyadh",
 		"postal_code": "23333",

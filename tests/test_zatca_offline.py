@@ -22,7 +22,7 @@ bst = base64.b64encode(base64.b64encode(cert.public_bytes(serialization.Encoding
 zc = crypto.ZatcaCertificate(bst)
 print("issuer:", zc.issuer_name)
 
-seller = {"name":"Neotec Test","vat":"399999999900003","crn":"1010010000","street":"King Fahd","building_no":"1234","district":"Olaya","city":"Riyadh","postal_code":"12211","country":"SA"}
+seller = {"name":"Neotec Test","vat":"399999999900003","crn":"1010010000","street":"King Fahd","building_no":"1234","additional_no":"6829","district":"Olaya","city":"Riyadh","postal_code":"12211","country":"SA"}
 pih = "NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ=="
 for i, d in enumerate(samples.sample_documents(seller), start=1):
     d["icv"], d["pih"] = i, pih
