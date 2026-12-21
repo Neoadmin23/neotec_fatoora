@@ -16,8 +16,8 @@ for n in ("date_diff", "get_datetime", "now_datetime"):
     setattr(u, n, lambda *a, **k: None)
 fr.utils = u
 STORE = {
-    ("Customer", "C-OK"): O(tax_id="300409324100003", customer_primary_address="A-OK"),
-    ("Customer", "C-BAD"): O(tax_id="30040932410003", fatoora_id_scheme="CRN", fatoora_id_number="101061927", customer_primary_address="A-BAD"),
+    ("Customer", "C-OK"): O(tax_id="300409324100003", customer_primary_address="A-OK", customer_type="Company"),
+    ("Customer", "C-BAD"): O(customer_type="Company", tax_id="30040932410003", fatoora_id_scheme="CRN", fatoora_id_number="101061927", customer_primary_address="A-BAD"),
     ("Customer", "C-DE"): O(tax_id="DE123456789", customer_primary_address="A-DE"),
     ("Address", "A-OK"): O(country="Saudi Arabia", address_line1="Al Jamiah St", fatoora_building_no="9553", fatoora_additional_no="2468",
                            fatoora_district="Al Jamiah", city="Riyadh", pincode="12642"),
@@ -37,10 +37,10 @@ def run(**k):
     return rep
 
 r = run(customer="C-OK")
-assert not r.errors and {i["title"] for i in r.items} == {"Customer VAT number", "Customer national address"}, r.items
+assert not r.errors and {i["title"] for i in r.items} == {"Customer type for ZATCA", "Customer VAT number", "Customer national address"}, r.items
 r = run(customer="C-BAD", is_return=1, fatoora_reason="No Remarks")
 titles = {i["title"] for i in r.errors}
-assert titles == {"Credit / debit note reason", "Customer VAT number", "Customer ID", "Customer national address"}, titles
+assert titles == {"Customer type for ZATCA", "Credit / debit note reason", "Customer VAT number", "Customer ID", "Customer national address"}, titles
 addr = [i for i in r.errors if i["title"] == "Customer national address"][0]["detail"]
 assert "building number" in addr and "additional number" in addr and "postal code" in addr, addr
 assert not run(customer="C-DE").errors, "a foreign customer keeps its own VAT format"

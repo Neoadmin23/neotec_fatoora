@@ -52,6 +52,7 @@ scheduler_events = {
 	"hourly": [
 		"neotec_fatoora.fatoora.events.alert_unsent",
 		"neotec_fatoora.fatoora.monitor.health_check",
+		"neotec_fatoora.fatoora.syncinfo.refresh_waiting",
 	],
 	"daily": [
 		"neotec_fatoora.fatoora.onboarding.certificate_expiry_alerts",

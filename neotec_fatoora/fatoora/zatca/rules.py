@@ -30,6 +30,7 @@ ID_FORMATS = {
 	"IQA": (r"2[0-9]{9}", "Iqama must be exactly 10 digits starting with 2"),
 	"CRN": (r"[0-9]{10}", "commercial registration must be exactly 10 digits"),
 	"700": (r"7[0-9]{9}", "700 number must be exactly 10 digits starting with 7"),
+	"TIN": (r"[0-9]{10}", "tax identification number (TIN) must be exactly 10 digits"),
 }
 
 

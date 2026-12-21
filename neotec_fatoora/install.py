@@ -39,6 +39,7 @@ def after_migrate():
 	ensure_fatoora_fields()
 	ensure_settings()
 	ensure_print_default()
+	ensure_customer_rules()
 	frappe.db.commit()
 
 
@@ -47,6 +48,20 @@ OTHER_ZATCA_APPS = ("ksa_vat", "ksa", "zatca_erpgulf", "ksa_compliance", "zatca_
 
 def other_zatca_apps() -> list:
 	return [a for a in frappe.get_installed_apps() if a in OTHER_ZATCA_APPS]
+
+
+BUYER_TYPES = ("VAT Registered Business", "Business Not VAT Registered", "Individual", "Foreign Customer")
+
+
+def ensure_customer_rules():
+	"""Tax ID is required for VAT-registered business customers (standard ERPNext field, so a property setter)."""
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	make_property_setter("Customer", "tax_id", "mandatory_depends_on", "eval:doc.fatoora_buyer_type=='VAT Registered Business'", "Code",
+		validate_fields_for_doctype=False)
+	make_property_setter("Customer", "tax_id", "description",
+		"VAT number: exactly 15 digits, starting and ending with 3. Required for ZATCA for VAT registered businesses.", "Small Text",
+		validate_fields_for_doctype=False)
 
 
 def ensure_print_default():
@@ -97,6 +112,8 @@ def _invoice_fields():
 		{"fieldname": "fatoora_cb", "fieldtype": "Column Break", "insert_after": "fatoora_discount_reason"},
 		{"fieldname": "fatoora_status", "fieldtype": "Data", "label": "ZATCA Status", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_cb", "in_standard_filter": 1},
 		{"fieldname": "fatoora_uuid", "fieldtype": "Data", "label": "ZATCA UUID", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_status"},
+		{"fieldname": "fatoora_message", "fieldtype": "Small Text", "label": "ZATCA Message", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_uuid",
+			"description": "Why the invoice is not synced yet, or ZATCA's last answer"},
 		{"fieldname": "fatoora_invoice", "fieldtype": "Link", "options": "Fatoora Invoice", "label": "ZATCA Record", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_uuid"},
 		{"fieldname": "fatoora_qr", "fieldtype": "Long Text", "label": "ZATCA QR", "read_only": 1, "hidden": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_invoice"},
 		{"fieldname": "fatoora_flags_section", "fieldtype": "Section Break", "label": "ZATCA Invoice Kind", "collapsible": 1, "insert_after": "fatoora_qr"},
@@ -142,6 +159,8 @@ def _purchase_fields():
 		{"fieldname": "fatoora_cb", "fieldtype": "Column Break", "insert_after": "fatoora_supply_date"},
 		{"fieldname": "fatoora_status", "fieldtype": "Data", "label": "ZATCA Status", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_cb"},
 		{"fieldname": "fatoora_uuid", "fieldtype": "Data", "label": "ZATCA UUID", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_status"},
+		{"fieldname": "fatoora_message", "fieldtype": "Small Text", "label": "ZATCA Message", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_uuid",
+			"description": "Why the invoice is not synced yet, or ZATCA's last answer"},
 		{"fieldname": "fatoora_invoice", "fieldtype": "Link", "options": "Fatoora Invoice", "label": "ZATCA Record", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_uuid"},
 		{"fieldname": "fatoora_qr", "fieldtype": "Long Text", "label": "ZATCA QR", "read_only": 1, "hidden": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_invoice"},
 	]
@@ -187,8 +206,15 @@ def ensure_fatoora_fields():
 		"Purchase Taxes and Charges Template": _template_fields("tax_category"),
 		"Customer": [
 			{"fieldname": "fatoora_customer_name_ar", "fieldtype": "Data", "label": "Customer Name (Arabic)", "insert_after": "customer_name", "translatable": 0},
-			{"fieldname": "fatoora_id_scheme", "fieldtype": "Select", "label": "ZATCA Buyer ID Type", "options": "\nNAT\nIQA\nPAS\nCRN\nMOM\nMLS\n700\nSAG\nGCC\nTIN\nOTH", "insert_after": "tax_id"},
-			{"fieldname": "fatoora_id_number", "fieldtype": "Data", "label": "ZATCA Buyer ID Number", "insert_after": "fatoora_id_scheme"},
+			{"fieldname": "fatoora_buyer_type", "fieldtype": "Select", "label": "ZATCA Customer Type", "insert_after": "tax_id", "reqd": 1,
+				"options": "\n" + "\n".join(BUYER_TYPES),
+				"description": "Required for ZATCA. Decides which IDs are required and whether invoices are standard (B2B) or simplified (B2C). Left empty by an import or the till, it is set from the customer type, VAT number and address."},
+			{"fieldname": "fatoora_id_scheme", "fieldtype": "Select", "label": "ZATCA Buyer ID Type", "options": "\nCRN\n700\nMOM\nMLS\nSAG\nTIN\nNAT\nIQA\nPAS\nGCC\nOTH",
+				"insert_after": "fatoora_buyer_type", "mandatory_depends_on": "eval:doc.fatoora_buyer_type=='Business Not VAT Registered'",
+				"description": "CRN = commercial registration (10 digits). Required for ZATCA when the business is not VAT registered."},
+			{"fieldname": "fatoora_id_number", "fieldtype": "Data", "label": "ZATCA Buyer ID Number", "insert_after": "fatoora_id_scheme",
+				"mandatory_depends_on": "eval:doc.fatoora_buyer_type=='Business Not VAT Registered' || !!doc.fatoora_id_scheme",
+				"description": "Exact format: CRN 10 digits, 700 number 10 digits starting with 7, national ID 10 digits starting with 1, Iqama 10 digits starting with 2."},
 		],
 	}
 	if frappe.db.exists("DocType", "POS Invoice"):

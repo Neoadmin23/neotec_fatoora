@@ -247,6 +247,14 @@ def _data_checks(rep: Report, doc):
 	addr = doc.get("customer_address") or cust.get("customer_primary_address")
 	a = frappe.get_doc("Address", addr) if addr else None
 	saudi = not a or is_saudi(a.country)
+	from .ksa_data import INDIVIDUAL, customer_errors, infer_buyer_type
+
+	btype = cust.get("fatoora_buyer_type") or infer_buyer_type(cust.get("customer_type"), vat, not saudi)
+	problems = customer_errors(btype, vat, cust.get("fatoora_id_scheme"), cust.get("fatoora_id_number"))
+	rep.add(ERROR if problems else OK, _("Customer type for ZATCA"),
+		(_(btype) + ": " + "; ".join(problems)) if problems else _(btype) + ((" " + _("(not chosen on the customer yet)")) if not cust.get("fatoora_buyer_type") else ""))
+	if btype != INDIVIDUAL and (doc.get("fatoora_invoice_type") or "Auto") == "Simplified":
+		rep.add(WARN, _("Invoice type"), _("The customer is a {0} but this invoice is set to Simplified (B2C) by hand").format(_(btype)))
 	if vat and saudi:
 		err = vat_error(vat)
 		rep.add(ERROR if err else OK, _("Customer VAT number"), err or vat)

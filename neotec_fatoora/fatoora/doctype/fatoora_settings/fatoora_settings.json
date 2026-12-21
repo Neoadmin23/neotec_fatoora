@@ -6,6 +6,7 @@
  "field_order": [
   "enabled",
   "other_zatca_apps",
+  "last_retry_run",
   "section_break_1",
   "vat_accounts",
   "section_break_2",
@@ -57,6 +58,13 @@
    "fieldname": "other_zatca_apps",
    "fieldtype": "Small Text",
    "label": "Other ZATCA Apps On This Site",
+   "read_only": 1
+  },
+  {
+   "description": "Updated every 10 minutes while the site's scheduler runs",
+   "fieldname": "last_retry_run",
+   "fieldtype": "Datetime",
+   "label": "Background Sending Last Ran",
    "read_only": 1
   },
   {

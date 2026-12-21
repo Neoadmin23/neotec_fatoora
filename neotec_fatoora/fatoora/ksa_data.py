@@ -91,20 +91,58 @@ def validate_address(doc, method=None):
 		frappe.throw(_("A Saudi address needs the national address for ZATCA: {0}.").format(", ".join(missing)), title=_("ZATCA - address incomplete"))
 
 
+VAT_BUSINESS, NON_VAT_BUSINESS, INDIVIDUAL, FOREIGN = "VAT Registered Business", "Business Not VAT Registered", "Individual", "Foreign Customer"
+
+
+def infer_buyer_type(customer_type, tax_id, foreign: bool) -> str:
+	"""ZATCA customer type when nobody chose one (an import, the till, a converted lead) (pure)."""
+	if foreign:
+		return FOREIGN
+	if (customer_type or "") == "Company":
+		return VAT_BUSINESS if (tax_id or "").strip() else NON_VAT_BUSINESS
+	return INDIVIDUAL
+
+
+def customer_errors(buyer_type, tax_id, id_scheme, id_number) -> list:
+	"""What a customer of this ZATCA type still needs (pure)."""
+	out = []
+	tax_id, id_number = (tax_id or "").strip(), (id_number or "").strip()
+	if buyer_type == VAT_BUSINESS:
+		if not tax_id:
+			out.append(_("Tax ID (VAT number) is required for a VAT registered business"))
+		elif vat_error(tax_id):
+			out.append(vat_error(tax_id))
+	elif buyer_type == NON_VAT_BUSINESS:
+		if not id_number:
+			out.append(_("ZATCA Buyer ID Number is required for a business that is not VAT registered (usually its CR, 10 digits)"))
+		if tax_id and vat_error(tax_id):
+			out.append(vat_error(tax_id))
+	elif buyer_type == FOREIGN:
+		if not tax_id and not id_number:
+			out.append(_("A foreign customer needs its tax number in Tax ID, or an ID in ZATCA Buyer ID Number"))
+	elif tax_id and vat_error(tax_id):  # individual with a VAT number given
+		out.append(vat_error(tax_id))
+	if id_number:
+		err = party_id_error(id_scheme or "OTH", id_number)
+		if err:
+			out.append(err)
+	return out
+
+
 def validate_customer(doc, method=None):
-	"""Customer: Saudi VAT number and buyer ID in their exact formats."""
+	"""Customer: the ZATCA customer type decides which IDs are required, each in its exact format."""
 	if doc.get("tax_id"):
-		v = normalize_number(doc.tax_id)
-		if v[:1] == "3" or len(v) == 15 or v.isascii() and v.isdigit():
-			doc.tax_id = v
-			err = vat_error(v)
-			if err and not _foreign_customer(doc):
-				frappe.throw(err, title=_("ZATCA - customer VAT number"))
+		v = str(doc.tax_id).strip()
+		doc.tax_id = normalize_number(v) if any(c.isdigit() for c in v) and not any(c.isalpha() for c in v) else v
 	if doc.get("fatoora_id_number"):
 		doc.fatoora_id_number = normalize_number(doc.fatoora_id_number)
-		err = party_id_error(doc.get("fatoora_id_scheme") or "OTH", doc.fatoora_id_number)
-		if err:
-			frappe.throw(err, title=_("ZATCA - buyer ID"))
+	if not doc.get("fatoora_buyer_type"):
+		doc.fatoora_buyer_type = infer_buyer_type(doc.get("customer_type"), doc.get("tax_id"), _foreign_customer(doc))
+	if doc.fatoora_buyer_type in (VAT_BUSINESS, NON_VAT_BUSINESS) and doc.get("fatoora_id_number") and not doc.get("fatoora_id_scheme"):
+		doc.fatoora_id_scheme = "CRN"
+	missing = customer_errors(doc.fatoora_buyer_type, doc.get("tax_id"), doc.get("fatoora_id_scheme"), doc.get("fatoora_id_number"))
+	if missing:
+		frappe.throw("<br>".join(missing), title=_("ZATCA - customer {0}").format(_(doc.fatoora_buyer_type)))
 
 
 def _foreign_customer(doc) -> bool:

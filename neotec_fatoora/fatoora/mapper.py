@@ -71,6 +71,9 @@ def detect_kind(doc, device) -> str:
 		return "simplified"
 	cust = frappe.get_cached_doc("Customer", doc.customer) if doc.get("customer") else None
 	vat = (doc.get("tax_id") or (cust and cust.get("tax_id")) or "").strip()
+	btype = cust and cust.get("fatoora_buyer_type")
+	if btype:  # chosen on the customer: businesses (VAT or not) and foreign customers get tax invoices
+		return "simplified" if btype == "Individual" else "standard"
 	if device.b2b_rule == "Customer Type is Company":
 		return "standard" if (cust and cust.customer_type == "Company" and vat) else "simplified"
 	return "standard" if vat else "simplified"

@@ -60,6 +60,17 @@ neotec_fatoora.tax_setup_dialog = function (company, after) {
 	suggest();
 };
 
+neotec_fatoora.show_sync_result = neotec_fatoora.show_sync_result || function (d) {
+	const esc = frappe.utils.escape_html;
+	const lines = (d.zatca_messages || "").split("\n").filter(Boolean)
+		.map((l) => `<li style="color:${l.startsWith("ERROR") ? "var(--red-600)" : "var(--orange-600)"}">${esc(l)}</li>`).join("");
+	frappe.msgprint({
+		title: __("ZATCA: {0}", [__(d.status)]),
+		indicator: ["Cleared", "Reported"].includes(d.status) ? "green" : d.status === "Rejected" ? "red" : "orange",
+		message: `<p>${esc(d.sync_note || "")}</p>${lines ? `<ul>${lines}</ul>` : ""}`,
+	});
+};
+
 // ---- Check ZATCA on a draft: everything submit would do, nothing saved or sent
 neotec_fatoora.zatca_check = function (frm, quiet) {
 	const run = () => frappe.call({
@@ -158,13 +169,19 @@ neotec_fatoora.zatca_check_button = function (frm) {
 			const s = frm.doc.fatoora_status;
 			if (!s || frm.doc.docstatus !== 1) return;
 			frm.dashboard.add_indicator(__("ZATCA: {0}", [__(s)]), OK.includes(s) ? "green" : s === "Rejected" ? "red" : "orange");
+			if (!OK.includes(s) && frm.doc.fatoora_invoice) {
+				frappe.call({ method: "neotec_fatoora.fatoora.syncinfo.why", args: { fatoora_invoice: frm.doc.fatoora_invoice } }).then((r) => {
+					const w = r.message || {};
+					if (w.reason) frm.dashboard.set_headline_alert(`<b>${__("ZATCA: why not synced")}:</b> ${frappe.utils.escape_html(w.reason)}`, s === "Rejected" ? "red" : "orange");
+				});
+			}
 			if (!OK.includes(s)) {
 				frm.add_custom_button(__("Resend to ZATCA"), () =>
 					frappe.call({
 						method: "neotec_fatoora.fatoora.events.resend_for_invoice",
 						args: { doctype: frm.doctype, name: frm.doc.name },
 						freeze: true,
-					}).then((r) => { frappe.show_alert(__("ZATCA: {0}", [r.message])); frm.reload_doc(); }),
+					}).then(() => frm.reload_doc()).then(() => frappe.db.get_doc("Fatoora Invoice", frm.doc.fatoora_invoice)).then((d) => neotec_fatoora.show_sync_result(d)),
 					__("ZATCA")
 				);
 			}

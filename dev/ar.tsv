@@ -756,3 +756,49 @@ type	النوع
 {0} needs: {1}	{0} يحتاج: {1}
 {0} warning(s) to review	{0} تحذير للمراجعة
 {0} · {1} · connected	{0} · {1} · مربوط
+(not chosen on the customer yet)	(لم يُحدد في العميل بعد)
+Next try at {0}.	المحاولة التالية في {0}.
+A foreign customer needs its tax number in Tax ID, or an ID in ZATCA Buyer ID Number	العميل الأجنبي يحتاج رقمه الضريبي في Tax ID أو معرّفاً في رقم معرّف المشتري
+Accepted by ZATCA ({0})	قبلتها الهيئة ({0})
+Accepted by ZATCA with {0} warning(s): {1}	قبلتها الهيئة مع {0} تحذير: {1}
+All ZATCA Errors And Warnings	جميع أخطاء وتحذيرات الهيئة
+Background Sending Last Ran	آخر تشغيل للإرسال في الخلفية
+Background sending has never run on this site. Check that the scheduler and background workers are running, or click 'Send to ZATCA again'.	لم يعمل الإرسال في الخلفية على هذا الموقع أبداً. تأكد من تشغيل المجدول والعمليات الخلفية، أو اضغط "إرسال إلى الهيئة مجدداً".
+Background sending last ran {0} minutes ago, so the site's scheduler or workers seem stopped. Check them, or click 'Send to ZATCA again'.	آخر تشغيل للإرسال في الخلفية قبل {0} دقيقة، ويبدو أن المجدول أو العمليات الخلفية متوقفة. افحصها أو اضغط "إرسال إلى الهيئة مجدداً".
+Could not be sent: {0}: {1}. Next try at {2}.	تعذّر الإرسال: {0}: {1}. المحاولة التالية في {2}.
+Customer type for ZATCA	نوع العميل للهيئة
+Customer {0} ({1}) is not complete for ZATCA:	بيانات العميل {0} ({1}) غير مكتملة للهيئة:
+Customer {0} is a {1}, but device {2} only issues simplified (B2C) invoices. Use a device that issues standard invoices.	العميل {0} من نوع {1}، لكن الجهاز {2} يصدر فواتير مبسطة فقط. استخدم جهازاً يصدر الفواتير الضريبية.
+Invoice type	نوع الفاتورة
+Next Try	المحاولة التالية
+Not sent yet although background sending is running. Open the Error Log for 'ZATCA', or click 'Send to ZATCA again' to see the reason.	لم تُرسل بعد رغم عمل الإرسال في الخلفية. افتح سجل الأخطاء وابحث عن "ZATCA"، أو اضغط "إرسال إلى الهيئة مجدداً" لمعرفة السبب.
+Queued: it is sent within a few minutes.	في قائمة الانتظار: تُرسل خلال دقائق.
+Rejected by ZATCA with {0} error(s): {1}. Fix the cause, then issue a credit note and a new invoice.	رفضتها الهيئة مع {0} خطأ: {1}. صحّح السبب ثم أصدر إشعار دائن وفاتورة جديدة.
+Sending to ZATCA	جارٍ الإرسال إلى الهيئة
+Sending to ZATCA is paused in Fatoora Settings ('Send Invoices To ZATCA' is off).	الإرسال إلى الهيئة متوقف في إعدادات فاتورة (خيار "إرسال الفواتير إلى الهيئة" غير مفعّل).
+Tax ID (VAT number) is required for a VAT registered business	الرقم الضريبي مطلوب للمنشأة المسجلة في ضريبة القيمة المضافة
+The customer is a {0} but this invoice is set to Simplified (B2C) by hand	العميل من نوع {0} لكن هذه الفاتورة محددة يدوياً كمبسطة (B2C)
+The site's background scheduler is off, so nothing is sent automatically. Turn the scheduler on for this site, or click 'Send to ZATCA again'.	المجدول في الخلفية متوقف على الموقع، لذا لا يُرسل شيء تلقائياً. شغّل المجدول للموقع أو اضغط "إرسال إلى الهيئة مجدداً".
+Updated every 10 minutes while the site's scheduler runs	يُحدّث كل 10 دقائق ما دام مجدول الموقع يعمل
+Waiting for the next 10-minute batch.	بانتظار الدفعة التالية خلال 10 دقائق.
+Waiting for the next 10-minute run of background sending.	بانتظار التشغيل التالي للإرسال في الخلفية خلال 10 دقائق.
+Why Not Synced / Last Result	سبب عدم المزامنة / آخر نتيجة
+Why not synced	سبب عدم المزامنة
+ZATCA - customer details	الهيئة - بيانات العميل
+ZATCA - customer {0}	الهيئة - العميل {0}
+ZATCA - invoice type	الهيئة - نوع الفاتورة
+ZATCA Buyer ID Number is required for a business that is not VAT registered (usually its CR, 10 digits)	رقم معرّف المشتري مطلوب للمنشأة غير المسجلة في الضريبة (عادة السجل التجاري، 10 أرقام)
+ZATCA Customer Type	نوع العميل للهيئة
+ZATCA Message	رسالة الهيئة
+ZATCA answered HTTP {0}.	ردّت الهيئة HTTP {0}.
+ZATCA answered HTTP {0}: {1}.	ردّت الهيئة HTTP {0}: {1}.
+ZATCA could not be reached: {0}.{1}	تعذّر الوصول إلى الهيئة: {0}.{1}
+ZATCA refused the device's credentials (HTTP {0}). Renew or reconnect the device.{1}	رفضت الهيئة بيانات اعتماد الجهاز (HTTP {0}). جدّد الجهاز أو أعد ربطه.{1}
+ZATCA's service had an error (HTTP {0}). It will be retried.{1}	حدث خطأ في خدمة الهيئة (HTTP {0}). ستُعاد المحاولة.{1}
+ZATCA: why not synced	الهيئة: سبب عدم المزامنة
+no response	لا يوجد رد
+VAT Registered Business	منشأة مسجلة في ضريبة القيمة المضافة
+Business Not VAT Registered	منشأة غير مسجلة في الضريبة
+Individual	فرد
+Foreign Customer	عميل أجنبي
+tax identification number (TIN) must be exactly 10 digits	الرقم المميز (TIN) يجب أن يكون 10 أرقام بالضبط

@@ -135,6 +135,24 @@ def validate_invoice(doc, method=None):
 		if err:
 			frappe.throw(err, title=_("ZATCA - Credit / Debit Note Reason"))
 
+	# ---- the customer's ZATCA type and IDs (customers saved before v1.4.4 are checked here)
+	if submitting and doc.get("customer"):
+		from .ksa_data import INDIVIDUAL, customer_errors, infer_buyer_type
+
+		cust = frappe.get_cached_doc("Customer", doc.customer)
+		caddr = cust.get("customer_primary_address")
+		foreign = bool(caddr) and not is_saudi(frappe.db.get_value("Address", caddr, "country"))
+		btype = cust.get("fatoora_buyer_type") or infer_buyer_type(cust.get("customer_type"), doc.get("tax_id") or cust.get("tax_id"), foreign)
+		problems = customer_errors(btype, doc.get("tax_id") or cust.get("tax_id"), cust.get("fatoora_id_scheme"), cust.get("fatoora_id_number"))
+		if problems:
+			frappe.throw(_("Customer {0} ({1}) is not complete for ZATCA:").format(doc.customer, _(btype)) + "<br>" + "<br>".join(problems),
+				title=_("ZATCA - customer details"))
+		if btype != INDIVIDUAL and device and not device.phase.startswith("Phase 1"):
+			kind = detect_kind(doc, device)
+			if kind == "simplified" and (doc.get("fatoora_invoice_type") or "Auto") != "Simplified":
+				frappe.throw(_("Customer {0} is a {1}, but device {2} only issues simplified (B2C) invoices. Use a device that issues standard invoices.").format(
+					doc.customer, _(btype), device.name), title=_("ZATCA - invoice type"))
+
 	# ---- buyer's national address: complete whenever an address is on the invoice
 	if submitting and doc.get("customer"):
 		addr = doc.get("customer_address") or frappe.get_cached_value("Customer", doc.customer, "customer_primary_address")

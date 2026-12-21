@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.3)
+# Neotec Fatoora (v1.4.4)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -149,10 +149,22 @@ invoices.
   `python tests/test_tax_templates_offline.py`,
   `python tests/test_v14_offline.py`,
   `python tests/test_v141_offline.py`, `python tests/test_v142_offline.py`,
-  `python tests/test_v143_offline.py`
+  `python tests/test_v143_offline.py`,
+  `python tests/test_v144_offline.py`
 - Staging: `bench --site <site> run-tests --app neotec_fatoora`
 
 ## Changelog
+
+- **1.4.4** ZATCA Customer Type on every customer (VAT Registered Business, Business Not VAT Registered,
+  Individual, Foreign Customer) decides the IDs required and whether invoices are standard (B2B) or simplified
+  (B2C): businesses and foreign customers always get tax invoices. Tax ID is mandatory for VAT registered
+  businesses, ZATCA Buyer ID Type and Number for businesses that are not, each in its exact format (TIN 10 digits
+  added). Customers created without a type (import, till, converted lead) get it from their customer type, VAT
+  number and address; older customers are checked at invoice submit and in Check ZATCA. Why not synced: every
+  invoice and ZATCA record now carries the reason it is not accepted (sending paused, scheduler off, background
+  sending not running, waiting for its batch, ZATCA unreachable, credentials refused, rejected with codes) and the
+  next try, with every ZATCA error and warning kept in full. Unexpected failures while sending are recorded on the
+  invoice instead of only in the Error Log.
 
 - **1.4.3** Check ZATCA on drafts: a button on draft Sales, POS and self-billed Purchase Invoices runs every check
   that submitting runs, builds and signs the e-invoice in memory with the device's real key and next counter, and
