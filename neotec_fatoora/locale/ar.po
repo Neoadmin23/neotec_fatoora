@@ -957,8 +957,14 @@ msgstr "سبب خصم الفاتورة (الهيئة)"
 msgid "Invoice Hash"
 msgstr "بصمة الفاتورة"
 
+msgid "Invoice Kind"
+msgstr "نوع الفاتورة"
+
 msgid "Invoice Total"
 msgstr "إجمالي الفاتورة"
+
+msgid "Invoice Type, Reason and Status"
+msgstr "نوع الفاتورة والسبب والحالة"
 
 msgid "Invoice Types"
 msgstr "أنواع الفواتير"
@@ -1518,6 +1524,9 @@ msgstr "السبب المستخدم لمرتجعات نقاط البيع"
 msgid "Reference Type"
 msgstr "نوع المرجع"
 
+msgid "References: Original Invoices and Advances"
+msgstr "المراجع: الفواتير الأصلية والدفعات المقدمة"
+
 msgid "Refresh"
 msgstr "تحديث"
 
@@ -1721,6 +1730,9 @@ msgstr "تحتاج فواتير الفوترة الذاتية إلى جهاز ا
 
 msgid "Self-billing Agreement (we issue this supplier's invoices)"
 msgstr "اتفاقية فوترة ذاتية (نصدر فواتير هذا المورد)"
+
+msgid "Self-billing and VAT Return"
+msgstr "الفوترة الذاتية والإقرار الضريبي"
 
 msgid "Seller (as registered with ZATCA)"
 msgstr "البائع (كما هو مسجل لدى الهيئة)"

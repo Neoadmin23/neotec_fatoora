@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.7)
+# Neotec Fatoora (v1.4.8)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -153,10 +153,16 @@ invoices.
   `python tests/test_v144_offline.py`,
   `python tests/test_v145_offline.py`,
   `python tests/test_v146_offline.py`,
-  `python tests/test_v147_offline.py`
+  `python tests/test_v147_offline.py`,
+  `python tests/test_v148_offline.py`
 - Staging: `bench --site <site> run-tests --app neotec_fatoora`
 
 ## Changelog
+
+- **1.4.8** ZATCA fields now have their own 'ZATCA' tab, after the form's last tab, on Sales Invoice, POS Invoice,
+  Purchase Invoice, Customer, Supplier and Company, instead of sitting in More Info or other tabs. On invoices the
+  tab has sections for invoice type, reason and status; invoice kind; original invoices and advances; retention.
+  Existing sites move the fields on the next migrate; no data changes.
 
 - **1.4.7** Testing before Production: 'Run Test Invoices' on a Simulation or Sandbox device sends 19 test invoices,
   one per supported scenario, through the real signing and sending path and records ZATCA's answer per scenario in a

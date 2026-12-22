@@ -955,7 +955,13 @@ msgstr ""
 msgid "Invoice Hash"
 msgstr ""
 
+msgid "Invoice Kind"
+msgstr ""
+
 msgid "Invoice Total"
+msgstr ""
+
+msgid "Invoice Type, Reason and Status"
 msgstr ""
 
 msgid "Invoice Types"
@@ -1516,6 +1522,9 @@ msgstr ""
 msgid "Reference Type"
 msgstr ""
 
+msgid "References: Original Invoices and Advances"
+msgstr ""
+
 msgid "Refresh"
 msgstr ""
 
@@ -1718,6 +1727,9 @@ msgid "Self-billed invoices need a Phase 2 device"
 msgstr ""
 
 msgid "Self-billing Agreement (we issue this supplier's invoices)"
+msgstr ""
+
+msgid "Self-billing and VAT Return"
 msgstr ""
 
 msgid "Seller (as registered with ZATCA)"

@@ -892,3 +892,7 @@ standard	ضريبية
 this device does not issue {0} invoices	هذا الجهاز لا يصدر فواتير {0}
 {0} optional scenario(s) not accepted.	{0} سيناريو اختياري غير مقبول.
 {0} scenario(s) not accepted. Open each one for ZATCA's codes, fix the cause and run again.	{0} سيناريو غير مقبول. افتح كلاً منها لمعرفة رموز الهيئة، صحّح السبب وشغّل مجدداً.
+Invoice Kind	نوع الفاتورة
+Invoice Type, Reason and Status	نوع الفاتورة والسبب والحالة
+References: Original Invoices and Advances	المراجع: الفواتير الأصلية والدفعات المقدمة
+Self-billing and VAT Return	الفوترة الذاتية والإقرار الضريبي
