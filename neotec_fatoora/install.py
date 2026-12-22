@@ -95,7 +95,7 @@ def ensure_settings():
 
 def _invoice_fields():
 	return [
-		{"fieldname": "fatoora_section", "fieldtype": "Section Break", "label": "ZATCA E-Invoicing", "collapsible": 1, "insert_after": "remarks"},
+		{"fieldname": "fatoora_section", "fieldtype": "Section Break", "label": "Invoice Type, Reason and Status", "collapsible": 0, "insert_after": "remarks"},
 		{"fieldname": "fatoora_invoice_type", "fieldtype": "Select", "label": "ZATCA Invoice Type", "options": "Auto\nStandard\nSimplified", "default": "Auto", "insert_after": "fatoora_section", "no_copy": 1},
 		{"fieldname": "fatoora_payment_means", "fieldtype": "Select", "label": "ZATCA Payment Means", "options": "\n" + "\n".join(PAYMENT_MEANS.keys()), "insert_after": "fatoora_invoice_type"},
 		{"fieldname": "fatoora_exemption_code", "fieldtype": "Select", "label": "VAT Exemption Reason (for 0% lines)", "options": VATEX_OPTIONS, "insert_after": "fatoora_payment_means"},
@@ -116,7 +116,7 @@ def _invoice_fields():
 			"description": "Why the invoice is not synced yet, or ZATCA's last answer"},
 		{"fieldname": "fatoora_invoice", "fieldtype": "Link", "options": "Fatoora Invoice", "label": "ZATCA Record", "read_only": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_uuid"},
 		{"fieldname": "fatoora_qr", "fieldtype": "Long Text", "label": "ZATCA QR", "read_only": 1, "hidden": 1, "no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_invoice"},
-		{"fieldname": "fatoora_flags_section", "fieldtype": "Section Break", "label": "ZATCA Invoice Kind", "collapsible": 1, "insert_after": "fatoora_qr"},
+		{"fieldname": "fatoora_flags_section", "fieldtype": "Section Break", "label": "Invoice Kind", "collapsible": 0, "insert_after": "fatoora_qr"},
 		{"fieldname": "fatoora_export", "fieldtype": "Check", "label": "Export Invoice", "insert_after": "fatoora_flags_section",
 			"description": "Goods or services exported outside the Kingdom (always a standard invoice)"},
 		{"fieldname": "fatoora_third_party", "fieldtype": "Check", "label": "Third-party Invoice", "insert_after": "fatoora_export",
@@ -129,7 +129,7 @@ def _invoice_fields():
 		{"fieldname": "fatoora_is_prepayment", "fieldtype": "Check", "label": "Advance Payment Invoice (386)", "insert_after": "fatoora_flags_cb", "no_copy": 1,
 			"description": "Tax invoice for an advance received; deduct it later on the final invoice"},
 		{"fieldname": "fatoora_pmm", "fieldtype": "Check", "label": "Profit Margin Scheme (not sent to ZATCA)", "insert_after": "fatoora_is_prepayment", "no_copy": 1},
-		{"fieldname": "fatoora_refs_section", "fieldtype": "Section Break", "label": "ZATCA References", "collapsible": 1, "insert_after": "fatoora_pmm",
+		{"fieldname": "fatoora_refs_section", "fieldtype": "Section Break", "label": "References: Original Invoices and Advances", "collapsible": 1, "insert_after": "fatoora_pmm",
 			"collapsible_depends_on": "eval:(doc.fatoora_billing_references || []).length || (doc.fatoora_prepayments || []).length"},
 		{"fieldname": "fatoora_billing_references", "fieldtype": "Table", "label": "Original Invoices (credit / debit notes)", "options": "Fatoora Billing Reference",
 			"insert_after": "fatoora_refs_section", "depends_on": "eval:doc.is_return || doc.is_debit_note",
@@ -142,8 +142,7 @@ def _invoice_fields():
 def _purchase_fields():
 	"""Purchase Invoice: self-billing (we issue the supplier's tax invoice) and VAT return flags."""
 	return [
-		{"fieldname": "fatoora_section", "fieldtype": "Section Break", "label": "ZATCA", "collapsible": 1, "insert_after": "remarks",
-			"collapsible_depends_on": "eval:doc.fatoora_self_billed || doc.fatoora_customs_import"},
+		{"fieldname": "fatoora_section", "fieldtype": "Section Break", "label": "Self-billing and VAT Return", "collapsible": 0, "insert_after": "remarks"},
 		{"fieldname": "fatoora_self_billed", "fieldtype": "Check", "label": "Self-billed Invoice (we issue it for the supplier)", "insert_after": "fatoora_section",
 			"no_copy": 1, "fetch_from": "supplier.fatoora_self_billing", "fetch_if_empty": 1,
 			"description": "Signed and cleared with ZATCA by our device, with the supplier as seller. Needs a self-billing agreement with the supplier."},
@@ -179,6 +178,28 @@ def _retention_fields():
 		{"fieldname": "fatoora_retention_entry", "fieldtype": "Link", "options": "Journal Entry", "label": "Retention Journal Entry", "read_only": 1,
 			"no_copy": 1, "allow_on_submit": 1, "insert_after": "fatoora_amount_due_now"},
 	]
+
+
+TABBED = ("Sales Invoice", "POS Invoice", "Purchase Invoice", "Customer", "Supplier", "Company")
+OWN_PLAIN_FIELDS = ("company_name_ar", "cr_number", "cr_expiry")
+
+
+def in_zatca_tab(doctype: str, fields: list, existing: list) -> list:
+	"""Put an app's fields in their own 'ZATCA' tab, after the last tab of the form (pure).
+	existing: the doctype's current fieldnames in order. Fields keep their order; a field anchored to a
+	standard field is re-anchored to the field before it, so nothing lands in another tab."""
+	names = [f["fieldname"] for f in fields]
+	ours = set(names) | {"fatoora_tab"}
+	anchor = next((n for n in reversed(existing) if n not in ours and not n.startswith("fatoora_") and n not in OWN_PLAIN_FIELDS), None)
+	out = [{"fieldname": "fatoora_tab", "fieldtype": "Tab Break", "label": "ZATCA", "insert_after": anchor}]
+	prev = "fatoora_tab"
+	for f in fields:
+		f = dict(f)
+		if f.get("insert_after") not in names[: names.index(f["fieldname"])]:
+			f["insert_after"] = prev
+		out.append(f)
+		prev = f["fieldname"]
+	return out
 
 
 def ensure_fatoora_fields():
@@ -229,6 +250,10 @@ def ensure_fatoora_fields():
 			{"fieldname": "fatoora_unit_code", "fieldtype": "Data", "label": "ZATCA Unit Code (UN/ECE)", "insert_after": "uom_name",
 			 "description": "e.g. C62 (one), KGM, LTR, HUR"},
 		]
+	for dt in TABBED:
+		if dt in fields and frappe.db.exists("DocType", dt):
+			existing = [df.fieldname for df in frappe.get_meta(dt).fields]
+			fields[dt] = in_zatca_tab(dt, fields[dt], existing)
 	create_custom_fields(fields, update=True)
 	from neotec_fatoora.fatoora.uom import ensure_saudi_uoms
 

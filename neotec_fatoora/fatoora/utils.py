@@ -100,3 +100,13 @@ def invoice_qr_image(doc) -> str:
 def is_valid_vat(vat: str) -> bool:
 	v = vat or ""
 	return len(v) == 15 and all(c in "0123456789" for c in v) and v[0] == "3" and v[-1] == "3"
+
+
+def site_mismatch(device) -> str | None:
+	"""Why a Production device must not send from this site (a restored copy), or None (pure apart from the site name)."""
+	bound = (device.get("connected_on_site") or "").strip()
+	here = getattr(frappe.local, "site", None) or ""
+	if device.get("environment") == "Production" and bound and here and bound != here:
+		return _("Device {0} is a Production device connected on site {1}, and this is site {2}. Nothing is sent from a copy of the site, so a staging or test copy can never report real invoices. If this really is your production site now (for example after a move), open the device and click 'This Is The Production Site'.").format(
+			device.get("name"), bound, here)
+	return None

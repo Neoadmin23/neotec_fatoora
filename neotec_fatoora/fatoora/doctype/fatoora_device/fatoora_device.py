@@ -81,3 +81,13 @@ def prefill_from_company(company: str) -> dict:
 			postal_code=a.pincode,
 		)
 	return out
+
+
+@frappe.whitelist()
+def bind_to_this_site(device: str):
+	"""Confirm that this site is now the production site of a Production device (after a move)."""
+	frappe.only_for("System Manager")
+	old = frappe.db.get_value("Fatoora Device", device, "connected_on_site")
+	frappe.db.set_value("Fatoora Device", device, "connected_on_site", frappe.local.site)
+	frappe.get_doc("Fatoora Device", device).add_comment("Info", _("Bound to site {0} (was {1}) by {2}").format(frappe.local.site, old or "-", frappe.session.user))
+	return frappe.local.site

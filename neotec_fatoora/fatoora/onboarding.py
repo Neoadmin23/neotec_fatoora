@@ -122,6 +122,7 @@ def run(device: str, otp: str, user: str | None = None):
 				"icv": 0,
 				"last_invoice_hash": INITIAL_PIH,
 				"onboarded_on": now_datetime(),
+				"connected_on_site": frappe.local.site,
 			},
 			update_modified=False,
 		)
@@ -225,6 +226,7 @@ def run_renewal(device: str, otp: str, user: str | None = None):
 				"private_key_enc": enc(key), "csr": csr,
 				"production_token": data["binarySecurityToken"], "production_secret_enc": enc(data["secret"]),
 				"certificate_expiry": cert.not_after.replace(tzinfo=None),
+				"connected_on_site": frappe.local.site,
 			},
 			update_modified=False,
 		)

@@ -182,15 +182,51 @@ def suggest(company: str) -> dict:
 	return find_vat_accounts(company)
 
 
+def _step(report: dict, label: dict, fn):
+	"""Run one creation on its own savepoint: a failure is reported and undone alone, the rest goes on."""
+	log = getattr(frappe.local, "message_log", None)
+	mark = len(log) if log is not None else 0
+	sp = "nf_tax_setup"
+	frappe.db.savepoint(sp)
+	try:
+		return fn()
+	except Exception as exc:
+		frappe.db.rollback(save_point=sp)
+		import re
+
+		text = re.sub(r"<[^>]+>", " ", str(exc) or exc.__class__.__name__)
+		report["failed"].append(dict(label, error=" ".join(text.split())[:500]))
+		return None
+	finally:
+		if log is not None:
+			del log[mark:]  # errors go in the result, not as popups
+
+
+def _existing_note(dt, name, output_account) -> str | None:
+	"""Why an existing template may not suit: other VAT accounts, or no ZATCA category."""
+	child = {"Item Tax Template": ("Item Tax Template Detail", "tax_type"), "Sales Taxes and Charges Template": ("Sales Taxes and Charges", "account_head"),
+		"Purchase Taxes and Charges Template": ("Purchase Taxes and Charges", "account_head")}[dt]
+	accs = set(frappe.get_all(child[0], filters={"parent": name, "parenttype": dt}, pluck=child[1]))
+	notes = []
+	if dt != "Purchase Taxes and Charges Template" and output_account and accs and output_account not in accs:
+		notes.append(_("uses {0}, not {1}").format(", ".join(sorted(accs)), output_account))
+	if frappe.get_meta(dt).has_field("fatoora_tax_category") and not frappe.db.get_value(dt, name, "fatoora_tax_category"):
+		notes.append(_("no ZATCA category"))
+	return "; ".join(notes) or None
+
+
 @frappe.whitelist()
 def setup(company: str, output_account: str | None = None, input_account: str | None = None, sales: int = 1, purchase: int = 1,
-		item: int = 1, export_rule: int = 1, fill_existing: int = 1) -> dict:
-	"""Create the KSA tax setup for a company. Returns what was created, kept and updated."""
+		item: int = 1, export_rule: int = 1, fill_existing: int = 1, dry_run: int = 0) -> dict:
+	"""Create the KSA tax setup for a company. Each account, template and rule is created on its own:
+	one that ERPNext refuses is listed with the reason and the others are still created.
+	dry_run=1 only says what would be created and what already exists."""
 	frappe.only_for(("System Manager", "Fatoora Manager", "Accounts Manager"))
 	if not frappe.db.exists("Company", company):
 		frappe.throw(_("Company {0} not found").format(company))
 	co = frappe.get_cached_doc("Company", company)
-	report = {"accounts": [], "created": [], "kept": [], "updated": [], "rules": [], "notes": []}
+	dry = cint(dry_run)
+	report = {"accounts": [], "created": [], "kept": [], "updated": [], "failed": [], "rules": [], "notes": [], "dry_run": dry}
 
 	found = find_vat_accounts(company)
 	for key, given, default_name in (("output", output_account, OUTPUT_NAME), ("input", input_account, INPUT_NAME)):
@@ -199,8 +235,14 @@ def setup(company: str, output_account: str | None = None, input_account: str | 
 			if frappe.db.get_value("Account", acc, "company") != company:
 				frappe.throw(_("Account {0} does not belong to {1}").format(acc, company))
 			report["accounts"].append({"account": acc, "role": key, "created": 0})
+		elif dry:
+			acc = f"{default_name} - {co.abbr}"
+			report["accounts"].append({"account": acc, "role": key, "created": 1})
 		else:
-			acc, made = _ensure_account(company, default_name)
+			res = _step(report, {"doctype": "Account", "name": f"{default_name} - {co.abbr}"}, lambda n=default_name: _ensure_account(company, n))
+			if not res:
+				return report  # without both VAT accounts no template can be made; the reason is in 'failed'
+			acc, made = res
 			report["accounts"].append({"account": acc, "role": key, "created": int(made)})
 		if key == "output":
 			output_account = acc
@@ -208,22 +250,33 @@ def setup(company: str, output_account: str | None = None, input_account: str | 
 			input_account = acc
 	if output_account == input_account:
 		frappe.throw(_("Output and input VAT need separate accounts so the VAT return can tell them apart"))
+	for a in report["accounts"]:
+		if not a["created"]:
+			at = frappe.db.get_value("Account", a["account"], "account_type")
+			if at not in ("Tax", "Chargeable"):
+				report["notes"].append(_("{0} has account type '{1}'. ERPNext accepts only Tax or Chargeable accounts in item tax templates: set its Account Type to Tax.").format(
+					a["account"], at or _("empty")))
 
-	# output VAT is what ZATCA sees as VAT on sales
-	s = frappe.get_single("Fatoora Settings")
-	changed = False
-	for acc, kind in ((output_account, "Output"), (input_account, "Input")):
-		if not any(r.company == company and r.account == acc for r in s.vat_accounts):
-			s.append("vat_accounts", {"company": company, "account": acc, "vat_type": kind})
-			report["notes"].append(_("{0} added to the VAT accounts in Fatoora Settings").format(acc))
-			changed = True
-	if changed:
-		s.flags.ignore_permissions = True
-		s.save()
-		frappe.local.fatoora_vat_cache = {}
+	if not dry:
+		def save_settings():
+			s = frappe.get_single("Fatoora Settings")
+			changed = False
+			for acc, kind in ((output_account, "Output"), (input_account, "Input")):
+				if not any(r.company == company and r.account == acc for r in s.vat_accounts):
+					s.append("vat_accounts", {"company": company, "account": acc, "vat_type": kind})
+					report["notes"].append(_("{0} added to the VAT accounts in Fatoora Settings").format(acc))
+					changed = True
+			if changed:
+				s.flags.ignore_permissions = True
+				s.flags.ignore_mandatory = True
+				s.save()
+			frappe.local.fatoora_vat_cache = {}
+			return True
 
-	if cint(sales):
-		_ensure_tax_category(EXPORT_TAX_CATEGORY)
+		_step(report, {"doctype": "Fatoora Settings", "name": _("VAT accounts")}, save_settings)
+		if cint(sales):
+			_step(report, {"doctype": "Tax Category", "name": EXPORT_TAX_CATEGORY}, lambda: _ensure_tax_category(EXPORT_TAX_CATEGORY) or True)
+
 	docs = plan(co.abbr, output_account, input_account, cint(sales), cint(purchase), cint(item), co.cost_center)
 	for d in docs:
 		dt = d["doctype"]
@@ -231,10 +284,14 @@ def setup(company: str, output_account: str | None = None, input_account: str | 
 			continue
 		meta = frappe.get_meta(dt)
 		if frappe.db.exists(dt, d["name"]):
-			if cint(fill_existing) and _set_fields(dt, d["name"], d["values"]):
-				report["updated"].append({"doctype": dt, "name": d["name"]})
+			note = _existing_note(dt, d["name"], output_account)
+			if not dry and cint(fill_existing) and _step(report, {"doctype": dt, "name": d["name"]}, lambda d=d: _set_fields(dt, d["name"], d["values"])):
+				report["updated"].append({"doctype": dt, "name": d["name"], "note": _existing_note(dt, d["name"], output_account)})
 			else:
-				report["kept"].append({"doctype": dt, "name": d["name"]})
+				report["kept"].append({"doctype": dt, "name": d["name"], "note": note})
+			continue
+		if dry:
+			report["created"].append({"doctype": dt, "name": d["name"]})
 			continue
 		values = {k: v for k, v in d["values"].items() if k in ("title", "taxes") or meta.has_field(k)}
 		if not values.get("tax_category"):
@@ -242,21 +299,34 @@ def setup(company: str, output_account: str | None = None, input_account: str | 
 		values.update(doctype=dt, company=company)
 		if d["default"] and meta.has_field("is_default") and not frappe.db.exists(dt, {"company": company, "is_default": 1}):
 			values["is_default"] = 1
-		doc = frappe.get_doc(values)
-		doc.flags.ignore_permissions = True
-		doc.insert()
-		report["created"].append({"doctype": dt, "name": doc.name})
 
-	if cint(sales) and cint(export_rule) and frappe.db.exists("DocType", "Tax Rule"):
+		def make(values=values):
+			doc = frappe.get_doc(values)
+			doc.flags.ignore_permissions = True
+			doc.insert()
+			return doc.name
+
+		name = _step(report, {"doctype": dt, "name": d["name"]}, make)
+		if name:
+			report["created"].append({"doctype": dt, "name": name})
+
+	if cint(sales) and cint(export_rule) and frappe.db.exists("DocType", "Tax Rule") and not dry:
 		tpl = f"KSA Zero Rated - Export of Goods - {co.abbr}"
 		if frappe.db.exists("Sales Taxes and Charges Template", tpl):
 			if frappe.db.exists("Tax Rule", {"company": company, "tax_type": "Sales", "tax_category": EXPORT_TAX_CATEGORY}):
 				report["rules"].append({"name": tpl, "created": 0})
 			else:
-				rule = frappe.get_doc({"doctype": "Tax Rule", "tax_type": "Sales", "company": company, "tax_category": EXPORT_TAX_CATEGORY,
-					"sales_tax_template": tpl, "priority": 1})
-				rule.flags.ignore_permissions = True
-				rule.insert()
-				report["rules"].append({"name": rule.name, "created": 1})
-				report["notes"].append(_("Customers with Tax Category '{0}' now get the export template automatically").format(EXPORT_TAX_CATEGORY))
+				def make_rule():
+					rule = frappe.get_doc({"doctype": "Tax Rule", "tax_type": "Sales", "company": company, "tax_category": EXPORT_TAX_CATEGORY,
+						"sales_tax_template": tpl, "priority": 1})
+					rule.flags.ignore_permissions = True
+					rule.insert()
+					return rule.name
+
+				name = _step(report, {"doctype": "Tax Rule", "name": _("Export tax rule")}, make_rule)
+				if name:
+					report["rules"].append({"name": name, "created": 1})
+					report["notes"].append(_("Customers with Tax Category '{0}' now get the export template automatically").format(EXPORT_TAX_CATEGORY))
+	if not dry and report["failed"]:
+		frappe.log_error(title=f"KSA tax templates: {len(report['failed'])} not created for {company}", message=frappe.as_json(report["failed"], indent=1))
 	return report

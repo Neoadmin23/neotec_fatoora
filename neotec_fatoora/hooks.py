@@ -23,15 +23,20 @@ doc_events = {
 			"neotec_fatoora.fatoora.scenarios.validate_invoice",
 		],
 		"on_submit": ["neotec_fatoora.fatoora.events.on_submit", "neotec_fatoora.fatoora.retention.on_submit"],
-		"before_cancel": ["neotec_fatoora.fatoora.events.before_cancel", "neotec_fatoora.fatoora.retention.before_cancel"],
+		"before_cancel": ["neotec_fatoora.fatoora.lock.before_cancel", "neotec_fatoora.fatoora.events.before_cancel", "neotec_fatoora.fatoora.retention.before_cancel"],
+		"on_trash": "neotec_fatoora.fatoora.lock.on_trash",
+		"before_update_after_submit": "neotec_fatoora.fatoora.lock.before_update_after_submit",
 	},
 	"Purchase Invoice": {
 		"validate": "neotec_fatoora.fatoora.scenarios.validate_purchase",
 		"on_submit": "neotec_fatoora.fatoora.events.on_submit",
-		"before_cancel": "neotec_fatoora.fatoora.events.before_cancel",
+		"before_cancel": ["neotec_fatoora.fatoora.lock.before_cancel", "neotec_fatoora.fatoora.events.before_cancel"],
+		"on_trash": "neotec_fatoora.fatoora.lock.on_trash",
+		"before_update_after_submit": "neotec_fatoora.fatoora.lock.before_update_after_submit",
 	},
 	"Purchase Taxes and Charges Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_purchase_template"},
 	"Address": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_address"},
+	"Fatoora Invoice": {"on_trash": "neotec_fatoora.fatoora.lock.protect_record"},
 	"Customer": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_customer"},
 	"Supplier": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_supplier"},
 	"POS Invoice": {
@@ -40,7 +45,9 @@ doc_events = {
 			"neotec_fatoora.fatoora.scenarios.validate_invoice",
 		],
 		"on_submit": "neotec_fatoora.fatoora.events.on_submit",
-		"before_cancel": "neotec_fatoora.fatoora.events.before_cancel",
+		"before_cancel": ["neotec_fatoora.fatoora.lock.before_cancel", "neotec_fatoora.fatoora.events.before_cancel"],
+		"on_trash": "neotec_fatoora.fatoora.lock.on_trash",
+		"before_update_after_submit": "neotec_fatoora.fatoora.lock.before_update_after_submit",
 	},
 }
 
