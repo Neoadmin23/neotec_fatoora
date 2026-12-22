@@ -288,10 +288,14 @@ def build_unsigned(doc: dict) -> tuple:
 		price_xml = f'<cac:Price><cbc:PriceAmount currencyID="{cur}">{_num6(price)}</cbc:PriceAmount>'
 		gross = D(ln.get("gross_price") or 0)
 		if gross > price:  # item price discount (BT-147 / BT-148): net price = gross - discount
-			disc = gross - D(_num6(price))
+			g6, p6 = D(_num6(gross)), D(_num6(price))
+			disc = g6 - p6  # from the printed figures, so net + discount = gross exactly, also with VAT-inclusive prices
+			code = (ln.get("discount_reason_code") or "").strip()
+			reason = ln.get("discount_reason") or ("discount" if not code else code)
 			price_xml += (
-				"<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:AllowanceChargeReason>discount</cbc:AllowanceChargeReason>"
-				f'<cbc:Amount currencyID="{cur}">{_num6(disc)}</cbc:Amount><cbc:BaseAmount currencyID="{cur}">{_num6(gross)}</cbc:BaseAmount></cac:AllowanceCharge>'
+				"<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator>"
+				+ (_el("cbc:AllowanceChargeReasonCode", code) if code else "") + _el("cbc:AllowanceChargeReason", reason)
+				+ f'<cbc:Amount currencyID="{cur}">{_num6(disc)}</cbc:Amount><cbc:BaseAmount currencyID="{cur}">{_num6(g6)}</cbc:BaseAmount></cac:AllowanceCharge>'
 			)
 		x.append(
 			"<cac:InvoiceLine>"

@@ -664,6 +664,9 @@ msgstr ""
 msgid "Difference = VAT on submitted invoices in ERPNext minus VAT accepted, waiting or Phase 1. Rejected invoices and invoices with no ZATCA record show up here."
 msgstr ""
 
+msgid "Discount Reason (ZATCA)"
+msgstr ""
+
 msgid "Discounts On The E-Invoice"
 msgstr ""
 
@@ -976,6 +979,9 @@ msgstr ""
 msgid "Invoice discount (reason 95) and freight charge (reason FC)"
 msgstr ""
 
+msgid "Invoice discount split across VAT categories (15% and zero rated)"
+msgstr ""
+
 msgid "Invoice kind, dates, reason, references and customer address"
 msgstr ""
 
@@ -1028,6 +1034,15 @@ msgid "Issued On"
 msgstr ""
 
 msgid "Item Tax Templates (9)"
+msgstr ""
+
+msgid "Item discount reasons"
+msgstr ""
+
+msgid "Item discounts"
+msgstr ""
+
+msgid "Item discounts with a reason code per line (95 Discount, 100 Special rebate)"
 msgstr ""
 
 msgid "Item price discount (list price and discount on the line)"
@@ -1678,6 +1693,9 @@ msgstr ""
 msgid "Row {0}: {1} is listed twice"
 msgstr ""
 
+msgid "Rows {0}: the discounted amount does not split exactly into net plus VAT, so the e-invoice may differ from the invoice by 0.01. Adjust the rate or discount slightly, or price these items VAT-exclusive."
+msgstr ""
+
 msgid "Run Again"
 msgstr ""
 
@@ -1786,7 +1804,13 @@ msgstr ""
 msgid "Sent as"
 msgstr ""
 
+msgid "Sent as net prices (Fatoora Settings: Discounts On The E-Invoice = Net Price). No reason codes go with them."
+msgstr ""
+
 msgid "Sent for clearance during submit"
+msgstr ""
+
+msgid "Sent with this line's discount when Fatoora Settings shows discounts. Empty: the NeoCharges line reason, the invoice discount reason, or 95 Discount."
 msgstr ""
 
 msgid "Set the Advance Payment Item in Fatoora Settings before deducting advances"
@@ -2212,6 +2236,9 @@ msgstr ""
 msgid "VAT {0}%"
 msgstr ""
 
+msgid "VAT-inclusive rounding"
+msgstr ""
+
 msgid "VAT: ERPNext vs ZATCA"
 msgstr ""
 
@@ -2558,6 +2585,9 @@ msgid "postal code"
 msgstr ""
 
 msgid "postal code (5 digits)"
+msgstr ""
+
+msgid "row {0}: {1}"
 msgstr ""
 
 msgid "simplified"

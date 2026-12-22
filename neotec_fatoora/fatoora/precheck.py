@@ -126,6 +126,7 @@ def run(doc) -> dict:
 
 	# ---- data checks that always run, so every problem shows at once
 	_data_checks(rep, doc)
+	_guard(rep, _("Item discounts"), _discount_checks, rep, doc)
 
 	# ---- the same checks as on submit, run on the draft in memory
 	original = doc.docstatus
@@ -271,6 +272,45 @@ def _data_checks(rep: Report, doc):
 			_("{0} needs: {1}").format(addr, ", ".join(missing)) if missing else addr)
 	elif not a and vat:
 		rep.add(ERROR, _("Customer national address"), _("A standard (B2B) invoice needs the customer's address"))
+
+
+def inclusive_rounding_rows(doc, pct_for) -> list:
+	"""Discounted rows on a VAT-inclusive invoice whose amount cannot be split exactly into a 2-decimal
+	net amount plus 2-decimal VAT, so the e-invoice totals may differ from the invoice by a halala."""
+	rows = []
+	for it in doc.get("items") or []:
+		if not (flt(it.get("price_list_rate")) > flt(it.get("rate")) + 0.0001):
+			continue
+		pct = pct_for(it)
+		if pct <= 0:
+			continue
+		gross_amt = abs(flt(it.get("amount"), 2))
+		net = flt(gross_amt * 100 / (100 + pct), 2)
+		if abs(flt(net + flt(net * pct / 100, 2), 2) - gross_amt) >= 0.005:
+			rows.append(it.get("idx"))
+	return rows
+
+
+def _discount_checks(rep: Report, doc):
+	if doc.doctype not in ("Sales Invoice", "POS Invoice"):
+		return
+	from .mapper import _line_pct, _rates, _settings, _vat_inclusive, line_discount_reason
+
+	discounted = [it for it in doc.get("items") or [] if flt(it.get("price_list_rate")) > flt(it.get("rate")) + 0.0001]
+	if not discounted:
+		return
+	if (_settings().get("discount_mode") or "Net Price") != "Show Discounts":
+		rep.add(INFO, _("Item discounts"), _("Sent as net prices (Fatoora Settings: Discounts On The E-Invoice = Net Price). No reason codes go with them."))
+		return
+	reasons = ", ".join(_("row {0}: {1}").format(it.idx, " ".join(line_discount_reason(doc, it))) for it in discounted)
+	rep.add(OK, _("Item discount reasons"), reasons)
+	if _vat_inclusive(doc):
+		base = _rates(doc)
+		rows = inclusive_rounding_rows(doc, lambda it: _line_pct(it, base))
+		if rows:
+			rep.add(WARN, _("VAT-inclusive rounding"),
+				_("Rows {0}: the discounted amount does not split exactly into net plus VAT, so the e-invoice may differ from the invoice by 0.01. "
+				"Adjust the rate or discount slightly, or price these items VAT-exclusive.").format(", ".join(str(r) for r in rows)))
 
 
 def _verdict(out, rep: Report) -> dict:

@@ -83,6 +83,13 @@ def build_scenarios(seller: dict, invoice_types: str = "1100", now: datetime.dat
 		charges=[{"amount": 20, "category": "S", "percent": 15, "reason": "Freight", "reason_code": "FC"}]))
 	add("std-price-discount", _("Item price discount (list price and discount on the line)"), "standard", doc("standard",
 		lines=[line("Discounted Item", 2, 45, gross_price=50)]))
+	add("std-line-reasons", _("Item discounts with a reason code per line (95 Discount, 100 Special rebate)"), "standard", doc("standard", lines=[
+		line("Discounted Item", 2, 90, gross_price=100, discount_reason_code="95", discount_reason="Discount"),
+		line("Rebated Item", 3, 40, gross_price=50, discount_reason_code="100", discount_reason="Special rebate")]))
+	add("std-doc-discount-mixed", _("Invoice discount split across VAT categories (15% and zero rated)"), "standard", doc("standard",
+		lines=[line("Standard Item", 2, 100), line("Medicine", 2, 50, "Z", code="VATEX-SA-35")],
+		allowances=[{"amount": 20, "category": "S", "percent": 15, "reason": "Discount", "reason_code": "95"},
+			{"amount": 10, "category": "Z", "percent": 0, "reason": "Discount", "reason_code": "95", "exemption_code": "VATEX-SA-35"}]))
 	adv = add("std-advance", _("Advance payment invoice (type 386)"), "standard", doc("standard", "prepayment", lines=[line("Advance payment", 1, 100)]))
 	add("std-final", _("Final invoice deducting the advance"), "standard", doc("standard", lines=[line("Contract works", 1, 300)],
 		prepayments=[{"id": adv["id"], "uuid": adv["uuid"], "issue_date": adv["issue_date"], "issue_time": adv["issue_time"], "taxable": 100,

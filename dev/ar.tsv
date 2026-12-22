@@ -896,3 +896,13 @@ Invoice Kind	نوع الفاتورة
 Invoice Type, Reason and Status	نوع الفاتورة والسبب والحالة
 References: Original Invoices and Advances	المراجع: الفواتير الأصلية والدفعات المقدمة
 Self-billing and VAT Return	الفوترة الذاتية والإقرار الضريبي
+Discount Reason (ZATCA)	سبب الخصم (زاتكا)
+Invoice discount split across VAT categories (15% and zero rated)	خصم الفاتورة موزع على فئات ضريبة القيمة المضافة (15% والخاضعة للنسبة الصفرية)
+Item discount reasons	أسباب خصم الأصناف
+Item discounts	خصومات الأصناف
+Item discounts with a reason code per line (95 Discount, 100 Special rebate)	خصومات الأصناف مع رمز سبب لكل سطر (95 خصم، 100 خصم خاص)
+Sent as net prices (Fatoora Settings: Discounts On The E-Invoice = Net Price). No reason codes go with them.	تُرسل كأسعار صافية (إعدادات فاتورة: الخصومات في الفاتورة الإلكترونية = السعر الصافي). لا تُرسل معها رموز أسباب.
+VAT-inclusive rounding	تقريب الأسعار الشاملة للضريبة
+row {0}: {1}	السطر {0}: {1}
+Rows {0}: the discounted amount does not split exactly into net plus VAT, so the e-invoice may differ from the invoice by 0.01. Adjust the rate or discount slightly, or price these items VAT-exclusive.	الأسطر {0}: المبلغ بعد الخصم لا ينقسم بدقة إلى صافٍ زائد الضريبة، لذا قد تختلف الفاتورة الإلكترونية عن الفاتورة بمقدار 0.01. عدّل السعر أو الخصم قليلاً، أو سعّر هذه الأصناف بدون ضريبة.
+Sent with this line's discount when Fatoora Settings shows discounts. Empty: the NeoCharges line reason, the invoice discount reason, or 95 Discount.	يُرسل مع خصم هذا السطر عند تفعيل إظهار الخصومات في إعدادات فاتورة. إذا تُرك فارغاً: سبب السطر من NeoCharges، أو سبب خصم الفاتورة، أو 95 خصم.
