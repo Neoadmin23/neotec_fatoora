@@ -23,5 +23,10 @@ frappe.ui.form.on("Fatoora Settings", {
 		);
 		frm.add_custom_button(__("API Log"), () => frappe.set_route("List", "Fatoora API Log"));
 		frm.add_custom_button(__("Create KSA Tax Templates"), () => neotec_fatoora.tax_setup_dialog(null, () => frm.reload_doc()), __("Setup"));
+		frm.add_custom_button(__("Fix QR Shown By Other VAT App"), () =>
+			frappe.call({ method: "neotec_fatoora.fatoora.coexist.run_sync", freeze: true }).then((r) => {
+				const m = r.message || {};
+				frappe.msgprint(__("Arabic company names filled: {0}. Invoices now showing the ZATCA QR: {1}.", [m.companies || 0, m.invoices || 0]));
+			}), __("Setup"));
 	},
 });

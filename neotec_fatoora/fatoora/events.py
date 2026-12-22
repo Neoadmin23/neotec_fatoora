@@ -203,6 +203,10 @@ def _set_invoice_fields(doc, status, qr=None, log=None, uuid=None):
 	for k, v in vals.items():
 		doc.set(k, v)
 	frappe.db.set_value(doc.doctype, doc.name, vals, update_modified=False)
+	if qr:
+		from .coexist import safe_put_qr
+
+		safe_put_qr(doc.doctype, doc.name, qr)
 
 
 def _qr_from_cleared(xml_b64: str) -> str | None:
@@ -342,6 +346,10 @@ def _send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 	if qr:
 		inv_vals["fatoora_qr"] = qr
 	frappe.db.set_value(fi.reference_doctype, fi.reference_name, inv_vals, update_modified=False)
+	if qr:
+		from .coexist import safe_put_qr
+
+		safe_put_qr(fi.reference_doctype, fi.reference_name, qr)
 	if vals["status"] in ("Cleared", "Cleared with Warnings") and cint(frappe.db.get_value("Fatoora Device", fi.device, "attach_pdf_a3")):
 		frappe.enqueue(
 			"neotec_fatoora.fatoora.pdf.attach", queue="short", doctype=fi.reference_doctype, name=fi.reference_name,

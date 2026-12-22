@@ -249,6 +249,9 @@ msgstr "فحص التطبيق"
 msgid "Arabic If Available"
 msgstr "العربية إن وجدت"
 
+msgid "Arabic company names filled: {0}. Invoices now showing the ZATCA QR: {1}."
+msgstr "أسماء الشركات بالعربية المعبأة: {0}. الفواتير التي تعرض الآن رمز QR الخاص بزاتكا: {1}."
+
 msgid "As Entered"
 msgstr "كما أُدخل"
 
@@ -861,6 +864,9 @@ msgstr "انتهى"
 msgid "First Error / Warning"
 msgstr "أول خطأ / تحذير"
 
+msgid "Fix QR Shown By Other VAT App"
+msgstr "تصحيح رمز QR الذي يعرضه تطبيق الضريبة الآخر"
+
 msgid "Fix the data and issue a new invoice, or a credit note if it was already delivered."
 msgstr "صحّح البيانات وأصدر فاتورة جديدة، أو إشعاراً دائناً إذا سُلّمت الفاتورة."
 
@@ -1113,6 +1119,9 @@ msgstr "أحدث فاتورة"
 msgid "Latest activity"
 msgstr "آخر النشاطات"
 
+msgid "Leave empty to use the account in Fatoora Settings, or create {0}. Its Account Type is set to Tax if needed."
+msgstr "اتركه فارغاً لاستخدام الحساب المحدد في إعدادات فاتورة، أو لإنشاء {0}. يُضبط نوع الحساب على ضريبة عند الحاجة."
+
 msgid "Leave empty to use the existing account or create {0}"
 msgstr "اتركه فارغاً لاستخدام الحساب الموجود أو إنشاء {0}"
 
@@ -1346,6 +1355,9 @@ msgstr "أخرى"
 
 msgid "Other ZATCA Apps On This Site"
 msgstr "تطبيقات زاتكا أخرى على هذا الموقع"
+
+msgid "Our templates that already exist are kept; only empty ZATCA fields are filled. Templates of another app (other VAT accounts) are left alone and ours are created with '(ZATCA)' in the name."
+msgstr "تُحفظ قوالبنا الموجودة وتُعبأ حقول زاتكا الفارغة فقط. لا تُعدّل قوالب التطبيقات الأخرى (بحسابات ضريبة أخرى) وتُنشأ قوالبنا مع '(ZATCA)' في الاسم."
 
 msgid "Out of scope"
 msgstr "خارج النطاق"
@@ -2631,6 +2643,9 @@ msgstr "{0} من سجلات الهيئة بها ملفات XML تالفة؛ تُ
 msgid "{0} added to the VAT accounts in Fatoora Settings"
 msgstr "أُضيف {0} إلى حسابات الضريبة في إعدادات فاتورة"
 
+msgid "{0} already exists with other VAT accounts (another app's); left unchanged, created as {1}"
+msgstr "{0} موجود مسبقاً بحسابات ضريبة أخرى (تابع لتطبيق آخر)؛ تُرك دون تغيير وأُنشئ باسم {1}"
+
 msgid "{0} earlier invoices of this device are not accepted yet (Pending, Failed or Rejected). Check the ZATCA Monitor."
 msgstr "{0} فاتورة سابقة لهذا الجهاز لم تُقبل بعد (معلقة أو فاشلة أو مرفوضة). راجع مراقب الهيئة."
 
@@ -2639,6 +2654,9 @@ msgstr "متأخرة {0} ساعة"
 
 msgid "{0} has account type '{1}'. ERPNext accepts only Tax or Chargeable accounts in item tax templates: set its Account Type to Tax."
 msgstr "نوع الحساب {0} هو '{1}'. يقبل النظام في قوالب ضريبة الأصناف حسابات من نوع ضريبة أو رسوم فقط: اجعل نوع الحساب \"ضريبة\"."
+
+msgid "{0} has account type '{1}'; it will be set to Tax, which ERPNext needs for item tax templates."
+msgstr "نوع الحساب {0} هو '{1}'؛ سيُضبط على ضريبة، وهو ما يتطلبه ERPNext لقوالب ضريبة الأصناف."
 
 msgid "{0} has no ZATCA device. Nothing will be sent to ZATCA."
 msgstr "{0} ليس لديها جهاز هيئة. لن يُرسل شيء للهيئة."
@@ -2708,6 +2726,9 @@ msgstr "{0} ليست فاتورة فوترة ذاتية"
 
 msgid "{0} · {1} · connected"
 msgstr "{0} · {1} · مربوط"
+
+msgid "{0}: Account Type set to Tax (was '{1}'), as ERPNext needs for item tax templates."
+msgstr "{0}: ضُبط نوع الحساب على ضريبة (كان '{1}')، كما يتطلب ERPNext لقوالب ضريبة الأصناف."
 
 msgid "{0}: rows added or removed"
 msgstr "{0}: أسطر أضيفت أو حُذفت"

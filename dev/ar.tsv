@@ -906,3 +906,10 @@ VAT-inclusive rounding	تقريب الأسعار الشاملة للضريبة
 row {0}: {1}	السطر {0}: {1}
 Rows {0}: the discounted amount does not split exactly into net plus VAT, so the e-invoice may differ from the invoice by 0.01. Adjust the rate or discount slightly, or price these items VAT-exclusive.	الأسطر {0}: المبلغ بعد الخصم لا ينقسم بدقة إلى صافٍ زائد الضريبة، لذا قد تختلف الفاتورة الإلكترونية عن الفاتورة بمقدار 0.01. عدّل السعر أو الخصم قليلاً، أو سعّر هذه الأصناف بدون ضريبة.
 Sent with this line's discount when Fatoora Settings shows discounts. Empty: the NeoCharges line reason, the invoice discount reason, or 95 Discount.	يُرسل مع خصم هذا السطر عند تفعيل إظهار الخصومات في إعدادات فاتورة. إذا تُرك فارغاً: سبب السطر من NeoCharges، أو سبب خصم الفاتورة، أو 95 خصم.
+Leave empty to use the account in Fatoora Settings, or create {0}. Its Account Type is set to Tax if needed.	اتركه فارغاً لاستخدام الحساب المحدد في إعدادات فاتورة، أو لإنشاء {0}. يُضبط نوع الحساب على ضريبة عند الحاجة.
+Our templates that already exist are kept; only empty ZATCA fields are filled. Templates of another app (other VAT accounts) are left alone and ours are created with '(ZATCA)' in the name.	تُحفظ قوالبنا الموجودة وتُعبأ حقول زاتكا الفارغة فقط. لا تُعدّل قوالب التطبيقات الأخرى (بحسابات ضريبة أخرى) وتُنشأ قوالبنا مع '(ZATCA)' في الاسم.
+{0} already exists with other VAT accounts (another app's); left unchanged, created as {1}	{0} موجود مسبقاً بحسابات ضريبة أخرى (تابع لتطبيق آخر)؛ تُرك دون تغيير وأُنشئ باسم {1}
+{0} has account type '{1}'; it will be set to Tax, which ERPNext needs for item tax templates.	نوع الحساب {0} هو '{1}'؛ سيُضبط على ضريبة، وهو ما يتطلبه ERPNext لقوالب ضريبة الأصناف.
+{0}: Account Type set to Tax (was '{1}'), as ERPNext needs for item tax templates.	{0}: ضُبط نوع الحساب على ضريبة (كان '{1}')، كما يتطلب ERPNext لقوالب ضريبة الأصناف.
+Arabic company names filled: {0}. Invoices now showing the ZATCA QR: {1}.	أسماء الشركات بالعربية المعبأة: {0}. الفواتير التي تعرض الآن رمز QR الخاص بزاتكا: {1}.
+Fix QR Shown By Other VAT App	تصحيح رمز QR الذي يعرضه تطبيق الضريبة الآخر

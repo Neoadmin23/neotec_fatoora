@@ -247,6 +247,9 @@ msgstr ""
 msgid "Arabic If Available"
 msgstr ""
 
+msgid "Arabic company names filled: {0}. Invoices now showing the ZATCA QR: {1}."
+msgstr ""
+
 msgid "As Entered"
 msgstr ""
 
@@ -859,6 +862,9 @@ msgstr ""
 msgid "First Error / Warning"
 msgstr ""
 
+msgid "Fix QR Shown By Other VAT App"
+msgstr ""
+
 msgid "Fix the data and issue a new invoice, or a credit note if it was already delivered."
 msgstr ""
 
@@ -1111,6 +1117,9 @@ msgstr ""
 msgid "Latest activity"
 msgstr ""
 
+msgid "Leave empty to use the account in Fatoora Settings, or create {0}. Its Account Type is set to Tax if needed."
+msgstr ""
+
 msgid "Leave empty to use the existing account or create {0}"
 msgstr ""
 
@@ -1343,6 +1352,9 @@ msgid "Other"
 msgstr ""
 
 msgid "Other ZATCA Apps On This Site"
+msgstr ""
+
+msgid "Our templates that already exist are kept; only empty ZATCA fields are filled. Templates of another app (other VAT accounts) are left alone and ours are created with '(ZATCA)' in the name."
 msgstr ""
 
 msgid "Out of scope"
@@ -2629,6 +2641,9 @@ msgstr ""
 msgid "{0} added to the VAT accounts in Fatoora Settings"
 msgstr ""
 
+msgid "{0} already exists with other VAT accounts (another app's); left unchanged, created as {1}"
+msgstr ""
+
 msgid "{0} earlier invoices of this device are not accepted yet (Pending, Failed or Rejected). Check the ZATCA Monitor."
 msgstr ""
 
@@ -2636,6 +2651,9 @@ msgid "{0} h late"
 msgstr ""
 
 msgid "{0} has account type '{1}'. ERPNext accepts only Tax or Chargeable accounts in item tax templates: set its Account Type to Tax."
+msgstr ""
+
+msgid "{0} has account type '{1}'; it will be set to Tax, which ERPNext needs for item tax templates."
 msgstr ""
 
 msgid "{0} has no ZATCA device. Nothing will be sent to ZATCA."
@@ -2705,6 +2723,9 @@ msgid "{0} was not a self-billed invoice"
 msgstr ""
 
 msgid "{0} · {1} · connected"
+msgstr ""
+
+msgid "{0}: Account Type set to Tax (was '{1}'), as ERPNext needs for item tax templates."
 msgstr ""
 
 msgid "{0}: rows added or removed"

@@ -17,6 +17,7 @@ doc_events = {
 	"Sales Taxes and Charges Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_template"},
 	"Item Tax Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_template"},
 	"Sales Invoice": {
+		"before_insert": "neotec_fatoora.fatoora.coexist.before_insert",
 		"validate": [
 			"neotec_fatoora.fatoora.retention.validate",
 			"neotec_fatoora.fatoora.tax_setup.validate_invoice",
@@ -36,6 +37,7 @@ doc_events = {
 	},
 	"Purchase Taxes and Charges Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_purchase_template"},
 	"Address": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_address"},
+	"Company": {"validate": "neotec_fatoora.fatoora.coexist.company_validate"},
 	"Fatoora Invoice": {"on_trash": "neotec_fatoora.fatoora.lock.protect_record"},
 	"Customer": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_customer"},
 	"Supplier": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_supplier"},

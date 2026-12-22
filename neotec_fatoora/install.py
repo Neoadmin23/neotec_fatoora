@@ -40,6 +40,14 @@ def after_migrate():
 	ensure_settings()
 	ensure_print_default()
 	ensure_customer_rules()
+	try:
+		from neotec_fatoora.fatoora.coexist import copy_arabic_name, phase1_app_installed
+
+		if phase1_app_installed():
+			for c in frappe.get_all("Company", pluck="name"):
+				copy_arabic_name(c)
+	except Exception:
+		frappe.log_error(title="Neotec Fatoora: Arabic company names not copied")
 	frappe.db.commit()
 
 

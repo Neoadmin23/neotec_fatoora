@@ -308,7 +308,9 @@ def site_checks() -> dict:
 		level = "Critical"
 	from neotec_fatoora.install import other_zatca_apps
 
-	others = other_zatca_apps()
+	from .coexist import PHASE1_APPS
+
+	others = [a for a in other_zatca_apps() if a not in PHASE1_APPS]  # Phase 1 QR-only apps are handled, see coexist.py
 	if others:
 		issues.append(_("Another e-invoicing app is installed: {0}. Neotec Fatoora ignores its fields and QR, but it may still add its own QR or checks to invoices. Turn off its ZATCA features or uninstall it.").format(", ".join(others)))
 		level = "Attention" if level == "Healthy" else level
