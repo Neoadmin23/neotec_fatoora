@@ -118,7 +118,6 @@ def _phase2(doc, device):
 			"pih": pih,
 			"invoice_hash": signed["invoice_hash"],
 			"qr_code": signed["qr"],
-			"signed_xml": signed["xml"],
 			"grand_total": flt(totals["tax_inclusive"]),
 			"vat_total": flt(totals["tax_total"]),
 		}
@@ -128,15 +127,25 @@ def _phase2(doc, device):
 	if diff > 0.01:
 		fi.zatca_response = json.dumps({"note": f"ERPNext amount due {expected} differs from the ZATCA amount due {totals['payable']} by {diff:.2f} (rounding or tax rows not sent as VAT)"})
 	fi.insert(ignore_permissions=True)
+	from . import xml_store
+
+	xml_store.save(fi.name, {"signed_xml": signed["xml"]})  # direct write: doc.insert would clean it as HTML
 	frappe.db.set_value("Fatoora Device", device.name, {"icv": icv, "last_invoice_hash": signed["invoice_hash"]}, update_modified=False)
 	_set_invoice_fields(doc, status="Pending", qr=signed["qr"], log=fi.name, uuid=data["uuid"])
 
 	from .monitor import enabled
 
+	from .syncinfo import note
+
 	if not enabled():
+		note(fi.name, _("Sending to ZATCA is paused in Fatoora Settings ('Send Invoices To ZATCA' is off)."), doc.doctype, doc.name)
 		return  # sending paused in Fatoora Settings: the invoice waits as Pending
 	if data["type"] != "standard" and (fatoora_settings().get("b2c_mode") or "") == "Send In Batches":
+		note(fi.name, _("Waiting for the next 10-minute batch."), doc.doctype, doc.name)
 		return  # picked up by the 10-minute job, well inside the 24-hour limit
+	if data["type"] != "standard":
+		note(fi.name, _("Queued: it is sent within a few minutes.") if cint(device.report_immediately)
+			else _("Waiting for the next 10-minute run of background sending."), doc.doctype, doc.name)
 	if data["type"] == "standard":
 		status = send(fi.name, raise_on_fail=cint(device.block_on_clearance_failure))
 		if status not in FINAL_OK and cint(device.block_on_clearance_failure):
@@ -223,19 +232,49 @@ def retry(fatoora_invoice: str) -> str:
 
 
 def send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
-	"""Clear (standard) or report (simplified) one Fatoora Invoice. Safe to call repeatedly."""
+	"""Clear (standard) or report (simplified) one Fatoora Invoice. Safe to call repeatedly.
+	Whatever goes wrong is recorded on the record and the invoice, never only in a log."""
+	try:
+		return _send(fatoora_invoice, raise_on_fail)
+	except Exception as exc:
+		from .syncinfo import note
+
+		frappe.log_error(title=f"ZATCA send failed {fatoora_invoice}", message=frappe.get_traceback())
+		attempts = cint(frappe.db.get_value("Fatoora Invoice", fatoora_invoice, "attempts")) + 1
+		nxt = add_to_date(now_datetime(), minutes=retry_delay_minutes(attempts))
+		text = _("Could not be sent: {0}: {1}. Next try at {2}.").format(exc.__class__.__name__, str(exc)[:300], str(nxt)[:16])
+		note(fatoora_invoice, text, status="Failed", attempts=attempts, last_attempt=now_datetime(), next_attempt=nxt, last_message=text[:1000])
+		ref = frappe.db.get_value("Fatoora Invoice", fatoora_invoice, ["reference_doctype", "reference_name"])
+		if ref and ref[0]:
+			frappe.db.set_value(ref[0], ref[1], "fatoora_status", "Failed", update_modified=False)
+		return "Failed"
+
+
+def _send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 	fi = frappe.get_doc("Fatoora Invoice", fatoora_invoice)
 	if fi.status in FINAL_OK:
 		return fi.status
 	from .monitor import api_logger, enabled, on_rejected
 
 	if not enabled():
+		from .syncinfo import note
+
+		note(fi.name, _("Sending to ZATCA is paused in Fatoora Settings ('Send Invoices To ZATCA' is off)."), fi.reference_doctype, fi.reference_name)
 		return fi.status
 	device = frappe.get_doc("Fatoora Device", fi.device)
 	token, secret, _key = device_credentials(device)
 	frappe.local.fatoora_last_call = None
 	client = ZatcaClient(device.environment, logger=api_logger(device, fi))
-	xml_b64 = base64.b64encode(fi.signed_xml.encode("utf-8")).decode()
+	from . import xml_store
+
+	try:
+		xml = xml_store.signed_xml(fi)
+	except frappe.ValidationError as exc:
+		frappe.db.set_value("Fatoora Invoice", fi.name, {"status": "Failed", "last_message": str(exc)[:1000], "attempts": cint(fi.attempts) + 1,
+			"last_attempt": now_datetime()}, update_modified=True)
+		frappe.db.set_value(fi.reference_doctype, fi.reference_name, "fatoora_status", "Failed", update_modified=False)
+		return "Failed"
+	xml_b64 = base64.b64encode(xml.encode("utf-8")).decode()
 	mode = "clearance" if fi.invoice_kind == "Standard" else "reporting"
 	try:
 		if mode == "clearance":
@@ -272,6 +311,13 @@ def send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 	}
 	if vals["status"] in FINAL_OK:
 		vals["accepted_on"] = now_datetime()
+	from .syncinfo import messages_text, result_note
+
+	vals["zatca_messages"] = messages_text(msgs)[:20000] or None
+	vals["next_attempt"] = None if vals["status"] in FINAL_OK or vals["status"] == "Rejected" else add_to_date(
+		now_datetime(), minutes=retry_delay_minutes(vals["attempts"]))
+	err_text = (data or {}).get("error") if isinstance(data, dict) else None
+	vals["sync_note"] = result_note(vals["status"], cint(code), msgs, err_text, vals["next_attempt"])[:1000]
 	qr = None
 	if mode == "clearance" and (data or {}).get("clearedInvoice"):
 		vals["cleared_xml"] = base64.b64decode(data["clearedInvoice"]).decode("utf-8", "ignore")
@@ -283,6 +329,8 @@ def send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 	if vals["status"] == "Rejected":
 		on_rejected(fi.name)
 	inv_vals = {"fatoora_status": vals["status"]}
+	if frappe.get_meta(fi.reference_doctype).has_field("fatoora_message"):
+		inv_vals["fatoora_message"] = vals["sync_note"]
 	if qr:
 		inv_vals["fatoora_qr"] = qr
 	frappe.db.set_value(fi.reference_doctype, fi.reference_name, inv_vals, update_modified=False)
@@ -304,6 +352,9 @@ def retry_pending():
 	invoice is retried about 70 times across 3 days (the 24-hour B2C window is covered
 	many times over), oldest first so the PIH chain order is kept."""
 	now = now_datetime()
+	if frappe.get_meta("Fatoora Settings").has_field("last_retry_run"):
+		frappe.db.set_single_value("Fatoora Settings", "last_retry_run", now)
+		frappe.db.commit()
 	cutoff = add_to_date(now, hours=-72)
 	rows = frappe.get_all(
 		"Fatoora Invoice",

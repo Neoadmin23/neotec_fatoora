@@ -240,7 +240,7 @@ def build_unsigned(doc: dict) -> tuple:
 	)
 	pm = f"<cac:PaymentMeans><cbc:PaymentMeansCode>{e(doc.get('payment_means_code') or '10')}</cbc:PaymentMeansCode>"
 	if sub in ("credit", "debit"):
-		pm += _el("cbc:InstructionNote", doc.get("instruction_note") or "Adjustment")
+		pm += _el("cbc:InstructionNote", doc.get("instruction_note"))  # no default: a missing reason must be caught, not invented
 	x.append(pm + "</cac:PaymentMeans>")
 
 	for indicator, items in (("false", t["allowances"]), ("true", t["charges"])):

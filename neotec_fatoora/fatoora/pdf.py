@@ -11,7 +11,9 @@ def build(doctype: str, name: str) -> bytes:
 	if not doc.get("fatoora_invoice"):
 		frappe.throw(_("No ZATCA record for this invoice"))
 	fi = frappe.get_doc("Fatoora Invoice", doc.fatoora_invoice)
-	xml = (fi.cleared_xml or fi.signed_xml or "").encode("utf-8")
+	from .xml_store import any_xml
+
+	xml = (any_xml(fi) or "").encode("utf-8")
 	if not xml:
 		frappe.throw(_("This invoice has no ZATCA XML yet"))
 	fmt = {"Sales Invoice": "Fatoora Tax Invoice", "Purchase Invoice": "Fatoora Self-Billed Invoice"}.get(doctype)

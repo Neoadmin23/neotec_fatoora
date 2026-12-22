@@ -2,3 +2,4 @@
 
 [post_model_sync]
 neotec_fatoora.patches.vat_account_types
+neotec_fatoora.patches.repair_damaged_xml

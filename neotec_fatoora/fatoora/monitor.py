@@ -306,6 +306,19 @@ def site_checks() -> dict:
 	if dups:
 		issues.append(_("{0} UUIDs are used by more than one ZATCA record").format(len(dups)))
 		level = "Critical"
+	from neotec_fatoora.install import other_zatca_apps
+
+	others = other_zatca_apps()
+	if others:
+		issues.append(_("Another e-invoicing app is installed: {0}. Neotec Fatoora ignores its fields and QR, but it may still add its own QR or checks to invoices. Turn off its ZATCA features or uninstall it.").format(", ".join(others)))
+		level = "Attention" if level == "Healthy" else level
+	from .xml_store import is_damaged
+
+	damaged = [r.name for r in frappe.get_all("Fatoora Invoice", filters={"signed_xml": ["like", "%&lt;Invoice%"]}, fields=["name", "signed_xml"], limit=20)
+		if is_damaged(r.signed_xml)]
+	if damaged:
+		issues.append(_("{0} ZATCA records have damaged XML; they are restored automatically when sent: {1}").format(len(damaged), ", ".join(damaged[:5])))
+		level = "Attention" if level == "Healthy" else level
 	s = settings()
 	from .tax_setup import input_vat_accounts
 

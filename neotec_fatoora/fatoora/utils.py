@@ -98,4 +98,5 @@ def invoice_qr_image(doc) -> str:
 
 
 def is_valid_vat(vat: str) -> bool:
-	return bool(vat) and len(vat) == 15 and vat.isdigit() and vat[0] == "3" and vat[-1] == "3"
+	v = vat or ""
+	return len(v) == 15 and all(c in "0123456789" for c in v) and v[0] == "3" and v[-1] == "3"

@@ -24,7 +24,8 @@ def start(device: str, otp: str | None = None):
 		frappe.throw(_("Complete the seller's registered address (street, building no, district, postal code) and CR number first - they are sent to ZATCA."))
 	if doc.environment == "Sandbox":
 		otp = otp or SANDBOX_OTP
-	if not otp or not str(otp).strip().isdigit():
+	otp = "".join(str(otp or "").split())
+	if not (len(otp) == 6 and all(c in "0123456789" for c in otp)):
 		frappe.throw(_("Enter the 6-digit OTP from the Fatoora portal (fatoora.zatca.gov.sa > Onboard new solution unit)."))
 	doc.db_set({"status": "Not Onboarded", "onboarding_log": ""})
 	frappe.enqueue(
@@ -177,7 +178,8 @@ def start_renewal(device: str, otp: str):
 		frappe.throw(_("Only an active device can renew its certificate. Use 'Connect to ZATCA' instead."))
 	if doc.environment == "Sandbox":
 		otp = otp or SANDBOX_OTP
-	if not otp or not str(otp).strip().isdigit():
+	otp = "".join(str(otp or "").split())
+	if not (len(otp) == 6 and all(c in "0123456789" for c in otp)):
 		frappe.throw(_("Enter the 6-digit OTP from the Fatoora portal (Renew existing solution unit)."))
 	frappe.enqueue(
 		"neotec_fatoora.fatoora.onboarding.run_renewal", queue="long", timeout=900, device=device,
