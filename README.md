@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.4)
+# Neotec Fatoora (v1.4.7)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -150,10 +150,34 @@ invoices.
   `python tests/test_v14_offline.py`,
   `python tests/test_v141_offline.py`, `python tests/test_v142_offline.py`,
   `python tests/test_v143_offline.py`,
-  `python tests/test_v144_offline.py`
+  `python tests/test_v144_offline.py`,
+  `python tests/test_v145_offline.py`,
+  `python tests/test_v146_offline.py`,
+  `python tests/test_v147_offline.py`
 - Staging: `bench --site <site> run-tests --app neotec_fatoora`
 
 ## Changelog
+
+- **1.4.7** Testing before Production: 'Run Test Invoices' on a Simulation or Sandbox device sends 19 test invoices,
+  one per supported scenario, through the real signing and sending path and records ZATCA's answer per scenario in a
+  Fatoora Test Run ('Ready for Production' or ZATCA's codes). Production devices are refused. Site binding: a device
+  remembers the site where it was connected, and a Production device sends nothing from any other site, so a
+  restored staging copy can never report real invoices ('This Is The Production Site' confirms a genuine move).
+  Connect dialog explains each environment's OTP. See 'Neotec Fatoora Simulation Test Plan'.
+
+- **1.4.6** Invoice lock: once an invoice is signed for ZATCA (or issued with its Phase 1 QR) it cannot be cancelled,
+  amended or deleted, whatever its sending status, and nothing that appears in the e-invoice can change after
+  submit (customer, VAT number, dates, items, quantities, prices, taxes, totals, references, ZATCA fields).
+  Corrections go through credit and debit notes, which stay allowed, as do remarks, other custom fields and
+  ledger-only changes (income account, cost center, project). A standard invoice ZATCA rejected at clearance can
+  still be cancelled. Cancel and Delete are hidden on locked invoices, ZATCA records cannot be deleted, and the lock
+  can be switched off in Fatoora Settings (accepted invoices stay locked regardless).
+
+- **1.4.5** Fix: Create KSA Tax Templates was all-or-nothing, so one account, template or rule that ERPNext
+  refused (for example an item tax template on a VAT account without account type Tax) rolled back everything and
+  nothing was created. Each step now runs on its own; refusals are listed with ERPNext's reason and logged, and the
+  rest is created. The dialog previews what will be created and what already exists, flags existing templates that
+  use other VAT accounts or have no ZATCA category, and warns about VAT accounts whose type is not Tax.
 
 - **1.4.4** ZATCA Customer Type on every customer (VAT Registered Business, Business Not VAT Registered,
   Individual, Foreign Customer) decides the IDs required and whether invoices are standard (B2B) or simplified

@@ -105,7 +105,7 @@
    "label": "Monitoring",
    "hidden": 0,
    "is_query_report": 0,
-   "link_count": 3,
+   "link_count": 4,
    "onboard": 0
   },
   {
@@ -135,6 +135,17 @@
    "label": "Fatoora API Log",
    "link_type": "DocType",
    "link_to": "Fatoora API Log",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Fatoora Test Run",
+   "link_type": "DocType",
+   "link_to": "Fatoora Test Run",
    "hidden": 0,
    "is_query_report": 0,
    "link_count": 0,

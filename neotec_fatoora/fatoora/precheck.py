@@ -119,6 +119,10 @@ def run(doc) -> dict:
 				rep.add(OK, _("Certificate"), _("Valid for {0} more days").format(days))
 	if not enabled():
 		rep.add(WARN, _("Sending"), _("Sending to ZATCA is paused in Fatoora Settings: the invoice will wait as Pending."))
+	from .utils import site_mismatch
+
+	if site_mismatch(device):
+		rep.add(ERROR, _("Site"), site_mismatch(device))
 
 	# ---- data checks that always run, so every problem shows at once
 	_data_checks(rep, doc)

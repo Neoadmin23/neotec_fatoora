@@ -32,6 +32,24 @@ frappe.ui.form.on("Fatoora Device", {
 		frm.page.set_indicator(__(frm.doc.status), colors[frm.doc.status] || "blue");
 		if (frm.is_new() || !frm.doc.phase.startsWith("Phase 2")) return;
 
+		const here = frappe.boot.sitename;
+		if (frm.doc.environment === "Production" && frm.doc.connected_on_site && here && frm.doc.connected_on_site !== here) {
+			frm.dashboard.set_headline_alert(__("Production device connected on {0}. This site is {1}, so nothing is sent from here.", [frm.doc.connected_on_site, here]), "red");
+			if (frappe.user.has_role("System Manager"))
+				frm.add_custom_button(__("This Is The Production Site"), () => frappe.confirm(
+					__("Only confirm if {0} is now your real production site. Invoices from here will then be reported to ZATCA as real tax invoices.", [here]),
+					() => frappe.call({ method: "neotec_fatoora.fatoora.doctype.fatoora_device.fatoora_device.bind_to_this_site", args: { device: frm.doc.name } }).then(() => frm.reload_doc())), __("ZATCA"));
+		}
+		if (frm.doc.environment !== "Production" && frm.doc.status === "Active") {
+			frm.add_custom_button(__("Run Test Invoices"), () => frappe.confirm(
+				__("Send a full set of test invoices (every scenario) to ZATCA {0} with this device? They use this device's invoice counter. No ERPNext invoice is created.", [__(frm.doc.environment)]),
+				() => frappe.call({ method: "neotec_fatoora.fatoora.testkit.start", args: { device: frm.doc.name } }).then((r) => {
+					frappe.show_alert({ message: __("Test run {0} started. It takes about a minute.", [r.message]), indicator: "blue" }, 7);
+					frappe.set_route("Form", "Fatoora Test Run", r.message);
+				})), __("ZATCA"));
+			frm.add_custom_button(__("Test Runs"), () => frappe.set_route("List", "Fatoora Test Run", { device: frm.doc.name }), __("ZATCA"));
+		}
+
 		if (frm.doc.status === "Active" && frm.doc.production_token) {
 			const days = frm.doc.certificate_expiry ? moment(frm.doc.certificate_expiry).diff(moment(), "days") : null;
 			if (days !== null && days <= 60)
@@ -63,8 +81,10 @@ frappe.ui.form.on("Fatoora Device", {
 					{
 						fieldtype: "HTML",
 						options: `<p class="text-muted">${sandbox
-							? __("Sandbox uses the fixed OTP 123345.")
-							: __("Log in to <b>fatoora.zatca.gov.sa</b> → Onboard New Solution Unit/Device → generate an OTP (valid 1 hour) and paste it here.")}</p>`,
+							? __("Sandbox (ZATCA Developer Portal) uses the fixed OTP 123345. No real taxpayer data is needed.")
+							: frm.doc.environment === "Simulation"
+							? __("Log in to <b>fatoora.zatca.gov.sa</b>, click <b>Fatoora Simulation Portal</b>, then Onboard New Solution Unit/Device, generate an OTP (valid 1 hour) and paste it here. Invoices sent in Simulation have no tax effect.")
+							: __("<b>Production:</b> log in to <b>fatoora.zatca.gov.sa</b> (not the simulation portal), Onboard New Solution Unit/Device, generate an OTP (valid 1 hour) and paste it here. Every invoice sent from now on is a real tax invoice.")}</p>`,
 					},
 					{ fieldname: "otp", fieldtype: "Data", label: "OTP", reqd: 1, default: sandbox ? "123345" : "" },
 				],
