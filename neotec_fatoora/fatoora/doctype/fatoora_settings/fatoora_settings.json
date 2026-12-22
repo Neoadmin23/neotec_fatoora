@@ -17,6 +17,7 @@
   "column_break_1",
   "prepayment_item",
   "allow_legacy_credit_notes",
+  "lock_after_zatca",
   "check_on_save",
   "use_fatoora_print_format",
   "pos_return_reason",
@@ -132,6 +133,13 @@
    "fieldname": "allow_legacy_credit_notes",
    "fieldtype": "Check",
    "label": "Allow Credit Notes For Invoices Outside ERPNext"
+  },
+  {
+   "default": "1",
+   "description": "Signed invoices (and Phase 1 invoices with their QR) cannot be cancelled, amended or deleted, and nothing in the e-invoice can change after submit; they are corrected with a credit or debit note. Remarks, other custom fields and ledger-only changes stay allowed. A standard invoice ZATCA rejected at clearance can still be cancelled.",
+   "fieldname": "lock_after_zatca",
+   "fieldtype": "Check",
+   "label": "Lock Invoices Once Signed For ZATCA"
   },
   {
    "default": "1",

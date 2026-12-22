@@ -262,6 +262,14 @@ def _send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 		note(fi.name, _("Sending to ZATCA is paused in Fatoora Settings ('Send Invoices To ZATCA' is off)."), fi.reference_doctype, fi.reference_name)
 		return fi.status
 	device = frappe.get_doc("Fatoora Device", fi.device)
+	from .utils import site_mismatch
+
+	block = site_mismatch(device)
+	if block:
+		from .syncinfo import note
+
+		note(fi.name, block, fi.reference_doctype, fi.reference_name)
+		return fi.status
 	token, secret, _key = device_credentials(device)
 	frappe.local.fatoora_last_call = None
 	client = ZatcaClient(device.environment, logger=api_logger(device, fi))

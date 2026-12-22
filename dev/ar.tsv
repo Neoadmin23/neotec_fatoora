@@ -802,3 +802,93 @@ Business Not VAT Registered	منشأة غير مسجلة في الضريبة
 Individual	فرد
 Foreign Customer	عميل أجنبي
 tax identification number (TIN) must be exactly 10 digits	الرقم المميز (TIN) يجب أن يكون 10 أرقام بالضبط
+Already there (kept)	موجودة مسبقاً (محفوظة)
+Checking...	جارٍ الفحص...
+KSA tax templates: {0} not created	قوالب الضريبة السعودية: {0} لم تُنشأ
+Not created: ERPNext refused them	لم تُنشأ: رفضها النظام
+Nothing new was needed: every template already exists with the same name.	لا حاجة لإنشاء جديد: جميع القوالب موجودة بنفس الاسم.
+Preview	معاينة
+Will be created	سيتم إنشاؤها
+empty	فارغ
+no ZATCA category	بدون فئة ضريبية للهيئة
+uses {0}, not {1}	يستخدم {0} وليس {1}
+will be created	سيتم إنشاؤه
+{0} has account type '{1}'. ERPNext accepts only Tax or Chargeable accounts in item tax templates: set its Account Type to Tax.	نوع الحساب {0} هو '{1}'. يقبل النظام في قوالب ضريبة الأصناف حسابات من نوع ضريبة أو رسوم فقط: اجعل نوع الحساب "ضريبة".
+Delete	حذف
+Issue a Credit Note (Return) to correct it, or a Debit Note to add to it.	أصدر إشعار دائن (مرتجع) للتصحيح، أو إشعار مدين للإضافة.
+Lock Invoices Once Signed For ZATCA	قفل الفواتير بعد توقيعها للهيئة
+Locked for ZATCA ({0}): it cannot be cancelled, amended or deleted, and nothing in the e-invoice can change. Remarks, other custom fields and ledger-only changes stay allowed. Correct it with a Credit Note (Create > Return / Credit Note) or a Debit Note.	مقفلة للهيئة ({0}): لا يمكن إلغاؤها أو تعديلها أو حذفها، ولا يتغير شيء في الفاتورة الإلكترونية. تبقى الملاحظات والحقول المخصصة الأخرى وتعديلات القيود المحاسبية فقط مسموحة. صحّحها بإشعار دائن (إنشاء > مرتجع / إشعار دائن) أو إشعار مدين.
+Signed invoices (and Phase 1 invoices with their QR) cannot be cancelled, amended or deleted, and nothing in the e-invoice can change after submit; they are corrected with a credit or debit note. Remarks, other custom fields and ledger-only changes stay allowed. A standard invoice ZATCA rejected at clearance can still be cancelled.	الفواتير الموقعة (وفواتير المرحلة الأولى برمز QR) لا يمكن إلغاؤها أو تعديلها أو حذفها، ولا يتغير شيء في الفاتورة الإلكترونية بعد الترحيل؛ وتُصحح بإشعار دائن أو مدين. تبقى الملاحظات والحقول المخصصة الأخرى وتعديلات القيود المحاسبية فقط مسموحة. الفاتورة الضريبية التي رفضت الهيئة اعتمادها يمكن إلغاؤها.
+This invoice is in ZATCA's record, so these cannot change after submit: {0}. Issue a credit or debit note instead.	هذه الفاتورة ضمن سجل الهيئة، لذا لا يمكن تغيير التالي بعد الترحيل: {0}. أصدر إشعار دائن أو مدين بدلاً من ذلك.
+This invoice is signed and in the device's invoice chain ({0}); it is being sent to ZATCA and cannot be cancelled or amended.	هذه الفاتورة موقعة وضمن سلسلة فواتير الجهاز ({0})؛ وهي قيد الإرسال للهيئة ولا يمكن إلغاؤها أو تعديلها.
+This invoice was issued with its ZATCA QR code, so it cannot be cancelled or amended.	صدرت هذه الفاتورة برمز QR الخاص بالهيئة، لذا لا يمكن إلغاؤها أو تعديلها.
+ZATCA - invoice locked	الهيئة - الفاتورة مقفلة
+ZATCA has accepted this invoice ({0}), so it cannot be cancelled or amended.	قبلت الهيئة هذه الفاتورة ({0})، لذا لا يمكن إلغاؤها أو تعديلها.
+ZATCA records are kept as the audit trail and cannot be deleted.	سجلات الهيئة محفوظة كسجل تدقيق ولا يمكن حذفها.
+ZATCA rejected this simplified invoice after it was issued to the customer. It cannot be cancelled.	رفضت الهيئة هذه الفاتورة المبسطة بعد إصدارها للعميل. لا يمكن إلغاؤها.
+{0} is in ZATCA's record and cannot be deleted.	{0} ضمن سجل الهيئة ولا يمكن حذفها.
+{0} row {1}: {2}	{0} السطر {1}: {2}
+{0}: rows added or removed	{0}: أسطر أضيفت أو حُذفت
+{0}: rows replaced	{0}: أسطر استُبدلت
+<b>Production:</b> log in to <b>fatoora.zatca.gov.sa</b> (not the simulation portal), Onboard New Solution Unit/Device, generate an OTP (valid 1 hour) and paste it here. Every invoice sent from now on is a real tax invoice.	<b>الإنتاج:</b> سجّل الدخول إلى <b>fatoora.zatca.gov.sa</b> (وليس بوابة المحاكاة)، ثم تهيئة وحدة حل جديدة، وأنشئ رمز تحقق (صالح لساعة) والصقه هنا. كل فاتورة تُرسل بعد ذلك فاتورة ضريبية حقيقية.
+Advance payment invoice (type 386)	فاتورة دفعة مقدمة (النوع 386)
+App's Own Check	فحص التطبيق
+Bound to site {0} (was {1}) by {2}	رُبط بالموقع {0} (سابقاً {1}) بواسطة {2}
+Completed	مكتمل
+Connect the device to ZATCA first (status: {0}).	اربط الجهاز بالهيئة أولاً (الحالة: {0}).
+Connected On Site	مربوط على الموقع
+Device {0} is a Production device connected on site {1}, and this is site {2}. Nothing is sent from a copy of the site, so a staging or test copy can never report real invoices. If this really is your production site now (for example after a move), open the device and click 'This Is The Production Site'.	الجهاز {0} جهاز إنتاج مربوط على الموقع {1}، وهذا الموقع {2}. لا يُرسل شيء من نسخة من الموقع، فلا يمكن لنسخة تجريبية أن تبلّغ عن فواتير حقيقية. إذا كان هذا فعلاً موقع الإنتاج الآن (مثلاً بعد نقل)، افتح الجهاز واضغط "هذا هو موقع الإنتاج".
+Document	المستند
+Exempt supply: financial services (VATEX-SA-29)	توريد معفى: خدمات مالية (VATEX-SA-29)
+Export of goods, zero rated (VATEX-SA-32)	تصدير سلع بنسبة صفر (VATEX-SA-32)
+Fatoora Test Result	نتيجة اختبار فاتورة
+Fatoora Test Run	تشغيل اختبار فاتورة
+Final invoice deducting the advance	الفاتورة النهائية مع خصم الدفعة المقدمة
+Finished	انتهى
+HTTP	HTTP
+Invoice Counter	عداد الفواتير
+Invoice discount (reason 95) and freight charge (reason FC)	خصم الفاتورة (السبب 95) ورسوم الشحن (السبب FC)
+Invoice with a retention note and PO / contract references	فاتورة مع ملاحظة ضمان ومراجع أمر الشراء والعقد
+Item price discount (list price and discount on the line)	خصم على سعر الصنف (سعر القائمة والخصم في السطر)
+Log in to <b>fatoora.zatca.gov.sa</b>, click <b>Fatoora Simulation Portal</b>, then Onboard New Solution Unit/Device, generate an OTP (valid 1 hour) and paste it here. Invoices sent in Simulation have no tax effect.	سجّل الدخول إلى <b>fatoora.zatca.gov.sa</b>، واضغط <b>بوابة فاتورة للمحاكاة</b>، ثم تهيئة وحدة حل جديدة، وأنشئ رمز تحقق (صالح لساعة) والصقه هنا. الفواتير المرسلة في المحاكاة ليس لها أثر ضريبي.
+Mixed VAT categories: 15%, zero rated and exempt lines	فئات ضريبية مختلطة: أسطر 15% وصفرية ومعفاة
+Nominal (deemed) supply	توريد اعتباري
+Not Accepted	غير مقبولة
+Not ready	غير جاهز
+Only confirm if {0} is now your real production site. Invoices from here will then be reported to ZATCA as real tax invoices.	أكّد فقط إذا كان {0} هو موقع الإنتاج الفعلي الآن. ستُبلَّغ الفواتير من هنا للهيئة كفواتير ضريبية حقيقية.
+Optional	اختياري
+Production device connected on {0}. This site is {1}, so nothing is sent from here.	جهاز إنتاج مربوط على {0}. هذا الموقع {1}، لذا لا يُرسل شيء من هنا.
+Production devices cannot run tests	لا يمكن تشغيل الاختبارات على أجهزة الإنتاج
+Ready for Production	جاهز للإنتاج
+Ready for Production: every scenario was accepted by ZATCA {0}.	جاهز للإنتاج: قبلت الهيئة {0} جميع السيناريوهات.
+Run Again	تشغيل مجدداً
+Run Test Invoices	تشغيل فواتير الاختبار
+Running	قيد التشغيل
+Sandbox (ZATCA Developer Portal) uses the fixed OTP 123345. No real taxpayer data is needed.	بيئة الاختبار (بوابة المطورين) تستخدم الرمز الثابت 123345. لا حاجة لبيانات مكلف حقيقية.
+Scenario	السيناريو
+Scenarios	السيناريوهات
+Self-billed invoice (buyer issues it for the supplier)	فاتورة فوترة ذاتية (يصدرها المشتري نيابة عن المورد)
+Send a full set of test invoices (every scenario) to ZATCA {0} with this device? They use this device's invoice counter. No ERPNext invoice is created.	إرسال مجموعة كاملة من فواتير الاختبار (كل السيناريوهات) إلى الهيئة {0} بهذا الجهاز؟ تستخدم عداد فواتير هذا الجهاز. لا تُنشأ فواتير في النظام.
+Simplified credit note	إشعار دائن مبسط
+Simplified debit note	إشعار مدين مبسط
+Simplified invoice (B2C), 15%	فاتورة مبسطة (B2C)، 15%
+Skipped	متجاوز
+Standard credit note	إشعار دائن ضريبي
+Standard debit note	إشعار مدين ضريبي
+Standard invoice in US dollars (VAT also in SAR)	فاتورة ضريبية بالدولار الأمريكي (الضريبة بالريال أيضاً)
+Standard tax invoice (B2B), 15%	فاتورة ضريبية (B2B)، 15%
+Started	بدأ
+Summary invoice for a supply period	فاتورة ملخصة لفترة توريد
+Test Runs	تشغيلات الاختبار
+Test run {0} started. It takes about a minute.	بدأ تشغيل الاختبار {0}. يستغرق نحو دقيقة.
+Test runs are only for Simulation or Sandbox devices. Invoices sent with a Production device are real tax invoices.	تشغيلات الاختبار لأجهزة المحاكاة أو بيئة الاختبار فقط. الفواتير المرسلة بجهاز إنتاج فواتير ضريبية حقيقية.
+The site where this device was connected to ZATCA. A Production device sends nothing from any other site, so a restored copy (staging, test) can never report real invoices.	الموقع الذي رُبط فيه هذا الجهاز بالهيئة. جهاز الإنتاج لا يرسل شيئاً من أي موقع آخر، فلا يمكن لنسخة مستعادة (تجريبية) أن تبلّغ عن فواتير حقيقية.
+This Is The Production Site	هذا هو موقع الإنتاج
+With Warnings	مع تحذيرات
+ZATCA Answer	رد الهيئة
+Zero rated domestic supply: medicines (VATEX-SA-35)	توريد محلي بنسبة صفر: أدوية (VATEX-SA-35)
+simplified	مبسطة
+standard	ضريبية
+this device does not issue {0} invoices	هذا الجهاز لا يصدر فواتير {0}
+{0} optional scenario(s) not accepted.	{0} سيناريو اختياري غير مقبول.
+{0} scenario(s) not accepted. Open each one for ZATCA's codes, fix the cause and run again.	{0} سيناريو غير مقبول. افتح كلاً منها لمعرفة رموز الهيئة، صحّح السبب وشغّل مجدداً.

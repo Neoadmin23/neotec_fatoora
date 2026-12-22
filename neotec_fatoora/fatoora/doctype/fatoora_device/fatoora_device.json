@@ -45,6 +45,7 @@
   "icv",
   "last_invoice_hash",
   "onboarded_on",
+  "connected_on_site",
   "last_success",
   "last_failure",
   "column_break_4",
@@ -310,6 +311,13 @@
    "fieldname": "onboarded_on",
    "fieldtype": "Datetime",
    "label": "Onboarded On",
+   "read_only": 1
+  },
+  {
+   "description": "The site where this device was connected to ZATCA. A Production device sends nothing from any other site, so a restored copy (staging, test) can never report real invoices.",
+   "fieldname": "connected_on_site",
+   "fieldtype": "Data",
+   "label": "Connected On Site",
    "read_only": 1
   },
   {
