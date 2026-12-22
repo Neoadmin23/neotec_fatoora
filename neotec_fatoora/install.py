@@ -40,6 +40,14 @@ def after_migrate():
 	ensure_settings()
 	ensure_print_default()
 	ensure_customer_rules()
+	try:
+		from neotec_fatoora.fatoora.coexist import copy_arabic_name, phase1_app_installed
+
+		if phase1_app_installed():
+			for c in frappe.get_all("Company", pluck="name"):
+				copy_arabic_name(c)
+	except Exception:
+		frappe.log_error(title="Neotec Fatoora: Arabic company names not copied")
 	frappe.db.commit()
 
 
@@ -165,6 +173,15 @@ def _purchase_fields():
 	]
 
 
+def _item_fields():
+	"""Sales / POS Invoice Item: the ZATCA reason for this line's discount."""
+	return [
+		{"fieldname": "fatoora_line_discount_reason", "fieldtype": "Select", "label": "Discount Reason (ZATCA)", "options": "\n" + DISCOUNT_OPTIONS,
+			"insert_after": "discount_amount", "depends_on": "eval:doc.discount_percentage || doc.discount_amount || (doc.price_list_rate > doc.rate)",
+			"description": "Sent with this line's discount when Fatoora Settings shows discounts. Empty: the NeoCharges line reason, the invoice discount reason, or 95 Discount."},
+	]
+
+
 def _retention_fields():
 	return [
 		{"fieldname": "fatoora_retention_section", "fieldtype": "Section Break", "label": "Retention", "collapsible": 1, "insert_after": "fatoora_prepayments",
@@ -240,6 +257,8 @@ def ensure_fatoora_fields():
 	}
 	if frappe.db.exists("DocType", "POS Invoice"):
 		fields["POS Invoice"] = _invoice_fields()
+		fields["POS Invoice Item"] = _item_fields()
+	fields["Sales Invoice Item"] = _item_fields()
 	fields["Company"] = [
 		{"fieldname": "company_name_ar", "fieldtype": "Data", "label": "Company Name (Arabic)", "insert_after": "company_name", "translatable": 0},
 		{"fieldname": "cr_number", "fieldtype": "Data", "label": "Commercial Registration No.", "insert_after": "tax_id"},

@@ -8,8 +8,8 @@ neotec_fatoora.tax_setup_dialog = function (company, after) {
 	const acc = (role) => ({
 		fieldname: role + "_account", fieldtype: "Link", options: "Account",
 		label: role === "output" ? __("Output VAT Account (sales)") : __("Input VAT Account (purchases)"),
-		description: __("Leave empty to use the existing account or create {0}", [role === "output" ? "Output VAT 15%" : "Input VAT 15%"]),
-		get_query: () => ({ filters: { company: d.get_value("company"), is_group: 0, account_type: ["in", ["Tax", "Chargeable"]] } }),
+		description: __("Leave empty to use the account in Fatoora Settings, or create {0}. Its Account Type is set to Tax if needed.", [role === "output" ? "Output VAT 15%" : "Input VAT 15%"]),
+		get_query: () => ({ filters: { company: d.get_value("company"), is_group: 0, root_type: ["in", ["Liability", "Asset"]] } }),
 		onchange: () => preview(),
 	});
 	const d = new frappe.ui.Dialog({
@@ -28,7 +28,7 @@ neotec_fatoora.tax_setup_dialog = function (company, after) {
 			{ fieldname: "export_rule", fieldtype: "Check", default: 1, label: __("Export tax rule"),
 				description: __("Customers with Tax Category 'KSA Export' get the zero-rated export template automatically") },
 			{ fieldname: "fill_existing", fieldtype: "Check", default: 1, label: __("Fill ZATCA fields on existing templates"),
-				description: __("Templates that already exist with the same name are kept; only empty ZATCA fields are filled") },
+				description: __("Our templates that already exist are kept; only empty ZATCA fields are filled. Templates of another app (other VAT accounts) are left alone and ours are created with '(ZATCA)' in the name.") },
 			{ fieldtype: "Section Break", label: __("Preview") },
 			{ fieldname: "preview", fieldtype: "HTML" },
 		],

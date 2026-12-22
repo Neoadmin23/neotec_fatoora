@@ -249,6 +249,9 @@ msgstr "فحص التطبيق"
 msgid "Arabic If Available"
 msgstr "العربية إن وجدت"
 
+msgid "Arabic company names filled: {0}. Invoices now showing the ZATCA QR: {1}."
+msgstr "أسماء الشركات بالعربية المعبأة: {0}. الفواتير التي تعرض الآن رمز QR الخاص بزاتكا: {1}."
+
 msgid "As Entered"
 msgstr "كما أُدخل"
 
@@ -666,6 +669,9 @@ msgstr "الفرق (ضريبة الخانة 6 - الدفتر)"
 msgid "Difference = VAT on submitted invoices in ERPNext minus VAT accepted, waiting or Phase 1. Rejected invoices and invoices with no ZATCA record show up here."
 msgstr "الفرق = ضريبة الفواتير المعتمدة في ERPNext ناقص الضريبة المقبولة أو المعلقة أو المرحلة الأولى. تظهر هنا الفواتير المرفوضة والفواتير التي ليس لها سجل في زاتكا."
 
+msgid "Discount Reason (ZATCA)"
+msgstr "سبب الخصم (زاتكا)"
+
 msgid "Discounts On The E-Invoice"
 msgstr "الخصومات في الفاتورة الإلكترونية"
 
@@ -858,6 +864,9 @@ msgstr "انتهى"
 msgid "First Error / Warning"
 msgstr "أول خطأ / تحذير"
 
+msgid "Fix QR Shown By Other VAT App"
+msgstr "تصحيح رمز QR الذي يعرضه تطبيق الضريبة الآخر"
+
 msgid "Fix the data and issue a new invoice, or a credit note if it was already delivered."
 msgstr "صحّح البيانات وأصدر فاتورة جديدة، أو إشعاراً دائناً إذا سُلّمت الفاتورة."
 
@@ -978,6 +987,9 @@ msgstr "عداد الفواتير (ICV)"
 msgid "Invoice discount (reason 95) and freight charge (reason FC)"
 msgstr "خصم الفاتورة (السبب 95) ورسوم الشحن (السبب FC)"
 
+msgid "Invoice discount split across VAT categories (15% and zero rated)"
+msgstr "خصم الفاتورة موزع على فئات ضريبة القيمة المضافة (15% والخاضعة للنسبة الصفرية)"
+
 msgid "Invoice kind, dates, reason, references and customer address"
 msgstr "نوع الفاتورة والتواريخ والسبب والمراجع وعنوان العميل"
 
@@ -1031,6 +1043,15 @@ msgstr "تاريخ الإصدار"
 
 msgid "Item Tax Templates (9)"
 msgstr "قوالب ضريبة الأصناف (9)"
+
+msgid "Item discount reasons"
+msgstr "أسباب خصم الأصناف"
+
+msgid "Item discounts"
+msgstr "خصومات الأصناف"
+
+msgid "Item discounts with a reason code per line (95 Discount, 100 Special rebate)"
+msgstr "خصومات الأصناف مع رمز سبب لكل سطر (95 خصم، 100 خصم خاص)"
 
 msgid "Item price discount (list price and discount on the line)"
 msgstr "خصم على سعر الصنف (سعر القائمة والخصم في السطر)"
@@ -1097,6 +1118,9 @@ msgstr "أحدث فاتورة"
 
 msgid "Latest activity"
 msgstr "آخر النشاطات"
+
+msgid "Leave empty to use the account in Fatoora Settings, or create {0}. Its Account Type is set to Tax if needed."
+msgstr "اتركه فارغاً لاستخدام الحساب المحدد في إعدادات فاتورة، أو لإنشاء {0}. يُضبط نوع الحساب على ضريبة عند الحاجة."
 
 msgid "Leave empty to use the existing account or create {0}"
 msgstr "اتركه فارغاً لاستخدام الحساب الموجود أو إنشاء {0}"
@@ -1331,6 +1355,9 @@ msgstr "أخرى"
 
 msgid "Other ZATCA Apps On This Site"
 msgstr "تطبيقات زاتكا أخرى على هذا الموقع"
+
+msgid "Our templates that already exist are kept; only empty ZATCA fields are filled. Templates of another app (other VAT accounts) are left alone and ours are created with '(ZATCA)' in the name."
+msgstr "تُحفظ قوالبنا الموجودة وتُعبأ حقول زاتكا الفارغة فقط. لا تُعدّل قوالب التطبيقات الأخرى (بحسابات ضريبة أخرى) وتُنشأ قوالبنا مع '(ZATCA)' في الاسم."
 
 msgid "Out of scope"
 msgstr "خارج النطاق"
@@ -1680,6 +1707,9 @@ msgstr "السطر {0}: الصنف {1} بنسبة 0%. اختر سبب الإعف
 msgid "Row {0}: {1} is listed twice"
 msgstr "السطر {0}: {1} مكرر"
 
+msgid "Rows {0}: the discounted amount does not split exactly into net plus VAT, so the e-invoice may differ from the invoice by 0.01. Adjust the rate or discount slightly, or price these items VAT-exclusive."
+msgstr "الأسطر {0}: المبلغ بعد الخصم لا ينقسم بدقة إلى صافٍ زائد الضريبة، لذا قد تختلف الفاتورة الإلكترونية عن الفاتورة بمقدار 0.01. عدّل السعر أو الخصم قليلاً، أو سعّر هذه الأصناف بدون ضريبة."
+
 msgid "Run Again"
 msgstr "تشغيل مجدداً"
 
@@ -1788,8 +1818,14 @@ msgstr "جارٍ الإرسال إلى زاتكا…"
 msgid "Sent as"
 msgstr "تُرسل كـ"
 
+msgid "Sent as net prices (Fatoora Settings: Discounts On The E-Invoice = Net Price). No reason codes go with them."
+msgstr "تُرسل كأسعار صافية (إعدادات فاتورة: الخصومات في الفاتورة الإلكترونية = السعر الصافي). لا تُرسل معها رموز أسباب."
+
 msgid "Sent for clearance during submit"
 msgstr "تُرسل للاعتماد أثناء الترحيل"
+
+msgid "Sent with this line's discount when Fatoora Settings shows discounts. Empty: the NeoCharges line reason, the invoice discount reason, or 95 Discount."
+msgstr "يُرسل مع خصم هذا السطر عند تفعيل إظهار الخصومات في إعدادات فاتورة. إذا تُرك فارغاً: سبب السطر من NeoCharges، أو سبب خصم الفاتورة، أو 95 خصم."
 
 msgid "Set the Advance Payment Item in Fatoora Settings before deducting advances"
 msgstr "حدّد صنف الدفعة المقدمة في إعدادات فاتورة قبل خصم الدفعات"
@@ -2214,6 +2250,9 @@ msgstr "أسطر الضريبة وقوالبها"
 msgid "VAT {0}%"
 msgstr "ضريبة القيمة المضافة {0}%"
 
+msgid "VAT-inclusive rounding"
+msgstr "تقريب الأسعار الشاملة للضريبة"
+
 msgid "VAT: ERPNext vs ZATCA"
 msgstr "الضريبة: ERPNext مقابل زاتكا"
 
@@ -2562,6 +2601,9 @@ msgstr "الرمز البريدي"
 msgid "postal code (5 digits)"
 msgstr "الرمز البريدي (5 أرقام)"
 
+msgid "row {0}: {1}"
+msgstr "السطر {0}: {1}"
+
 msgid "simplified"
 msgstr "مبسطة"
 
@@ -2601,6 +2643,9 @@ msgstr "{0} من سجلات الهيئة بها ملفات XML تالفة؛ تُ
 msgid "{0} added to the VAT accounts in Fatoora Settings"
 msgstr "أُضيف {0} إلى حسابات الضريبة في إعدادات فاتورة"
 
+msgid "{0} already exists with other VAT accounts (another app's); left unchanged, created as {1}"
+msgstr "{0} موجود مسبقاً بحسابات ضريبة أخرى (تابع لتطبيق آخر)؛ تُرك دون تغيير وأُنشئ باسم {1}"
+
 msgid "{0} earlier invoices of this device are not accepted yet (Pending, Failed or Rejected). Check the ZATCA Monitor."
 msgstr "{0} فاتورة سابقة لهذا الجهاز لم تُقبل بعد (معلقة أو فاشلة أو مرفوضة). راجع مراقب الهيئة."
 
@@ -2609,6 +2654,9 @@ msgstr "متأخرة {0} ساعة"
 
 msgid "{0} has account type '{1}'. ERPNext accepts only Tax or Chargeable accounts in item tax templates: set its Account Type to Tax."
 msgstr "نوع الحساب {0} هو '{1}'. يقبل النظام في قوالب ضريبة الأصناف حسابات من نوع ضريبة أو رسوم فقط: اجعل نوع الحساب \"ضريبة\"."
+
+msgid "{0} has account type '{1}'; it will be set to Tax, which ERPNext needs for item tax templates."
+msgstr "نوع الحساب {0} هو '{1}'؛ سيُضبط على ضريبة، وهو ما يتطلبه ERPNext لقوالب ضريبة الأصناف."
 
 msgid "{0} has no ZATCA device. Nothing will be sent to ZATCA."
 msgstr "{0} ليس لديها جهاز هيئة. لن يُرسل شيء للهيئة."
@@ -2678,6 +2726,9 @@ msgstr "{0} ليست فاتورة فوترة ذاتية"
 
 msgid "{0} · {1} · connected"
 msgstr "{0} · {1} · مربوط"
+
+msgid "{0}: Account Type set to Tax (was '{1}'), as ERPNext needs for item tax templates."
+msgstr "{0}: ضُبط نوع الحساب على ضريبة (كان '{1}')، كما يتطلب ERPNext لقوالب ضريبة الأصناف."
 
 msgid "{0}: rows added or removed"
 msgstr "{0}: أسطر أضيفت أو حُذفت"

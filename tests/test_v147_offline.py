@@ -33,8 +33,8 @@ seller = {"name": "شركة تقديم لإدارة المشاريع", "vat": "3
           "building_no": "4222", "additional_no": "6829", "district": "Al Raed Dist.", "city": "Riyadh", "postal_code": "12352", "country": "SA"}
 
 sc = build_scenarios(seller, "1100")
-assert len(sc) == 19 and not any(s["skip"] for s in sc), len(sc)
-assert len({s["doc"]["uuid"] for s in sc}) == 19 and len({s["key"] for s in sc}) == 19
+assert len(sc) == 21 and not any(s["skip"] for s in sc), len(sc)
+assert len({s["doc"]["uuid"] for s in sc}) == 21 and len({s["key"] for s in sc}) == 21
 pih, xmls = INITIAL_PIH, {}
 for i, s in enumerate(sc, 1):
     d = s["doc"]; d["icv"], d["pih"] = i, pih
@@ -46,6 +46,9 @@ for i, s in enumerate(sc, 1):
     pih = signed["invoice_hash"]
 assert 'name="0100100"' in xmls["std-export"] and ">386<" in xmls["std-advance"] and "PrepaidAmount" in xmls["std-final"]
 assert 'name="0100001"' in xmls["std-self-billed"] and "USD" in xmls["std-usd"] and "SAR" in xmls["std-usd"]
+lr = xmls["std-line-reasons"]
+assert "<cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode>" in lr and "<cbc:AllowanceChargeReasonCode>100</cbc:AllowanceChargeReasonCode>" in lr
+assert lr.count("<cbc:AllowanceChargeReason>Special rebate</cbc:AllowanceChargeReason>") == 1
 print("SCENARIOS OK", len(sc))
 
 # a standard-only or simplified-only device skips what it cannot issue

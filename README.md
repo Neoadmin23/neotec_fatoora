@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.8)
+# Neotec Fatoora (v1.4.11)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -159,6 +159,22 @@ invoices.
 
 ## Changelog
 
+- **1.4.11** Works alongside a Phase 1 VAT app that only adds a QR (nothing sent to ZATCA): the Arabic company name is
+  copied into that app's field when it is empty, so it no longer refuses new Sales Invoices; once ZATCA has an invoice,
+  our Phase 2 QR replaces that app's Phase 1 image in its QR field, so its print formats show the valid QR; the health
+  check no longer flags it. Fatoora Settings > Setup > Fix QR Shown By Other VAT App does the same for invoices already
+  accepted. Nothing changes on sites without such an app.
+- **1.4.10** Create KSA Tax Templates works next to another app's templates: a template with our name that posts to
+  other VAT accounts (for example one made by another VAT app) is left unchanged and ours is created as '<name> (ZATCA)'; the
+  export tax rule follows it. The VAT accounts used (Fatoora Settings, or the ones chosen) get Account Type Tax when it
+  is missing, so item tax templates are no longer refused. The dialog's account pickers list all ledger accounts under
+  liabilities and assets, not only those already typed Tax.
+- **1.4.9** Each discounted line carries a UNTDID 5189 reason code with its discount. The reason comes from the new Discount
+  Reason (ZATCA) field on the item row, else the NeoCharges line reason (when installed), else the invoice discount reason,
+  else 95 Discount. Line discounts are worked out from the printed prices so net + discount = gross exactly. Local validation
+  refuses unknown line reason codes and warns when quantity x net price differs from the line amount. Check ZATCA lists each
+  line's reason and warns about VAT-inclusive rows that cannot split exactly into net + VAT. Two new test-run scenarios
+  (per-line reasons; invoice discount across 15% and zero-rated lines), 21 in all.
 - **1.4.8** ZATCA fields now have their own 'ZATCA' tab, after the form's last tab, on Sales Invoice, POS Invoice,
   Purchase Invoice, Customer, Supplier and Company, instead of sitting in More Info or other tabs. On invoices the
   tab has sections for invoice type, reason and status; invoice kind; original invoices and advances; retention.

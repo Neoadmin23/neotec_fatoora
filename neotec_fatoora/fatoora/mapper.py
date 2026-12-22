@@ -179,6 +179,7 @@ def invoice_to_dict(doc, device, icv: int, pih: str) -> dict:
 			gross = abs(flt(it.get("price_list_rate"))) * factor
 			if gross and flt(it.get("price_list_rate")) > flt(it.rate) + 0.0001:
 				line["gross_price"] = gross
+				line["discount_reason_code"], line["discount_reason"] = line_discount_reason(doc, it)
 		else:
 			line_ext = net_amount
 			line.update(unit_price=abs(flt(it.net_rate)), line_ext=net_amount)
@@ -272,6 +273,22 @@ def invoice_to_dict(doc, device, icv: int, pih: str) -> dict:
 		"buyer": buyer,
 		"lines": lines,
 	}
+
+
+def line_discount_reason(doc, it) -> tuple:
+	"""(code, text) for one discounted line: the line's own ZATCA reason, else the NeoCharges line reason
+	when that app is installed, else the invoice discount reason, else 95 Discount (UNTDID 5189)."""
+	code = text = None
+	own = (it.get("fatoora_line_discount_reason") or "").strip()
+	if own:
+		code = own.split(" - ", 1)[0].strip()
+	elif it.get("custom_nd_reason") and frappe.db.exists("DocType", "NeoDiscount Reason"):
+		r = frappe.get_cached_doc("NeoDiscount Reason", it.custom_nd_reason)
+		code, text = (r.get("reason_code") or "").strip(), r.get("reason_text_en") or r.get("reason_name")
+	elif (doc.get("fatoora_discount_reason") or "").strip():
+		code = doc.fatoora_discount_reason.split(" - ", 1)[0].strip()
+	code = code or "95"
+	return code, DISCOUNT_REASONS.get(code) or text or code
 
 
 def _retention_note(doc):

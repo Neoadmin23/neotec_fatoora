@@ -12,6 +12,8 @@ validate(xml, today=None) -> [{"level": "error"|"warning", "code": str, "message
 """
 
 import re
+
+from .constants import DISCOUNT_REASONS
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
@@ -258,6 +260,15 @@ def validate(xml, today: date | None = None) -> list:
 			net, disc, base = _d(t("cbc:PriceAmount", price)), _d(t("cbc:Amount", pa)), _d(t("cbc:BaseAmount", pa))
 			if base and abs(net - (base - disc)) > Decimal("0.000001"):
 				err("NF-PRICE", f"Line {lid}: net price {net} must equal gross {base} minus discount {disc}")
+		qty_v = _d(t("cbc:InvoicedQuantity", ln))
+		price_v = _d(t("cac:Price/cbc:PriceAmount", ln))
+		if qty_v and price_v and abs(abs(qty_v) * price_v - ext) > Decimal("0.01"):
+			warn("BR-KSA-EN16931-11", f"Line {lid}: quantity {qty_v} x net price {price_v} = {(abs(qty_v) * price_v).quantize(TOL)} differs from the line amount {ext}. "
+				"Usually VAT-inclusive prices or an invoice discount spread over lines; adjust the rate slightly or price the line VAT-exclusive.")
+		if pa is not None:
+			pcode = t("cbc:AllowanceChargeReasonCode", pa)
+			if pcode and pcode not in DISCOUNT_REASONS:
+				err("NF-PRICE-REASON", f"Line {lid}: discount reason code {pcode} is not a UNTDID 5189 allowance code")
 		groups.setdefault((cat, rate if cat == "S" else Decimal("0")), Decimal("0"))
 		groups[(cat, rate if cat == "S" else Decimal("0"))] += ext
 
