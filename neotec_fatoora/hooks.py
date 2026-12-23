@@ -69,6 +69,7 @@ scheduler_events = {
 	"daily": [
 		"neotec_fatoora.fatoora.onboarding.certificate_expiry_alerts",
 		"neotec_fatoora.fatoora.monitor.purge_api_logs",
+		"neotec_fatoora.fatoora.watch.daily",
 	],
 }
 

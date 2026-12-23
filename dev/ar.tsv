@@ -946,3 +946,48 @@ Replaces an earlier PDF/A-3 attachment of this invoice	يستبدل مرفق PDF
 The PDF carries the e-invoice XML ZATCA accepted (cleared XML for standard invoices, signed XML for simplified ones) as an embedded file, as PDF/A-3.	يحمل ملف PDF ملف XML للفاتورة الإلكترونية الذي قبلته زاتكا (XML المعتمد للفواتير الضريبية، وXML الموقّع للفواتير المبسطة) كملف مضمّن بصيغة PDF/A-3.
 This download has expired. Generate the PDF/A-3 again.	انتهت صلاحية هذا التنزيل. أنشئ ملف PDF/A-3 مرة أخرى.
 Without Letter Head	بدون ترويسة
+A document was added or renamed on the ZATCA page.	أُضيف مستند أو أُعيدت تسميته في صفحة زاتكا.
+A government (B2G) supply must be a standard (B2B) invoice	يجب أن يكون التوريد الحكومي (B2G) فاتورة ضريبية (B2B)
+A government (B2G) supply needs the Contract Reference (ZATCA rule BR-KSA-92)	يتطلب التوريد الحكومي (B2G) مرجع العقد (قاعدة زاتكا BR-KSA-92)
+Check ZATCA For Updates Now	التحقق من تحديثات زاتكا الآن
+Continuous Supply	توريد مستمر
+Continuous supply	توريد مستمر
+Could not reach: {0}	تعذر الوصول إلى: {0}
+E-Invoice Specifications	مواصفات الفاتورة الإلكترونية
+E-Invoicing Laws and Regulations	أنظمة ولوائح الفوترة الإلكترونية
+Existed when the updates watch started.	كان موجوداً عند بدء مراقبة التحديثات.
+Fatoora Update	تحديث فاتورة
+Fingerprint	البصمة
+Found On	تاريخ الاكتشاف
+Government (B2G)	حكومي (B2G)
+Government (B2G) Supply	توريد حكومي (B2G)
+Government Entity (B2G)	جهة حكومية (B2G)
+Handled In App Version	عولج في إصدار التطبيق
+Handled by the App	يعالجه التطبيق
+Link	الرابط
+Needs Change	يحتاج إلى تغيير
+New	جديد
+New document: {0}	مستند جديد: {0}
+New on ZATCA's e-invoicing pages:	الجديد في صفحات الفوترة الإلكترونية لدى زاتكا:
+Notes	ملاحظات
+Nothing new from ZATCA ({0} source(s) read).	لا جديد من زاتكا (تمت قراءة {0} مصدر).
+Published	تاريخ النشر
+Reading ZATCA's e-invoicing pages	جارٍ قراءة صفحات الفوترة الإلكترونية لدى زاتكا
+Review Note	ملاحظة المراجعة
+Review them in Fatoora Update and mark each as handled, no change needed, or needs change.	راجعها في تحديثات فاتورة وحدد لكل منها: معالج، أو لا يحتاج إلى تغيير، أو يحتاج إلى تغيير.
+Reviewed - No Change Needed	تمت المراجعة - لا يلزم تغيير
+Source	المصدر
+The page's 'Last Update' date changed. Open it to see what is new.	تغير تاريخ "آخر تحديث" للصفحة. افتحها لمعرفة الجديد.
+Title	العنوان
+Updates	التحديثات
+Updates watch started: {0} source(s) read. You will be told when ZATCA publishes something new.	بدأت مراقبة التحديثات: تمت قراءة {0} مصدر. سيتم إشعارك عندما تنشر زاتكا شيئاً جديداً.
+What Changed	ما الذي تغير
+ZATCA Developer Announcements	إعلانات مجتمع مطوري زاتكا
+ZATCA SDK	أدوات زاتكا SDK
+ZATCA Updates	تحديثات زاتكا
+ZATCA already had this invoice (duplicate check, response {0}); its earlier acceptance stands.	هذه الفاتورة موجودة لدى زاتكا مسبقاً (فحص التكرار، الاستجابة {0})؛ يبقى قبولها السابق سارياً.
+ZATCA did not send the cleared copy again; the signed XML is kept.	لم ترسل زاتكا النسخة المعتمدة مرة أخرى؛ تم الاحتفاظ بملف XML الموقّع.
+ZATCA published {0} e-invoicing update(s)	نشرت زاتكا {0} تحديث للفوترة الإلكترونية
+{0} ZATCA update(s) to review: Updates > ZATCA Updates.	{0} تحديث من زاتكا بحاجة للمراجعة: التحديثات > تحديثات زاتكا.
+{0} new ZATCA update(s). Review them in ZATCA Updates.	{0} تحديث جديد من زاتكا. راجعها في تحديثات زاتكا.
+{0} page updated: {1}	تم تحديث صفحة {0}: {1}

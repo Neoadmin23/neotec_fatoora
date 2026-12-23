@@ -126,7 +126,7 @@ def _vat_inclusive(doc) -> bool:
 
 
 def flags_for(doc) -> dict:
-	return {k: cint(doc.get(f"fatoora_{k}")) for k in ("third_party", "nominal", "export", "summary")}
+	return {k: cint(doc.get(f"fatoora_{k}")) for k in ("third_party", "nominal", "export", "summary", "continuous", "b2g")}
 
 
 def subtype_for(doc) -> str:

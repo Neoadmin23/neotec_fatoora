@@ -28,6 +28,20 @@ frappe.ui.form.on("Fatoora Settings", {
 			frappe.call({ method: "neotec_fatoora.fatoora.monitor.health_check", freeze: true, args: { notify: 0 } }).then(() => frm.reload_doc())
 		);
 		frm.add_custom_button(__("API Log"), () => frappe.set_route("List", "Fatoora API Log"));
+		frm.add_custom_button(__("ZATCA Updates"), () => frappe.set_route("List", "Fatoora Update", { status: ["in", ["New", "Needs Change"]] }), __("Updates"));
+		frm.add_custom_button(__("Check ZATCA For Updates Now"), () =>
+			frappe.call({ method: "neotec_fatoora.fatoora.watch.check_now", freeze: true, freeze_message: __("Reading ZATCA's e-invoicing pages") }).then((r) => {
+				const m = r.message || {};
+				const failed = (m.failed || []).length ? "<br>" + __("Could not reach: {0}", [m.failed.join(", ")]) : "";
+				frappe.msgprint((m.new || []).length
+					? __("{0} new ZATCA update(s). Review them in ZATCA Updates.", [m.new.length]) + failed
+					: (m.seed ? __("Updates watch started: {0} source(s) read. You will be told when ZATCA publishes something new.", [m.checked])
+						: __("Nothing new from ZATCA ({0} source(s) read).", [m.checked])) + failed);
+				frm.reload_doc();
+			}), __("Updates"));
+		frappe.call({ method: "neotec_fatoora.fatoora.watch.open_count" }).then((r) => {
+			if (r.message) frm.dashboard.add_comment(__("{0} ZATCA update(s) to review: Updates > ZATCA Updates.", [r.message]), "blue", true);
+		});
 		frm.add_custom_button(__("Create KSA Tax Templates"), () => neotec_fatoora.tax_setup_dialog(null, () => frm.reload_doc()), __("Setup"));
 		frm.add_custom_button(__("Attach XML To Accepted Invoices"), () =>
 			frappe.call({ method: "neotec_fatoora.fatoora.xml_store.run_attach_missing", freeze: true, freeze_message: __("Attaching ZATCA XML") })

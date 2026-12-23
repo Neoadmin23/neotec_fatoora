@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.15)
+# Neotec Fatoora (v1.4.16)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -159,6 +159,16 @@ invoices.
 
 ## Changelog
 
+- **1.4.16** ZATCA changes since 2025 checked against the app:
+  - Duplicate checks (live since Aug 2025): a clearance answered 208 (already cleared) is taken as cleared and the cleared
+    copy ZATCA returns is stored; it was treated as a failure and resent. 409 on reporting stays reported. Both note it.
+  - Other Seller/Buyer ID formats: TIN must be 10 digits starting with 3 (others already checked).
+  - Invoice type flags 8 (Continuous Supply) and 9 (Government B2G supply) on Sales/POS Invoices; customers can be marked
+    Government Entity. A B2G invoice must be standard and carry the Contract Reference (BR-KSA-92). The 9-digit code is
+    sent only when one of these is set; other invoices keep the 7-digit code.
+  - ZATCA Updates watch: daily, reads ZATCA's developer announcements and its e-invoice specifications, laws and
+    regulations, and SDK pages; anything new becomes a Fatoora Update and Fatoora Managers are notified. Changes the
+    app already handles are recorded as handled with the version. Fatoora Settings > Updates.
 - **1.4.15** Print PDF/A-3 dialog on accepted invoices (form menu and ZATCA > Print PDF/A-3): choose the print format,
   letter head (or none) and language; the PDF carries the accepted e-invoice XML as an embedded file and is attached to
   the invoice (replacing an earlier one) or downloaded. The embedded XML is now declared as text/xml correctly (it was

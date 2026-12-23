@@ -84,9 +84,13 @@ TAX_SCHEME = '<cac:TaxScheme><cbc:ID schemeID="UN/ECE 5153" schemeAgencyID="6">V
 
 
 def transaction_code(kind: str, flags: dict | None = None) -> str:
-	"""KSA-2: NN + third party, nominal, export, summary, self-billed (each 0/1)."""
+	"""KSA-2: NN + third party, nominal, export, summary, self-billed (each 0/1). Positions 8 (continuous
+	supplies) and 9 (B2G) are added only when one of them is set; ZATCA still accepts the 7-digit code."""
 	f = flags or {}
-	bits = "".join("1" if f.get(k) else "0" for k in ("third_party", "nominal", "export", "summary", "self_billed"))
+	keys = ["third_party", "nominal", "export", "summary", "self_billed"]
+	if f.get("continuous") or f.get("b2g"):
+		keys += ["continuous", "b2g"]
+	bits = "".join("1" if f.get(k) else "0" for k in keys)
 	return ("01" if kind == "standard" else "02") + bits
 
 

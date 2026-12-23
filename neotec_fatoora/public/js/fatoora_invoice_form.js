@@ -1,7 +1,7 @@
 frappe.provide("neotec_fatoora");
 
 // Version of these built scripts; Fatoora Settings warns when the site serves an older copy.
-neotec_fatoora.asset_version = "1.4.15";
+neotec_fatoora.asset_version = "1.4.16";
 
 // ---- ZATCA stamp on submitted invoices: a round stamp at the top right of the form, and under it a
 // short card with the reason when ZATCA has not cleared or reported the invoice.
@@ -222,7 +222,7 @@ neotec_fatoora.zatca_check_button = function (frm) {
 			neotec_fatoora.zatca_check_button(frm);
 			neotec_fatoora.apply_lock(frm);
 			const kinds = [["fatoora_export", __("Export")], ["fatoora_third_party", __("Third party")], ["fatoora_nominal", __("Nominal")],
-				["fatoora_summary", __("Summary")], ["fatoora_is_prepayment", __("Advance payment (386)")], ["fatoora_pmm", __("Profit margin - not sent")]]
+				["fatoora_summary", __("Summary")], ["fatoora_continuous", __("Continuous supply")], ["fatoora_b2g", __("Government (B2G)")], ["fatoora_is_prepayment", __("Advance payment (386)")], ["fatoora_pmm", __("Profit margin - not sent")]]
 				.filter(([f]) => frm.doc[f]).map(([, l]) => l);
 			if (kinds.length) frm.dashboard.add_indicator(__("ZATCA kind: {0}", [kinds.join(", ")]), "blue");
 			neotec_fatoora.show_stamp(frm);

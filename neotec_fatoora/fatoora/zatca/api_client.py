@@ -127,6 +127,9 @@ def interpret(status_code: int, data: dict, mode: str) -> str:
 	"""Map a ZATCA response to our status. mode = 'clearance'|'reporting'|'compliance'."""
 	vr = (data or {}).get("validationResults") or {}
 	vstatus = (vr.get("status") or "").upper()
+	if status_code == 208 and mode == "clearance":
+		# Duplicate within 24 hours: ZATCA already cleared this invoice and returns its cleared copy.
+		return "Cleared with Warnings" if vstatus == "WARNING" else "Cleared"
 	if status_code in (200, 202):
 		if mode == "clearance":
 			ok = (data.get("clearanceStatus") or "").upper() == "CLEARED"
