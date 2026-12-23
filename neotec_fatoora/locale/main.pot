@@ -31,6 +31,9 @@ msgstr ""
 msgid "95% of calls faster than"
 msgstr ""
 
+msgid "<b>Production:</b> every invoice sent from now on is a real tax invoice."
+msgstr ""
+
 msgid "<b>Production:</b> log in to <b>fatoora.zatca.gov.sa</b> (not the simulation portal), Onboard New Solution Unit/Device, generate an OTP (valid 1 hour) and paste it here. Every invoice sent from now on is a real tax invoice."
 msgstr ""
 
@@ -230,6 +233,9 @@ msgid "Amount Deducted (excl. VAT)"
 msgstr ""
 
 msgid "Amount Due Now"
+msgstr ""
+
+msgid "An OTP you generate now stays valid until about {0}. Paste it here and click the button below."
 msgstr ""
 
 msgid "An advance payment invoice cannot deduct another advance"
@@ -1438,6 +1444,9 @@ msgstr ""
 msgid "Only tax rows on these accounts are sent to ZATCA as VAT. Leave empty to treat every 'On Net Total' row as VAT."
 msgstr ""
 
+msgid "Open Fatoora Portal"
+msgstr ""
+
 msgid "Operation"
 msgstr ""
 
@@ -1517,6 +1526,9 @@ msgid "Past 24h Deadline"
 msgstr ""
 
 msgid "Past the 24-hour reporting deadline by {0} hours"
+msgstr ""
+
+msgid "Paste OTP"
 msgstr ""
 
 msgid "Payable"
@@ -1987,6 +1999,15 @@ msgstr ""
 msgid "Show Invoices"
 msgstr ""
 
+msgid "Sign in with your ZATCA (ERAD) account (stay on the main portal, not the simulation one), click <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it."
+msgstr ""
+
+msgid "Sign in with your ZATCA (ERAD) account, choose <b>Renew Existing Cryptographic Stamp Identifier</b>, generate an OTP and copy it."
+msgstr ""
+
+msgid "Sign in with your ZATCA (ERAD) account, click <b>Fatoora Simulation Portal</b> at the top, then <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it."
+msgstr ""
+
 msgid "Signed XML"
 msgstr ""
 
@@ -2021,6 +2042,9 @@ msgid "Simplified invoices must reach ZATCA within 24 hours; alert earlier than 
 msgstr ""
 
 msgid "Simulation"
+msgstr ""
+
+msgid "Simulation: invoices sent have no tax effect."
 msgstr ""
 
 msgid "Since"
@@ -2152,6 +2176,9 @@ msgstr ""
 msgid "Test runs are only for Simulation or Sandbox devices. Invoices sent with a Production device are real tax invoices."
 msgstr ""
 
+msgid "The OTP is 6 digits. Copy it from the Fatoora portal."
+msgstr ""
+
 msgid "The PDF carries the e-invoice XML ZATCA accepted (cleared XML for standard invoices, signed XML for simplified ones) as an embedded file, as PDF/A-3."
 msgstr ""
 
@@ -2170,6 +2197,12 @@ msgstr ""
 msgid "The ZATCA certificate has expired. Renew it now."
 msgstr ""
 
+msgid "The browser did not allow reading the clipboard. Paste with Ctrl+V into the OTP box."
+msgstr ""
+
+msgid "The clipboard has no 6-digit OTP. Copy it from the portal first."
+msgstr ""
+
 msgid "The credit or debit note reason is too short. Describe why the original invoice changed."
 msgstr ""
 
@@ -2177,6 +2210,9 @@ msgid "The customer is a {0} but this invoice is set to Simplified (B2C) by hand
 msgstr ""
 
 msgid "The customer's address {0} needs the national address for ZATCA: {1}."
+msgstr ""
+
+msgid "The invoice counter and chain continue unchanged."
 msgstr ""
 
 msgid "The page's 'Last Update' date changed. Open it to see what is new."

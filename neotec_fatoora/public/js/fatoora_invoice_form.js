@@ -1,7 +1,7 @@
 frappe.provide("neotec_fatoora");
 
 // Version of these built scripts; Fatoora Settings warns when the site serves an older copy.
-neotec_fatoora.asset_version = "1.4.16";
+neotec_fatoora.asset_version = "1.4.17";
 
 // ---- ZATCA stamp on submitted invoices: a round stamp at the top right of the form, and under it a
 // short card with the reason when ZATCA has not cleared or reported the invoice.

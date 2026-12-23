@@ -991,3 +991,15 @@ ZATCA published {0} e-invoicing update(s)	نشرت زاتكا {0} تحديث ل�
 {0} ZATCA update(s) to review: Updates > ZATCA Updates.	{0} تحديث من زاتكا بحاجة للمراجعة: التحديثات > تحديثات زاتكا.
 {0} new ZATCA update(s). Review them in ZATCA Updates.	{0} تحديث جديد من زاتكا. راجعها في تحديثات زاتكا.
 {0} page updated: {1}	تم تحديث صفحة {0}: {1}
+<b>Production:</b> every invoice sent from now on is a real tax invoice.	<b>الإنتاج:</b> كل فاتورة تُرسل من الآن فاتورة ضريبية حقيقية.
+An OTP you generate now stays valid until about {0}. Paste it here and click the button below.	رمز التحقق الذي تنشئه الآن يبقى صالحاً حتى الساعة {0} تقريباً. الصقه هنا ثم انقر الزر أدناه.
+Open Fatoora Portal	فتح بوابة فاتورة
+Paste OTP	لصق رمز التحقق
+Sign in with your ZATCA (ERAD) account (stay on the main portal, not the simulation one), click <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it.	سجّل الدخول بحساب زاتكا (إيراد) (ابقَ في البوابة الرئيسية وليس بوابة المحاكاة)، ثم انقر <b>ربط وحدة/جهاز حل جديد</b>، وأنشئ رمز تحقق واحداً وانسخه.
+Sign in with your ZATCA (ERAD) account, choose <b>Renew Existing Cryptographic Stamp Identifier</b>, generate an OTP and copy it.	سجّل الدخول بحساب زاتكا (إيراد)، واختر <b>تجديد معرّف الختم التشفيري الحالي</b>، وأنشئ رمز تحقق وانسخه.
+Sign in with your ZATCA (ERAD) account, click <b>Fatoora Simulation Portal</b> at the top, then <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it.	سجّل الدخول بحساب زاتكا (إيراد)، وانقر <b>بوابة فاتورة للمحاكاة</b> في الأعلى، ثم <b>ربط وحدة/جهاز حل جديد</b>، وأنشئ رمز تحقق واحداً وانسخه.
+Simulation: invoices sent have no tax effect.	المحاكاة: الفواتير المرسلة ليس لها أثر ضريبي.
+The OTP is 6 digits. Copy it from the Fatoora portal.	رمز التحقق مكوّن من 6 أرقام. انسخه من بوابة فاتورة.
+The browser did not allow reading the clipboard. Paste with Ctrl+V into the OTP box.	لم يسمح المتصفح بقراءة الحافظة. الصق باستخدام Ctrl+V في خانة رمز التحقق.
+The clipboard has no 6-digit OTP. Copy it from the portal first.	لا تحتوي الحافظة على رمز تحقق من 6 أرقام. انسخه من البوابة أولاً.
+The invoice counter and chain continue unchanged.	يستمر عداد الفواتير وسلسلتها دون تغيير.

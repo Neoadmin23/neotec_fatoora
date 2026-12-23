@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.16)
+# Neotec Fatoora (v1.4.17)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -159,6 +159,9 @@ invoices.
 
 ## Changelog
 
+- **1.4.17** Connect and Renew dialogs on Fatoora Device: Open Fatoora Portal opens fatoora.zatca.gov.sa in a window
+  beside the form with the steps for the environment, Paste OTP reads it from the clipboard, the OTP box keeps 6 digits
+  (Arabic digits converted), and the dialog shows until when a freshly generated OTP stays valid.
 - **1.4.16** ZATCA changes since 2025 checked against the app:
   - Duplicate checks (live since Aug 2025): a clearance answered 208 (already cleared) is taken as cleared and the cleared
     copy ZATCA returns is stored; it was treated as a failure and resent. 409 on reporting stays reported. Both note it.

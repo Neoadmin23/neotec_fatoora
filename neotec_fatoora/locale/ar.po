@@ -33,6 +33,9 @@ msgstr "الرقم 700 يجب أن يكون 10 أرقام بالضبط ويبد�
 msgid "95% of calls faster than"
 msgstr "95% من الطلبات أسرع من"
 
+msgid "<b>Production:</b> every invoice sent from now on is a real tax invoice."
+msgstr "<b>الإنتاج:</b> كل فاتورة تُرسل من الآن فاتورة ضريبية حقيقية."
+
 msgid "<b>Production:</b> log in to <b>fatoora.zatca.gov.sa</b> (not the simulation portal), Onboard New Solution Unit/Device, generate an OTP (valid 1 hour) and paste it here. Every invoice sent from now on is a real tax invoice."
 msgstr "<b>الإنتاج:</b> سجّل الدخول إلى <b>fatoora.zatca.gov.sa</b> (وليس بوابة المحاكاة)، ثم تهيئة وحدة حل جديدة، وأنشئ رمز تحقق (صالح لساعة) والصقه هنا. كل فاتورة تُرسل بعد ذلك فاتورة ضريبية حقيقية."
 
@@ -233,6 +236,9 @@ msgstr "المبلغ المخصوم (غير شامل الضريبة)"
 
 msgid "Amount Due Now"
 msgstr "المبلغ المستحق الآن"
+
+msgid "An OTP you generate now stays valid until about {0}. Paste it here and click the button below."
+msgstr "رمز التحقق الذي تنشئه الآن يبقى صالحاً حتى الساعة {0} تقريباً. الصقه هنا ثم انقر الزر أدناه."
 
 msgid "An advance payment invoice cannot deduct another advance"
 msgstr "لا يمكن لفاتورة دفعة مقدمة أن تخصم دفعة مقدمة أخرى"
@@ -1440,6 +1446,9 @@ msgstr "فواتير الشراء ذات الفوترة الذاتية فقط ه
 msgid "Only tax rows on these accounts are sent to ZATCA as VAT. Leave empty to treat every 'On Net Total' row as VAT."
 msgstr "تُرسل إلى زاتكا كضريبة قيمة مضافة أسطر الضريبة على هذه الحسابات فقط. اتركه فارغاً لمعاملة كل سطر 'On Net Total' كضريبة."
 
+msgid "Open Fatoora Portal"
+msgstr "فتح بوابة فاتورة"
+
 msgid "Operation"
 msgstr "العملية"
 
@@ -1520,6 +1529,9 @@ msgstr "تجاوزت مهلة 24 ساعة"
 
 msgid "Past the 24-hour reporting deadline by {0} hours"
 msgstr "تجاوزت مهلة الإبلاغ (24 ساعة) بـ {0} ساعات"
+
+msgid "Paste OTP"
+msgstr "لصق رمز التحقق"
 
 msgid "Payable"
 msgstr "المستحق"
@@ -1989,6 +2001,15 @@ msgstr "إظهار الخصومات يرسل خصم الصنف كخصم على �
 msgid "Show Invoices"
 msgstr "عرض الفواتير"
 
+msgid "Sign in with your ZATCA (ERAD) account (stay on the main portal, not the simulation one), click <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it."
+msgstr "سجّل الدخول بحساب زاتكا (إيراد) (ابقَ في البوابة الرئيسية وليس بوابة المحاكاة)، ثم انقر <b>ربط وحدة/جهاز حل جديد</b>، وأنشئ رمز تحقق واحداً وانسخه."
+
+msgid "Sign in with your ZATCA (ERAD) account, choose <b>Renew Existing Cryptographic Stamp Identifier</b>, generate an OTP and copy it."
+msgstr "سجّل الدخول بحساب زاتكا (إيراد)، واختر <b>تجديد معرّف الختم التشفيري الحالي</b>، وأنشئ رمز تحقق وانسخه."
+
+msgid "Sign in with your ZATCA (ERAD) account, click <b>Fatoora Simulation Portal</b> at the top, then <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it."
+msgstr "سجّل الدخول بحساب زاتكا (إيراد)، وانقر <b>بوابة فاتورة للمحاكاة</b> في الأعلى، ثم <b>ربط وحدة/جهاز حل جديد</b>، وأنشئ رمز تحقق واحداً وانسخه."
+
 msgid "Signed XML"
 msgstr "ملف XML الموقّع"
 
@@ -2024,6 +2045,9 @@ msgstr "يجب أن تصل الفواتير المبسطة إلى زاتكا خ�
 
 msgid "Simulation"
 msgstr "بيئة المحاكاة"
+
+msgid "Simulation: invoices sent have no tax effect."
+msgstr "المحاكاة: الفواتير المرسلة ليس لها أثر ضريبي."
 
 msgid "Since"
 msgstr "منذ"
@@ -2154,6 +2178,9 @@ msgstr "بدأ تشغيل الاختبار {0}. يستغرق نحو دقيقة."
 msgid "Test runs are only for Simulation or Sandbox devices. Invoices sent with a Production device are real tax invoices."
 msgstr "تشغيلات الاختبار لأجهزة المحاكاة أو بيئة الاختبار فقط. الفواتير المرسلة بجهاز إنتاج فواتير ضريبية حقيقية."
 
+msgid "The OTP is 6 digits. Copy it from the Fatoora portal."
+msgstr "رمز التحقق مكوّن من 6 أرقام. انسخه من بوابة فاتورة."
+
 msgid "The PDF carries the e-invoice XML ZATCA accepted (cleared XML for standard invoices, signed XML for simplified ones) as an embedded file, as PDF/A-3."
 msgstr "يحمل ملف PDF ملف XML للفاتورة الإلكترونية الذي قبلته زاتكا (XML المعتمد للفواتير الضريبية، وXML الموقّع للفواتير المبسطة) كملف مضمّن بصيغة PDF/A-3."
 
@@ -2172,6 +2199,12 @@ msgstr "تنتهي شهادة الهيئة خلال {0} يوماً. جدّدها
 msgid "The ZATCA certificate has expired. Renew it now."
 msgstr "انتهت شهادة الهيئة. جدّدها الآن."
 
+msgid "The browser did not allow reading the clipboard. Paste with Ctrl+V into the OTP box."
+msgstr "لم يسمح المتصفح بقراءة الحافظة. الصق باستخدام Ctrl+V في خانة رمز التحقق."
+
+msgid "The clipboard has no 6-digit OTP. Copy it from the portal first."
+msgstr "لا تحتوي الحافظة على رمز تحقق من 6 أرقام. انسخه من البوابة أولاً."
+
 msgid "The credit or debit note reason is too short. Describe why the original invoice changed."
 msgstr "سبب إشعار الدائن أو المدين قصير جداً. وضّح سبب تغيير الفاتورة الأصلية."
 
@@ -2180,6 +2213,9 @@ msgstr "العميل من نوع {0} لكن هذه الفاتورة محددة �
 
 msgid "The customer's address {0} needs the national address for ZATCA: {1}."
 msgstr "عنوان العميل {0} يحتاج إلى العنوان الوطني للهيئة: {1}."
+
+msgid "The invoice counter and chain continue unchanged."
+msgstr "يستمر عداد الفواتير وسلسلتها دون تغيير."
 
 msgid "The page's 'Last Update' date changed. Open it to see what is new."
 msgstr "تغير تاريخ \"آخر تحديث\" للصفحة. افتحها لمعرفة الجديد."
