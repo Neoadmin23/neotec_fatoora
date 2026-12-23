@@ -1,0 +1,158 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "source",
+  "link",
+  "column_break_1",
+  "status",
+  "published",
+  "found_on",
+  "handled_in",
+  "section_break_1",
+  "summary",
+  "note",
+  "fingerprint"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "length": 500,
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Source",
+   "options": "ZATCA Developer Announcements\nE-Invoice Specifications\nE-Invoicing Laws and Regulations\nZATCA SDK\nOther",
+   "read_only": 1
+  },
+  {
+   "fieldname": "link",
+   "fieldtype": "Data",
+   "label": "Link",
+   "length": 1000,
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "New",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "New\nHandled by the App\nReviewed - No Change Needed\nNeeds Change"
+  },
+  {
+   "fieldname": "published",
+   "fieldtype": "Datetime",
+   "label": "Published",
+   "read_only": 1
+  },
+  {
+   "fieldname": "found_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Found On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "handled_in",
+   "fieldtype": "Data",
+   "label": "Handled In App Version",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "What Changed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Review Note"
+  },
+  {
+   "fieldname": "fingerprint",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Fingerprint",
+   "length": 140,
+   "read_only": 1,
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fatoora",
+ "name": "Fatoora Update",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fatoora Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fatoora User"
+  }
+ ],
+ "search_fields": "title,source,status",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title"
+}

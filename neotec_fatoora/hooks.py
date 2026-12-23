@@ -7,7 +7,10 @@ app_license = "Proprietary"
 required_apps = ["erpnext"]
 
 app_include_js = ["/assets/neotec_fatoora/js/fatoora_invoice_form.js"]
-doctype_js = {"Company": "public/js/company_tax_setup.js"}
+doctype_js = {
+	"Company": ["public/js/tax_setup_dialog.js", "public/js/company_tax_setup.js"],
+	"Fatoora Settings": "public/js/tax_setup_dialog.js",
+}
 
 before_install = "neotec_fatoora.install.before_install"
 after_install = "neotec_fatoora.install.after_install"
@@ -66,6 +69,7 @@ scheduler_events = {
 	"daily": [
 		"neotec_fatoora.fatoora.onboarding.certificate_expiry_alerts",
 		"neotec_fatoora.fatoora.monitor.purge_api_logs",
+		"neotec_fatoora.fatoora.watch.daily",
 	],
 }
 

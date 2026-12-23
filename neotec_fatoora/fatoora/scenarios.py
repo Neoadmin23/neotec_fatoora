@@ -21,6 +21,10 @@ def flag_errors(kind: str, flags: dict) -> list:
 		out.append(_("An export invoice must be a standard (B2B) invoice"))
 	if flags.get("summary") and not flags.get("_has_dates"):
 		out.append(_("A summary invoice needs the Supply Date and the Supply End Date"))
+	if flags.get("b2g") and kind == "simplified":
+		out.append(_("A government (B2G) supply must be a standard (B2B) invoice"))
+	if flags.get("b2g") and not flags.get("_contract"):
+		out.append(_("A government (B2G) supply needs the Contract Reference (ZATCA rule BR-KSA-92)"))
 	return out
 
 
@@ -103,7 +107,11 @@ def validate_invoice(doc, method=None):
 		return  # not sent to ZATCA; nothing else to check
 
 	# ---- kind flags
-	if cint(doc.get("fatoora_export")) and (doc.get("fatoora_invoice_type") or "Auto") == "Auto":
+	if doc.is_new() and doc.meta.has_field("fatoora_b2g") and not cint(doc.get("fatoora_b2g")) and doc.get("customer") \
+			and frappe.get_meta("Customer").has_field("fatoora_government") \
+			and cint(frappe.db.get_value("Customer", doc.customer, "fatoora_government")):
+		doc.fatoora_b2g = 1
+	if (cint(doc.get("fatoora_export")) or cint(doc.get("fatoora_b2g"))) and (doc.get("fatoora_invoice_type") or "Auto") == "Auto":
 		doc.fatoora_invoice_type = "Standard"
 	from .mapper import detect_kind, flags_for
 	from .utils import get_device
@@ -112,6 +120,7 @@ def validate_invoice(doc, method=None):
 	if device and not device.phase.startswith("Phase 1"):
 		flags = flags_for(doc)
 		flags["_has_dates"] = bool(doc.get("fatoora_supply_date") and doc.get("fatoora_supply_end_date"))
+		flags["_contract"] = bool((doc.get("fatoora_contract_reference") or "").strip())
 		errs = flag_errors(detect_kind(doc, device), flags)
 		if errs:
 			frappe.throw("<br>".join(errs), title=_("ZATCA"))

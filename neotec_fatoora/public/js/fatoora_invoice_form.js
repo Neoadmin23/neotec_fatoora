@@ -1,91 +1,109 @@
 frappe.provide("neotec_fatoora");
 
-neotec_fatoora.tax_setup_dialog = function (company, after) {
-	const M = "neotec_fatoora.fatoora.tax_templates.";
-	const esc = frappe.utils.escape_html;
-	const link = (dt, n) => (dt === "Fatoora Settings" || dt === "Tax Rule" && !n.startsWith("ACC")) ? esc(n)
-		: `<a href="/app/${frappe.router.slug(dt)}/${encodeURIComponent(n)}" target="_blank">${esc(n)}</a>`;
-	const acc = (role) => ({
-		fieldname: role + "_account", fieldtype: "Link", options: "Account",
-		label: role === "output" ? __("Output VAT Account (sales)") : __("Input VAT Account (purchases)"),
-		description: __("Leave empty to use the account in Fatoora Settings, or create {0}. Its Account Type is set to Tax if needed.", [role === "output" ? "Output VAT 15%" : "Input VAT 15%"]),
-		get_query: () => ({ filters: { company: d.get_value("company"), is_group: 0, root_type: ["in", ["Liability", "Asset"]] } }),
-		onchange: () => preview(),
+// Version of these built scripts; Fatoora Settings warns when the site serves an older copy.
+neotec_fatoora.asset_version = "1.4.16";
+
+// ---- ZATCA stamp on submitted invoices: a round stamp at the top right of the form, and under it a
+// short card with the reason when ZATCA has not cleared or reported the invoice.
+neotec_fatoora.STAMP_LOOK = {
+	"Cleared": ["ok", __("Cleared"), "✓"], "Cleared with Warnings": ["ok", __("Cleared"), "✓"],
+	"Reported": ["ok", __("Reported"), "✓"], "Reported with Warnings": ["ok", __("Reported"), "✓"],
+	"Pending": ["wait", __("Not yet sent"), "⏳"], "Failed": ["wait", __("Not sent"), "!"],
+	"Rejected": ["bad", __("Rejected"), "✕"], "Phase 1": ["info", __("Phase 1 QR"), "▦"],
+};
+neotec_fatoora.stamp_css = function () {
+	if (document.getElementById("nf-stamp-css")) return;
+	const css = `
+	.nf-stamp-wrap{position:absolute;top:6px;right:16px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;max-width:320px}
+	.nf-stamp{pointer-events:auto;cursor:pointer;width:96px;height:96px;border-radius:50%;border:3px solid currentColor;
+		box-shadow:inset 0 0 0 3px var(--card-bg,#fff),inset 0 0 0 5px currentColor;display:flex;flex-direction:column;align-items:center;justify-content:center;
+		transform:rotate(-12deg);opacity:.9;background:var(--card-bg,#fff);text-align:center;line-height:1.1;user-select:none;transition:opacity .15s}
+	.nf-stamp:hover{opacity:1}
+	.nf-stamp .nf-top{font-size:9px;letter-spacing:2px;font-weight:700}
+	.nf-stamp .nf-icon{font-size:20px;font-weight:700;margin:1px 0}
+	.nf-stamp .nf-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:0 6px}
+	.nf-stamp .nf-date{font-size:8.5px;margin-top:2px;opacity:.85}
+	.nf-stamp.ok{color:var(--green-600,#16a34a)} .nf-stamp.wait{color:var(--orange-600,#d97706)}
+	.nf-stamp.bad{color:var(--red-600,#dc2626)} .nf-stamp.info{color:var(--gray-600,#4b5563)}
+	.nf-reason{pointer-events:auto;font-size:12px;line-height:1.4;padding:8px 10px;border-radius:8px;border-left:3px solid currentColor;
+		background:var(--card-bg,#fff);box-shadow:var(--shadow-sm,0 1px 3px rgba(0,0,0,.12));color:var(--text-color,#1f2937)}
+	.nf-reason b{display:block;margin-bottom:2px}
+	.nf-reason.wait{border-left-color:var(--orange-500,#f59e0b)} .nf-reason.bad{border-left-color:var(--red-500,#ef4444)} .nf-reason.ok{border-left-color:var(--yellow-500,#eab308)}
+	.nf-reason a{font-weight:600}
+	.nf-reason .nf-close{float:right;margin:-4px -2px 0 8px;font-size:15px;color:var(--text-muted,#6b7280);cursor:pointer;text-decoration:none}
+	@media (max-width:767px){.nf-stamp-wrap{position:static;align-items:center;margin:6px 0}.nf-stamp{width:84px;height:84px}}`;
+	$("<style id='nf-stamp-css'>").text(css).appendTo("head");
+};
+neotec_fatoora.show_stamp = function (frm) {
+	const host = $(frm.layout && frm.layout.wrapper);
+	host.find(".nf-stamp-wrap").remove();
+	if (frm.doc.docstatus !== 1 || frm.is_new()) return;
+	if (!frm.doc.fatoora_status && !frm.doc.fatoora_message) return;
+	neotec_fatoora.stamp_css();
+	frappe.call({ method: "neotec_fatoora.fatoora.syncinfo.stamp", args: { doctype: frm.doctype, name: frm.doc.name } }).then((r) => {
+		const st = r.message || {};
+		const look = neotec_fatoora.STAMP_LOOK[st.status] || ["wait", st.status ? __(st.status) : __("Not sent"), "!"];
+		const esc = frappe.utils.escape_html;
+		const when = st.on ? frappe.datetime.str_to_user(st.on).split(" ")[0] : (st.kind ? __(st.kind) : "");
+		host.find(".nf-stamp-wrap").remove();
+		host.css("position", "relative");
+		const wrap = $(`<div class="nf-stamp-wrap"></div>`).appendTo(host);
+		$(`<div class="nf-stamp ${look[0]}" title="${esc(__("ZATCA status: {0}. Click for details.", [__(st.status || "Not sent")]))}">
+			<div class="nf-top">ZATCA</div><div class="nf-icon">${look[2]}</div>
+			<div class="nf-label">${esc(look[1])}</div>${when ? `<div class="nf-date">${esc(when)}</div>` : ""}</div>`)
+			.appendTo(wrap)
+			.on("click", () => frm.doc.fatoora_invoice
+				? frappe.db.get_doc("Fatoora Invoice", frm.doc.fatoora_invoice).then((d) => neotec_fatoora.show_sync_result(d))
+				: frappe.msgprint(esc(st.reason || __("This invoice was not sent to ZATCA."))));
+		let card = "";
+		if (st.reason) {
+			const title = { Rejected: __("Why ZATCA rejected it"), Failed: __("Why it was not sent"), Pending: __("Why it is not sent yet") }[st.status] || __("Why it is not with ZATCA");
+			card = `<b>${title}</b>${esc(st.reason)}`;
+		} else if (st.warnings && st.warnings.length) {
+			card = `<b>${__("Accepted with warnings")}</b>${st.warnings.map(esc).join("<br>")}`;
+		}
+		if (card) {
+			const cls = look[0] === "ok" ? "ok" : look[0];
+			const resend = look[0] !== "ok" && look[0] !== "info" ? ` <a class="nf-resend">${__("Resend")}</a>` : "";
+			const box = $(`<div class="nf-reason ${cls}"><a class="nf-close" title="${__("Hide")}">×</a>${card}${resend}</div>`).appendTo(wrap);
+			box.find(".nf-close").on("click", () => box.remove());
+			box.find(".nf-resend").on("click", () =>
+				frappe.call({ method: "neotec_fatoora.fatoora.events.resend_for_invoice", args: { doctype: frm.doctype, name: frm.doc.name }, freeze: true })
+					.then(() => frm.reload_doc()));
+		}
 	});
-	const d = new frappe.ui.Dialog({
-		title: __("Create KSA Tax Templates"), size: "large",
-		fields: [
-			{ fieldname: "company", fieldtype: "Link", options: "Company", label: __("Company"), reqd: 1, default: company, onchange: () => { suggest(); } },
-			acc("output"), acc("input"),
-			{ fieldtype: "Section Break", label: __("Create") },
-			{ fieldname: "sales", fieldtype: "Check", default: 1, label: __("Sales Taxes and Charges Templates (15)"), onchange: () => preview(),
-				description: __("15%, 15% inclusive, zero rated exports, transport, medicines, metals, education, healthcare, military, exempt and out of scope") },
-			{ fieldname: "purchase", fieldtype: "Check", default: 1, label: __("Purchase Taxes and Charges Templates (6)"), onchange: () => preview(),
-				description: __("Input VAT 15%, 15% inclusive, reverse charge for imported services, zero rated, exempt, out of scope") },
-			{ fieldname: "item", fieldtype: "Check", default: 1, label: __("Item Tax Templates (9)"), onchange: () => preview(),
-				description: __("For items always taxed one way: 15%, medicines, metals, military goods, means of transport, exempt, out of scope") },
-			{ fieldtype: "Column Break" },
-			{ fieldname: "export_rule", fieldtype: "Check", default: 1, label: __("Export tax rule"),
-				description: __("Customers with Tax Category 'KSA Export' get the zero-rated export template automatically") },
-			{ fieldname: "fill_existing", fieldtype: "Check", default: 1, label: __("Fill ZATCA fields on existing templates"),
-				description: __("Our templates that already exist are kept; only empty ZATCA fields are filled. Templates of another app (other VAT accounts) are left alone and ours are created with '(ZATCA)' in the name.") },
-			{ fieldtype: "Section Break", label: __("Preview") },
-			{ fieldname: "preview", fieldtype: "HTML" },
-		],
-		primary_action_label: __("Create"),
-		primary_action(v) {
-			frappe.call({ method: M + "setup", args: v, freeze: true, freeze_message: __("Creating tax templates") }).then((r) => {
-				d.hide();
-				show(r.message || {});
-				after && after();
-			});
-		},
+};
+
+// ---- Print PDF/A-3: the printed invoice with the ZATCA XML embedded inside the PDF
+neotec_fatoora.pdfa3_dialog = function (frm) {
+	frappe.call({ method: "neotec_fatoora.fatoora.pdf.options", args: { doctype: frm.doctype, name: frm.doc.name } }).then((r) => {
+		const o = r.message || {};
+		const d = new frappe.ui.Dialog({
+			title: __("Print PDF/A-3"),
+			fields: [
+				{ fieldname: "print_format", fieldtype: "Link", options: "Print Format", label: __("Print Format"), reqd: 1, default: o.print_format,
+					get_query: () => ({ filters: { doc_type: frm.doctype, disabled: 0 } }) },
+				{ fieldname: "letterhead", fieldtype: "Link", options: "Letter Head", label: __("Letter Head"), default: o.letterhead,
+					depends_on: "eval:!doc.no_letterhead", get_query: () => ({ filters: { disabled: 0 } }) },
+				{ fieldname: "no_letterhead", fieldtype: "Check", label: __("Without Letter Head") },
+				{ fieldname: "language", fieldtype: "Link", options: "Language", label: __("Language"), reqd: 1, default: o.language },
+				{ fieldname: "attach_file", fieldtype: "Check", label: __("Attach to this invoice"), default: 1,
+					description: __("Replaces an earlier PDF/A-3 attachment of this invoice") },
+				{ fieldtype: "HTML", options: `<p class="text-muted small">${__("The PDF carries the e-invoice XML ZATCA accepted (cleared XML for standard invoices, signed XML for simplified ones) as an embedded file, as PDF/A-3.")}</p>` },
+			],
+			primary_action_label: __("Generate PDF/A-3"),
+			primary_action(v) {
+				frappe.call({ method: "neotec_fatoora.fatoora.pdf.make", args: Object.assign({ doctype: frm.doctype, name: frm.doc.name }, v),
+					freeze: true, freeze_message: __("Generating PDF/A-3") }).then((res) => {
+					const m = res.message || {};
+					d.hide();
+					window.open(m.file_url || m.download, "_blank");
+					if (m.file_url) frm.reload_doc();
+				});
+			},
+		});
+		d.show();
 	});
-	let timer;
-	function preview() {
-		clearTimeout(timer);
-		timer = setTimeout(() => {
-			const v = d.get_values(true);
-			if (!v || !v.company) return;
-			d.fields_dict.preview.$wrapper.html(`<div class="text-muted small">${__("Checking...")}</div>`);
-			frappe.call({ method: M + "setup", args: Object.assign({}, v, { dry_run: 1 }) }).then((r) => {
-				const p = r.message || {};
-				const accs = (p.accounts || []).map((a) => `${a.role === "output" ? __("Output VAT") : __("Input VAT")}: <b>${esc(a.account)}</b>${a.created ? " (" + __("will be created") + ")" : ""}`).join("<br>");
-				const kept = (p.kept || []).map((k) => `<li>${link(k.doctype, k.name)}${k.note ? ` <span style="color:var(--orange-600)">· ${esc(k.note)}</span>` : ""}</li>`).join("");
-				d.fields_dict.preview.$wrapper.html(`<div class="small">${accs}</div>
-					<div style="margin-top:8px"><b>${__("Will be created")}: ${(p.created || []).length}</b> · ${__("Already there (kept)")}: ${(p.kept || []).length}</div>
-					${kept ? `<ul class="small" style="margin-top:6px">${kept}</ul>` : ""}
-					${(p.notes || []).map((n) => `<div class="small" style="color:var(--orange-600)">⚠️ ${esc(n)}</div>`).join("")}`);
-			}).catch(() => d.fields_dict.preview.$wrapper.html(""));
-		}, 300);
-	}
-	function suggest() {
-		const c = d.get_value("company");
-		if (!c) return;
-		frappe.call({ method: M + "suggest", args: { company: c } }).then((r) => {
-			const s = r.message || {};
-			if (s.output && !d.get_value("output_account")) d.set_value("output_account", s.output);
-			if (s.input && !d.get_value("input_account")) d.set_value("input_account", s.input);
-			preview();
-		});
-	}
-	function show(rep) {
-		const list = (title, rows, color) => rows && rows.length
-			? `<h6 style="margin-top:12px;${color ? "color:" + color : ""}">${title} (${rows.length})</h6><ul>${rows.map((x) => `<li>${link(x.doctype, x.name)} <span class="text-muted">${__(x.doctype)}</span>${x.note ? ` <span style="color:var(--orange-600)">· ${esc(x.note)}</span>` : ""}${x.error ? `<div style="color:var(--red-600)">${esc(x.error)}</div>` : ""}</li>`).join("")}</ul>` : "";
-		const accs = (rep.accounts || []).map((a) => `<li>${link("Account", a.account)} — ${a.role === "output" ? __("Output VAT") : __("Input VAT")}${a.created ? " <b>(" + __("created") + ")</b>" : ""}</li>`).join("");
-		const nothing = !(rep.created || []).length && !(rep.updated || []).length;
-		frappe.msgprint({
-			title: (rep.failed || []).length ? __("KSA tax templates: {0} not created", [rep.failed.length]) : __("KSA tax templates"),
-			indicator: (rep.failed || []).length ? "red" : nothing ? "orange" : "green", wide: true,
-			message: `<h6>${__("VAT accounts")}</h6><ul>${accs}</ul>`
-				+ list(__("Not created: ERPNext refused them"), rep.failed, "var(--red-600)")
-				+ list(__("Created"), rep.created) + list(__("Updated (ZATCA fields filled)"), rep.updated) + list(__("Already there, unchanged"), rep.kept)
-				+ (nothing && !(rep.failed || []).length ? `<p style="color:var(--orange-600)">${__("Nothing new was needed: every template already exists with the same name.")}</p>` : "")
-				+ ((rep.notes || []).length ? `<ul class="text-muted">${rep.notes.map((n) => "<li>" + esc(n) + "</li>").join("")}</ul>` : ""),
-		});
-	}
-	d.show();
-	suggest();
 };
 
 neotec_fatoora.show_sync_result = neotec_fatoora.show_sync_result || function (d) {
@@ -204,18 +222,13 @@ neotec_fatoora.zatca_check_button = function (frm) {
 			neotec_fatoora.zatca_check_button(frm);
 			neotec_fatoora.apply_lock(frm);
 			const kinds = [["fatoora_export", __("Export")], ["fatoora_third_party", __("Third party")], ["fatoora_nominal", __("Nominal")],
-				["fatoora_summary", __("Summary")], ["fatoora_is_prepayment", __("Advance payment (386)")], ["fatoora_pmm", __("Profit margin - not sent")]]
+				["fatoora_summary", __("Summary")], ["fatoora_continuous", __("Continuous supply")], ["fatoora_b2g", __("Government (B2G)")], ["fatoora_is_prepayment", __("Advance payment (386)")], ["fatoora_pmm", __("Profit margin - not sent")]]
 				.filter(([f]) => frm.doc[f]).map(([, l]) => l);
 			if (kinds.length) frm.dashboard.add_indicator(__("ZATCA kind: {0}", [kinds.join(", ")]), "blue");
+			neotec_fatoora.show_stamp(frm);
 			const s = frm.doc.fatoora_status;
 			if (!s || frm.doc.docstatus !== 1) return;
 			frm.dashboard.add_indicator(__("ZATCA: {0}", [__(s)]), OK.includes(s) ? "green" : s === "Rejected" ? "red" : "orange");
-			if (!OK.includes(s) && frm.doc.fatoora_invoice) {
-				frappe.call({ method: "neotec_fatoora.fatoora.syncinfo.why", args: { fatoora_invoice: frm.doc.fatoora_invoice } }).then((r) => {
-					const w = r.message || {};
-					if (w.reason) frm.dashboard.set_headline_alert(`<b>${__("ZATCA: why not synced")}:</b> ${frappe.utils.escape_html(w.reason)}`, s === "Rejected" ? "red" : "orange");
-				});
-			}
 			if (!OK.includes(s)) {
 				frm.add_custom_button(__("Resend to ZATCA"), () =>
 					frappe.call({
@@ -227,9 +240,14 @@ neotec_fatoora.zatca_check_button = function (frm) {
 				);
 			}
 			if (frm.doc.fatoora_invoice && s !== "Phase 1") {
-				frm.add_custom_button(__("PDF/A-3 with XML"), () => {
-					window.open(`/api/method/neotec_fatoora.fatoora.pdf.download?doctype=${encodeURIComponent(frm.doctype)}&name=${encodeURIComponent(frm.doc.name)}`);
-				}, __("ZATCA"));
+				frm.add_custom_button(__("Print PDF/A-3"), () => neotec_fatoora.pdfa3_dialog(frm), __("ZATCA"));
+				frm.page.add_menu_item(__("Print PDF/A-3 (ZATCA)"), () => neotec_fatoora.pdfa3_dialog(frm));
+			}
+			if (frm.doc.fatoora_invoice && OK.includes(s) && s !== "Phase 1") {
+				frm.add_custom_button(__("Attach ZATCA XML"), () =>
+					frappe.call({ method: "neotec_fatoora.fatoora.xml_store.attach_xml", args: { doctype: frm.doctype, name: frm.doc.name }, freeze: true })
+						.then(() => { frappe.show_alert({ message: __("ZATCA XML attached"), indicator: "green" }); frm.reload_doc(); }),
+					__("ZATCA"));
 			}
 			if (frm.doc.fatoora_invoice) {
 				frm.add_custom_button(__("ZATCA Log"), () => frappe.set_route("Form", "Fatoora Invoice", frm.doc.fatoora_invoice), __("ZATCA"));

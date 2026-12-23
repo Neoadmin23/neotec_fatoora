@@ -30,6 +30,15 @@ XMP = """<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <?xpacket end="w"?>"""
 
 
+def mime_name(mime: str) -> NameObject:
+	"""A PDF name for a MIME type: the '/' must be written as #2F. Newer pypdf escapes it itself;
+	older versions write names raw, so pass the escaped form there."""
+	name = NameObject("/" + mime)
+	buf = io.BytesIO()
+	name.write_to_stream(buf)
+	return name if buf.getvalue() == ("/" + mime.replace("/", "#2F")).encode() else NameObject("/" + mime.replace("/", "#2F"))
+
+
 def embed_xml(pdf_bytes: bytes, xml_bytes: bytes, xml_name: str, title: str = "Tax Invoice") -> bytes:
 	writer = PdfWriter(clone_from=PdfReader(io.BytesIO(pdf_bytes)))
 	writer.add_attachment(xml_name, xml_bytes)
@@ -44,7 +53,7 @@ def embed_xml(pdf_bytes: bytes, xml_bytes: bytes, xml_name: str, title: str = "T
 	spec[NameObject("/AFRelationship")] = NameObject("/Alternative")
 	spec[NameObject("/Desc")] = TextStringObject("ZATCA UBL 2.1 invoice XML")
 	ef = spec["/EF"]["/F"].get_object()
-	ef[NameObject("/Subtype")] = NameObject("/text#2Fxml")
+	ef[NameObject("/Subtype")] = mime_name("text/xml")
 	writer._root_object[NameObject("/AF")] = ArrayObject([spec_ref])
 
 	meta = DecodedStreamObject()
