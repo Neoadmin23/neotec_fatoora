@@ -913,3 +913,16 @@ Our templates that already exist are kept; only empty ZATCA fields are filled. T
 {0}: Account Type set to Tax (was '{1}'), as ERPNext needs for item tax templates.	{0}: ضُبط نوع الحساب على ضريبة (كان '{1}')، كما يتطلب ERPNext لقوالب ضريبة الأصناف.
 Arabic company names filled: {0}. Invoices now showing the ZATCA QR: {1}.	أسماء الشركات بالعربية المعبأة: {0}. الفواتير التي تعرض الآن رمز QR الخاص بزاتكا: {1}.
 Fix QR Shown By Other VAT App	تصحيح رمز QR الذي يعرضه تطبيق الضريبة الآخر
+This page loaded old Neotec Fatoora scripts ({0}) while the app is {1}. Invoice buttons may not work. Rebuild the site's assets (bench build --app neotec_fatoora, then clear cache) and reload with Ctrl+Shift+R.	حمّلت هذه الصفحة نصوصاً برمجية قديمة من Neotec Fatoora ({0}) بينما إصدار التطبيق {1}. قد لا تعمل أزرار الفواتير. أعد بناء ملفات الموقع (bench build --app neotec_fatoora ثم امسح الذاكرة المؤقتة) وأعد التحميل بـ Ctrl+Shift+R.
+none	لا شيء
+Hide	إخفاء
+Not sent	لم تُرسل
+Not yet sent	لم تُرسل بعد
+Phase 1 QR	رمز QR المرحلة الأولى
+Resend	إعادة الإرسال
+This invoice was not sent to ZATCA.	لم تُرسل هذه الفاتورة إلى زاتكا.
+Why ZATCA rejected it	سبب رفض زاتكا لها
+Why it is not sent yet	سبب عدم إرسالها بعد
+Why it is not with ZATCA	سبب عدم وصولها إلى زاتكا
+Why it was not sent	سبب عدم إرسالها
+ZATCA status: {0}. Click for details.	حالة زاتكا: {0}. انقر للتفاصيل.

@@ -907,6 +907,9 @@ msgstr ""
 msgid "Healthy"
 msgstr ""
 
+msgid "Hide"
+msgstr ""
+
 msgid "Hours Since Issue"
 msgstr ""
 
@@ -1288,7 +1291,13 @@ msgstr ""
 msgid "Not ready: fix {0} problem(s) before submitting"
 msgstr ""
 
+msgid "Not sent"
+msgstr ""
+
 msgid "Not sent yet although background sending is running. Open the Error Log for 'ZATCA', or click 'Send to ZATCA again' to see the reason."
+msgstr ""
+
+msgid "Not yet sent"
 msgstr ""
 
 msgid "Nothing new was needed: every template already exists with the same name."
@@ -1430,6 +1439,9 @@ msgid "Phase 1 (Generation)"
 msgstr ""
 
 msgid "Phase 1 (QR only)"
+msgstr ""
+
+msgid "Phase 1 QR"
 msgstr ""
 
 msgid "Phase 2 (Integration)"
@@ -1625,6 +1637,9 @@ msgid "Requesting production CSID"
 msgstr ""
 
 msgid "Requesting the renewed certificate with the OTP"
+msgstr ""
+
+msgid "Resend"
 msgstr ""
 
 msgid "Resend all waiting"
@@ -2083,7 +2098,13 @@ msgstr ""
 msgid "This invoice was issued with its ZATCA QR code, so it cannot be cancelled or amended."
 msgstr ""
 
+msgid "This invoice was not sent to ZATCA."
+msgstr ""
+
 msgid "This invoice would be rejected by ZATCA:"
+msgstr ""
+
+msgid "This page loaded old Neotec Fatoora scripts ({0}) while the app is {1}. Invoice buttons may not work. Rebuild the site's assets (bench build --app neotec_fatoora, then clear cache) and reload with Ctrl+Shift+R."
 msgstr ""
 
 msgid "Time"
@@ -2288,6 +2309,18 @@ msgid "Warnings"
 msgstr ""
 
 msgid "Why Not Synced / Last Result"
+msgstr ""
+
+msgid "Why ZATCA rejected it"
+msgstr ""
+
+msgid "Why it is not sent yet"
+msgstr ""
+
+msgid "Why it is not with ZATCA"
+msgstr ""
+
+msgid "Why it was not sent"
 msgstr ""
 
 msgid "Why not synced"
@@ -2527,6 +2560,9 @@ msgstr ""
 msgid "ZATCA status"
 msgstr ""
 
+msgid "ZATCA status: {0}. Click for details."
+msgstr ""
+
 msgid "ZATCA tax setup"
 msgstr ""
 
@@ -2591,6 +2627,9 @@ msgid "no ZATCA category"
 msgstr ""
 
 msgid "no response"
+msgstr ""
+
+msgid "none"
 msgstr ""
 
 msgid "postal code"

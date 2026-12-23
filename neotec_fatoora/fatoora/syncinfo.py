@@ -112,6 +112,32 @@ def why(fatoora_invoice: str) -> dict:
 		"next_attempt": fi.get("next_attempt")}
 
 
+@frappe.whitelist()
+def stamp(doctype: str, name: str) -> dict:
+	"""What the ZATCA stamp on an invoice form shows: status, when ZATCA took it, and the reason when it
+	has not taken it yet (or the warnings it came back with)."""
+	doc = frappe.get_doc(doctype, name)
+	doc.check_permission("read")
+	out = {"status": doc.get("fatoora_status"), "kind": None, "on": None, "reason": None, "warnings": None}
+	log = doc.get("fatoora_invoice")
+	if not log or not frappe.db.exists("Fatoora Invoice", log):
+		if doc.docstatus == 1 and not out["status"]:
+			out["reason"] = doc.get("fatoora_message") or None
+		return out
+	fi = frappe.get_doc("Fatoora Invoice", log)
+	out.update(status=fi.status, kind=fi.get("invoice_kind"), on=fi.get("accepted_on"))
+	if fi.status in ("Cleared", "Reported", "Phase 1"):
+		return out
+	if fi.status in ("Cleared with Warnings", "Reported with Warnings"):
+		out["warnings"] = [line for line in (fi.get("zatca_messages") or "").split("\n") if line.strip()][:5]
+		return out
+	reason = diagnose(fi) or fi.get("sync_note")
+	if reason and reason != fi.get("sync_note"):
+		note(fi.name, reason, fi.reference_doctype, fi.reference_name)
+	out["reason"] = reason
+	return out
+
+
 def refresh_waiting():
 	"""Hourly: refresh the reason on every record that was never tried."""
 	for name in frappe.get_all("Fatoora Invoice", filters={"status": "Pending", "attempts": 0}, pluck="name", limit=500):

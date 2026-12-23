@@ -909,6 +909,9 @@ msgstr "آخر فحص"
 msgid "Healthy"
 msgstr "سليم"
 
+msgid "Hide"
+msgstr "إخفاء"
+
 msgid "Hours Since Issue"
 msgstr "ساعات منذ الإصدار"
 
@@ -1290,8 +1293,14 @@ msgstr "غير جاهز"
 msgid "Not ready: fix {0} problem(s) before submitting"
 msgstr "غير جاهزة: صحّح {0} مشكلة قبل الترحيل"
 
+msgid "Not sent"
+msgstr "لم تُرسل"
+
 msgid "Not sent yet although background sending is running. Open the Error Log for 'ZATCA', or click 'Send to ZATCA again' to see the reason."
 msgstr "لم تُرسل بعد رغم عمل الإرسال في الخلفية. افتح سجل الأخطاء وابحث عن \"ZATCA\"، أو اضغط \"إرسال إلى الهيئة مجدداً\" لمعرفة السبب."
+
+msgid "Not yet sent"
+msgstr "لم تُرسل بعد"
 
 msgid "Nothing new was needed: every template already exists with the same name."
 msgstr "لا حاجة لإنشاء جديد: جميع القوالب موجودة بنفس الاسم."
@@ -1433,6 +1442,9 @@ msgstr "المرحلة الأولى (الإصدار)"
 
 msgid "Phase 1 (QR only)"
 msgstr "المرحلة الأولى (رمز QR فقط)"
+
+msgid "Phase 1 QR"
+msgstr "رمز QR المرحلة الأولى"
 
 msgid "Phase 2 (Integration)"
 msgstr "المرحلة الثانية (الربط والتكامل)"
@@ -1628,6 +1640,9 @@ msgstr "جارٍ طلب شهادة الإنتاج"
 
 msgid "Requesting the renewed certificate with the OTP"
 msgstr "طلب الشهادة المجددة برمز التحقق"
+
+msgid "Resend"
+msgstr "إعادة الإرسال"
 
 msgid "Resend all waiting"
 msgstr "إعادة إرسال كل المعلقة"
@@ -2085,8 +2100,14 @@ msgstr "هذه الفاتورة {0} لدى الهيئة ولا يمكن إلغا
 msgid "This invoice was issued with its ZATCA QR code, so it cannot be cancelled or amended."
 msgstr "صدرت هذه الفاتورة برمز QR الخاص بالهيئة، لذا لا يمكن إلغاؤها أو تعديلها."
 
+msgid "This invoice was not sent to ZATCA."
+msgstr "لم تُرسل هذه الفاتورة إلى زاتكا."
+
 msgid "This invoice would be rejected by ZATCA:"
 msgstr "سترفض الهيئة هذه الفاتورة:"
+
+msgid "This page loaded old Neotec Fatoora scripts ({0}) while the app is {1}. Invoice buttons may not work. Rebuild the site's assets (bench build --app neotec_fatoora, then clear cache) and reload with Ctrl+Shift+R."
+msgstr "حمّلت هذه الصفحة نصوصاً برمجية قديمة من Neotec Fatoora ({0}) بينما إصدار التطبيق {1}. قد لا تعمل أزرار الفواتير. أعد بناء ملفات الموقع (bench build --app neotec_fatoora ثم امسح الذاكرة المؤقتة) وأعد التحميل بـ Ctrl+Shift+R."
 
 msgid "Time"
 msgstr "الوقت"
@@ -2291,6 +2312,18 @@ msgstr "التحذيرات"
 
 msgid "Why Not Synced / Last Result"
 msgstr "سبب عدم المزامنة / آخر نتيجة"
+
+msgid "Why ZATCA rejected it"
+msgstr "سبب رفض زاتكا لها"
+
+msgid "Why it is not sent yet"
+msgstr "سبب عدم إرسالها بعد"
+
+msgid "Why it is not with ZATCA"
+msgstr "سبب عدم وصولها إلى زاتكا"
+
+msgid "Why it was not sent"
+msgstr "سبب عدم إرسالها"
 
 msgid "Why not synced"
 msgstr "سبب عدم المزامنة"
@@ -2529,6 +2562,9 @@ msgstr "فشل الإرسال للهيئة"
 msgid "ZATCA status"
 msgstr "حالة زاتكا"
 
+msgid "ZATCA status: {0}. Click for details."
+msgstr "حالة زاتكا: {0}. انقر للتفاصيل."
+
 msgid "ZATCA tax setup"
 msgstr "إعداد الضريبة لزاتكا"
 
@@ -2594,6 +2630,9 @@ msgstr "بدون فئة ضريبية للهيئة"
 
 msgid "no response"
 msgstr "لا يوجد رد"
+
+msgid "none"
+msgstr "لا شيء"
 
 msgid "postal code"
 msgstr "الرمز البريدي"

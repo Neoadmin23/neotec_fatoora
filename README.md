@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.11)
+# Neotec Fatoora (v1.4.13)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -159,6 +159,16 @@ invoices.
 
 ## Changelog
 
+- **1.4.13** ZATCA stamp on submitted Sales, POS and self-billed Purchase Invoices: a round stamp at the top right of
+  the form shows Cleared or Reported (green, with the date ZATCA accepted it), Not yet sent or Not sent (amber) and
+  Rejected (red). Under an amber or red stamp a card gives the reason with a Resend link; an invoice accepted with
+  warnings lists them. Click the stamp for the full ZATCA result. The card can be hidden; on phones the stamp sits
+  above the fields.
+- **1.4.12** Create KSA Tax Templates no longer depends on the site's built scripts: its dialog ships with the Fatoora
+  Settings and Company form scripts, which the site always serves current, so it opens even when the site's assets were
+  not rebuilt after an update. The built scripts carry the app version, and Fatoora Settings shows a red notice when the
+  browser loaded an older copy (invoice buttons depend on it). The VAT account picker in Fatoora Settings lists all ledger
+  accounts under liabilities and assets.
 - **1.4.11** Works alongside a Phase 1 VAT app that only adds a QR (nothing sent to ZATCA): the Arabic company name is
   copied into that app's field when it is empty, so it no longer refuses new Sales Invoices; once ZATCA has an invoice,
   our Phase 2 QR replaces that app's Phase 1 image in its QR field, so its print formats show the valid QR; the health

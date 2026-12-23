@@ -2,7 +2,7 @@ frappe.ui.form.on("Fatoora Settings", {
 	setup(frm) {
 		frm.set_query("account", "vat_accounts", (doc, cdt, cdn) => {
 			const row = locals[cdt][cdn];
-			return { filters: { company: row.company, account_type: "Tax", is_group: 0 } };
+			return { filters: { company: row.company, is_group: 0, root_type: ["in", ["Liability", "Asset"]] } };
 		});
 		frm.set_query("account", "retention_accounts", (doc, cdt, cdn) => {
 			const row = locals[cdt][cdn];
@@ -12,7 +12,13 @@ frappe.ui.form.on("Fatoora Settings", {
 	refresh(frm) {
 		const c = { Healthy: "green", Attention: "orange", Critical: "red" }[frm.doc.health_status] || "gray";
 		frm.page.set_indicator(__(frm.doc.health_status || "Not Checked"), c);
-		if (frm.doc.other_zatca_apps)
+		const site_v = ((frappe.boot.versions || {}).neotec_fatoora || "").split(" ")[0];
+		const js_v = (window.neotec_fatoora || {}).asset_version || "";
+		if (site_v && js_v !== site_v)
+			frm.dashboard.set_headline_alert(
+				__("This page loaded old Neotec Fatoora scripts ({0}) while the app is {1}. Invoice buttons may not work. Rebuild the site's assets (bench build --app neotec_fatoora, then clear cache) and reload with Ctrl+Shift+R.",
+					[js_v || __("none"), site_v]), "red");
+		else if (frm.doc.other_zatca_apps)
 			frm.dashboard.set_headline_alert(
 				__("Another ZATCA app is installed on this site: {0}. Make sure only one app sends each company's invoices to ZATCA.", [frm.doc.other_zatca_apps]),
 				"orange"
