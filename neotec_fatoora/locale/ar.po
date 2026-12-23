@@ -258,6 +258,18 @@ msgstr "كما أُدخل"
 msgid "Attach PDF/A-3 With Embedded XML To Standard Invoices"
 msgstr "إرفاق ملف PDF/A-3 مع XML مضمّن للفواتير القياسية"
 
+msgid "Attach XML To Accepted Invoices"
+msgstr "إرفاق XML بالفواتير المقبولة"
+
+msgid "Attach ZATCA XML"
+msgstr "إرفاق XML زاتكا"
+
+msgid "Attach to this invoice"
+msgstr "إرفاق بهذه الفاتورة"
+
+msgid "Attaching ZATCA XML"
+msgstr "جارٍ إرفاق XML زاتكا"
+
 msgid "Attempts"
 msgstr "المحاولات"
 
@@ -882,6 +894,12 @@ msgstr "من"
 msgid "From Date"
 msgstr "من تاريخ"
 
+msgid "Generate PDF/A-3"
+msgstr "إنشاء PDF/A-3"
+
+msgid "Generating PDF/A-3"
+msgstr "جارٍ إنشاء PDF/A-3"
+
 msgid "Generating private key and CSR"
 msgstr "جارٍ إنشاء المفتاح الخاص وطلب الشهادة"
 
@@ -1080,6 +1098,9 @@ msgstr "الاحتفاظ بسجل الواجهة لمدة (أيام)"
 msgid "Kind"
 msgstr "الفئة"
 
+msgid "Language"
+msgstr "اللغة"
+
 msgid "Last Accepted Invoice"
 msgstr "آخر فاتورة مقبولة"
 
@@ -1130,6 +1151,9 @@ msgstr "اتركه فارغاً لاستخدام الحساب الموجود أ�
 
 msgid "Leave empty to use this device for all invoices of the company"
 msgstr "اتركه فارغاً لاستخدام هذا الجهاز لكل فواتير الشركة"
+
+msgid "Letter Head"
+msgstr "الترويسة"
 
 msgid "Level"
 msgstr "المستوى"
@@ -1476,6 +1500,18 @@ msgstr "البصمة السابقة"
 msgid "Previous Invoice Hash (PIH)"
 msgstr "بصمة الفاتورة السابقة (PIH)"
 
+msgid "Print Format"
+msgstr "تنسيق الطباعة"
+
+msgid "Print Format {0} not found"
+msgstr "تنسيق الطباعة {0} غير موجود"
+
+msgid "Print PDF/A-3"
+msgstr "طباعة PDF/A-3"
+
+msgid "Print PDF/A-3 (ZATCA)"
+msgstr "طباعة PDF/A-3 (زاتكا)"
+
 msgid "Printed VAT matches the e-invoice VAT on every invoice."
 msgstr "الضريبة المطبوعة تطابق ضريبة الفاتورة الإلكترونية في كل الفواتير."
 
@@ -1604,6 +1640,9 @@ msgstr "التجديد: إنشاء مفتاح خاص وطلب توقيع جدي�
 
 msgid "Renewing certificate"
 msgstr "جارٍ تجديد الشهادة"
+
+msgid "Replaces an earlier PDF/A-3 attachment of this invoice"
+msgstr "يستبدل مرفق PDF/A-3 السابق لهذه الفاتورة"
 
 msgid "Report Simplified Invoices Immediately"
 msgstr "الإبلاغ عن الفواتير المبسطة فوراً"
@@ -2022,6 +2061,9 @@ msgstr "بدأ تشغيل الاختبار {0}. يستغرق نحو دقيقة."
 msgid "Test runs are only for Simulation or Sandbox devices. Invoices sent with a Production device are real tax invoices."
 msgstr "تشغيلات الاختبار لأجهزة المحاكاة أو بيئة الاختبار فقط. الفواتير المرسلة بجهاز إنتاج فواتير ضريبية حقيقية."
 
+msgid "The PDF carries the e-invoice XML ZATCA accepted (cleared XML for standard invoices, signed XML for simplified ones) as an embedded file, as PDF/A-3."
+msgstr "يحمل ملف PDF ملف XML للفاتورة الإلكترونية الذي قبلته زاتكا (XML المعتمد للفواتير الضريبية، وXML الموقّع للفواتير المبسطة) كملف مضمّن بصيغة PDF/A-3."
+
 msgid "The Retention Receivable account must be in {0}"
 msgstr "يجب أن يكون حساب الضمانات بعملة {0}"
 
@@ -2079,11 +2121,17 @@ msgstr "لا يوجد جهاز للهيئة لهذه الشركة، لذا لا 
 msgid "This device has signed invoices and cannot be deleted."
 msgstr "هذا الجهاز لديه فواتير موقّعة ولا يمكن حذفه."
 
+msgid "This download has expired. Generate the PDF/A-3 again."
+msgstr "انتهت صلاحية هذا التنزيل. أنشئ ملف PDF/A-3 مرة أخرى."
+
 msgid "This export invoice charges VAT. Exports are normally zero rated (VATEX-SA-32 goods, VATEX-SA-33 services)."
 msgstr "فاتورة التصدير هذه تحتسب ضريبة. الصادرات عادةً خاضعة لنسبة صفر (VATEX-SA-32 للسلع، VATEX-SA-33 للخدمات)."
 
 msgid "This invoice has no ZATCA XML yet"
 msgstr "لا يوجد ملف XML للزكاة لهذه الفاتورة بعد"
+
+msgid "This invoice has no ZATCA record yet."
+msgstr "لا يوجد سجل زاتكا لهذه الفاتورة بعد."
 
 msgid "This invoice is already submitted. ZATCA status: {0}"
 msgstr "هذه الفاتورة مرحّلة مسبقاً. حالة الهيئة: {0}"
@@ -2340,6 +2388,9 @@ msgstr "عند وجود عدة أجهزة لنفس ملف نقاط البيع، 
 msgid "With warnings"
 msgstr "بتحذيرات"
 
+msgid "Without Letter Head"
+msgstr "بدون ترويسة"
+
 msgid "ZATCA"
 msgstr "زاتكا"
 
@@ -2478,6 +2529,12 @@ msgstr "رمز الوحدة للزكاة (UN/ECE)"
 msgid "ZATCA VAT Reconciliation"
 msgstr "مطابقة الضريبة مع زاتكا"
 
+msgid "ZATCA XML attached"
+msgstr "تم إرفاق XML زاتكا"
+
+msgid "ZATCA XML attached to {0} invoice(s)."
+msgstr "تم إرفاق XML زاتكا بـ {0} فاتورة."
+
 msgid "ZATCA answered HTTP {0}."
 msgstr "ردّت الهيئة HTTP {0}."
 
@@ -2531,6 +2588,9 @@ msgstr "لا تقبل الهيئة فواتير بتاريخ مستقبلي. غ�
 
 msgid "ZATCA has accepted this invoice ({0}), so it cannot be cancelled or amended."
 msgstr "قبلت الهيئة هذه الفاتورة ({0})، لذا لا يمكن إلغاؤها أو تعديلها."
+
+msgid "ZATCA has not cleared or reported this invoice yet, so there is no accepted XML to attach."
+msgstr "لم تعتمد زاتكا هذه الفاتورة أو تُبلَّغ بها بعد، لذا لا يوجد XML مقبول لإرفاقه."
 
 msgid "ZATCA kind: {0}"
 msgstr "نوع الهيئة: {0}"

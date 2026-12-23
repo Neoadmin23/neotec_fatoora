@@ -29,6 +29,9 @@ frappe.ui.form.on("Fatoora Settings", {
 		);
 		frm.add_custom_button(__("API Log"), () => frappe.set_route("List", "Fatoora API Log"));
 		frm.add_custom_button(__("Create KSA Tax Templates"), () => neotec_fatoora.tax_setup_dialog(null, () => frm.reload_doc()), __("Setup"));
+		frm.add_custom_button(__("Attach XML To Accepted Invoices"), () =>
+			frappe.call({ method: "neotec_fatoora.fatoora.xml_store.run_attach_missing", freeze: true, freeze_message: __("Attaching ZATCA XML") })
+				.then((r) => frappe.msgprint(__("ZATCA XML attached to {0} invoice(s).", [r.message || 0]))), __("Setup"));
 		frm.add_custom_button(__("Fix QR Shown By Other VAT App"), () =>
 			frappe.call({ method: "neotec_fatoora.fatoora.coexist.run_sync", freeze: true }).then((r) => {
 				const m = r.message || {};

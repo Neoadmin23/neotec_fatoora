@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.13)
+# Neotec Fatoora (v1.4.15)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -159,6 +159,14 @@ invoices.
 
 ## Changelog
 
+- **1.4.15** Print PDF/A-3 dialog on accepted invoices (form menu and ZATCA > Print PDF/A-3): choose the print format,
+  letter head (or none) and language; the PDF carries the accepted e-invoice XML as an embedded file and is attached to
+  the invoice (replacing an earlier one) or downloaded. The embedded XML is now declared as text/xml correctly (it was
+  written as text#2Fxml, which PDF/A validators flag).
+- **1.4.14** The e-invoice XML ZATCA accepted is attached to the invoice as a private file: '<invoice>-zatca-cleared.xml'
+  (the XML ZATCA returned) for standard invoices, '<invoice>-zatca-reported.xml' (the signed XML) for simplified ones.
+  Resending replaces the earlier copy. Invoice > ZATCA > Attach ZATCA XML re-attaches it; Fatoora Settings > Setup >
+  Attach XML To Accepted Invoices does it once for invoices accepted before this version.
 - **1.4.13** ZATCA stamp on submitted Sales, POS and self-billed Purchase Invoices: a round stamp at the top right of
   the form shows Cleared or Reported (green, with the date ZATCA accepted it), Not yet sent or Not sent (amber) and
   Rejected (red). Under an amber or red stamp a card gives the reason with a Resend link; an invoice accepted with

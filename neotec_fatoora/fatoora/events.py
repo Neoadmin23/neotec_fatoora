@@ -350,6 +350,10 @@ def _send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 		from .coexist import safe_put_qr
 
 		safe_put_qr(fi.reference_doctype, fi.reference_name, qr)
+	if vals["status"] in FINAL_OK:
+		from .xml_store import attach_to_invoice
+
+		attach_to_invoice(fi.name)
 	if vals["status"] in ("Cleared", "Cleared with Warnings") and cint(frappe.db.get_value("Fatoora Device", fi.device, "attach_pdf_a3")):
 		frappe.enqueue(
 			"neotec_fatoora.fatoora.pdf.attach", queue="short", doctype=fi.reference_doctype, name=fi.reference_name,

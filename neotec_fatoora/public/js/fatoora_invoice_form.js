@@ -1,7 +1,7 @@
 frappe.provide("neotec_fatoora");
 
 // Version of these built scripts; Fatoora Settings warns when the site serves an older copy.
-neotec_fatoora.asset_version = "1.4.13";
+neotec_fatoora.asset_version = "1.4.15";
 
 // ---- ZATCA stamp on submitted invoices: a round stamp at the top right of the form, and under it a
 // short card with the reason when ZATCA has not cleared or reported the invoice.
@@ -71,6 +71,38 @@ neotec_fatoora.show_stamp = function (frm) {
 				frappe.call({ method: "neotec_fatoora.fatoora.events.resend_for_invoice", args: { doctype: frm.doctype, name: frm.doc.name }, freeze: true })
 					.then(() => frm.reload_doc()));
 		}
+	});
+};
+
+// ---- Print PDF/A-3: the printed invoice with the ZATCA XML embedded inside the PDF
+neotec_fatoora.pdfa3_dialog = function (frm) {
+	frappe.call({ method: "neotec_fatoora.fatoora.pdf.options", args: { doctype: frm.doctype, name: frm.doc.name } }).then((r) => {
+		const o = r.message || {};
+		const d = new frappe.ui.Dialog({
+			title: __("Print PDF/A-3"),
+			fields: [
+				{ fieldname: "print_format", fieldtype: "Link", options: "Print Format", label: __("Print Format"), reqd: 1, default: o.print_format,
+					get_query: () => ({ filters: { doc_type: frm.doctype, disabled: 0 } }) },
+				{ fieldname: "letterhead", fieldtype: "Link", options: "Letter Head", label: __("Letter Head"), default: o.letterhead,
+					depends_on: "eval:!doc.no_letterhead", get_query: () => ({ filters: { disabled: 0 } }) },
+				{ fieldname: "no_letterhead", fieldtype: "Check", label: __("Without Letter Head") },
+				{ fieldname: "language", fieldtype: "Link", options: "Language", label: __("Language"), reqd: 1, default: o.language },
+				{ fieldname: "attach_file", fieldtype: "Check", label: __("Attach to this invoice"), default: 1,
+					description: __("Replaces an earlier PDF/A-3 attachment of this invoice") },
+				{ fieldtype: "HTML", options: `<p class="text-muted small">${__("The PDF carries the e-invoice XML ZATCA accepted (cleared XML for standard invoices, signed XML for simplified ones) as an embedded file, as PDF/A-3.")}</p>` },
+			],
+			primary_action_label: __("Generate PDF/A-3"),
+			primary_action(v) {
+				frappe.call({ method: "neotec_fatoora.fatoora.pdf.make", args: Object.assign({ doctype: frm.doctype, name: frm.doc.name }, v),
+					freeze: true, freeze_message: __("Generating PDF/A-3") }).then((res) => {
+					const m = res.message || {};
+					d.hide();
+					window.open(m.file_url || m.download, "_blank");
+					if (m.file_url) frm.reload_doc();
+				});
+			},
+		});
+		d.show();
 	});
 };
 
@@ -208,9 +240,14 @@ neotec_fatoora.zatca_check_button = function (frm) {
 				);
 			}
 			if (frm.doc.fatoora_invoice && s !== "Phase 1") {
-				frm.add_custom_button(__("PDF/A-3 with XML"), () => {
-					window.open(`/api/method/neotec_fatoora.fatoora.pdf.download?doctype=${encodeURIComponent(frm.doctype)}&name=${encodeURIComponent(frm.doc.name)}`);
-				}, __("ZATCA"));
+				frm.add_custom_button(__("Print PDF/A-3"), () => neotec_fatoora.pdfa3_dialog(frm), __("ZATCA"));
+				frm.page.add_menu_item(__("Print PDF/A-3 (ZATCA)"), () => neotec_fatoora.pdfa3_dialog(frm));
+			}
+			if (frm.doc.fatoora_invoice && OK.includes(s) && s !== "Phase 1") {
+				frm.add_custom_button(__("Attach ZATCA XML"), () =>
+					frappe.call({ method: "neotec_fatoora.fatoora.xml_store.attach_xml", args: { doctype: frm.doctype, name: frm.doc.name }, freeze: true })
+						.then(() => { frappe.show_alert({ message: __("ZATCA XML attached"), indicator: "green" }); frm.reload_doc(); }),
+					__("ZATCA"));
 			}
 			if (frm.doc.fatoora_invoice) {
 				frm.add_custom_button(__("ZATCA Log"), () => frappe.set_route("Form", "Fatoora Invoice", frm.doc.fatoora_invoice), __("ZATCA"));

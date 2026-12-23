@@ -926,3 +926,23 @@ Why it is not sent yet	سبب عدم إرسالها بعد
 Why it is not with ZATCA	سبب عدم وصولها إلى زاتكا
 Why it was not sent	سبب عدم إرسالها
 ZATCA status: {0}. Click for details.	حالة زاتكا: {0}. انقر للتفاصيل.
+Attach XML To Accepted Invoices	إرفاق XML بالفواتير المقبولة
+Attach ZATCA XML	إرفاق XML زاتكا
+Attaching ZATCA XML	جارٍ إرفاق XML زاتكا
+This invoice has no ZATCA record yet.	لا يوجد سجل زاتكا لهذه الفاتورة بعد.
+ZATCA XML attached	تم إرفاق XML زاتكا
+ZATCA XML attached to {0} invoice(s).	تم إرفاق XML زاتكا بـ {0} فاتورة.
+ZATCA has not cleared or reported this invoice yet, so there is no accepted XML to attach.	لم تعتمد زاتكا هذه الفاتورة أو تُبلَّغ بها بعد، لذا لا يوجد XML مقبول لإرفاقه.
+Attach to this invoice	إرفاق بهذه الفاتورة
+Generate PDF/A-3	إنشاء PDF/A-3
+Generating PDF/A-3	جارٍ إنشاء PDF/A-3
+Language	اللغة
+Letter Head	الترويسة
+Print Format	تنسيق الطباعة
+Print Format {0} not found	تنسيق الطباعة {0} غير موجود
+Print PDF/A-3	طباعة PDF/A-3
+Print PDF/A-3 (ZATCA)	طباعة PDF/A-3 (زاتكا)
+Replaces an earlier PDF/A-3 attachment of this invoice	يستبدل مرفق PDF/A-3 السابق لهذه الفاتورة
+The PDF carries the e-invoice XML ZATCA accepted (cleared XML for standard invoices, signed XML for simplified ones) as an embedded file, as PDF/A-3.	يحمل ملف PDF ملف XML للفاتورة الإلكترونية الذي قبلته زاتكا (XML المعتمد للفواتير الضريبية، وXML الموقّع للفواتير المبسطة) كملف مضمّن بصيغة PDF/A-3.
+This download has expired. Generate the PDF/A-3 again.	انتهت صلاحية هذا التنزيل. أنشئ ملف PDF/A-3 مرة أخرى.
+Without Letter Head	بدون ترويسة

@@ -256,6 +256,18 @@ msgstr ""
 msgid "Attach PDF/A-3 With Embedded XML To Standard Invoices"
 msgstr ""
 
+msgid "Attach XML To Accepted Invoices"
+msgstr ""
+
+msgid "Attach ZATCA XML"
+msgstr ""
+
+msgid "Attach to this invoice"
+msgstr ""
+
+msgid "Attaching ZATCA XML"
+msgstr ""
+
 msgid "Attempts"
 msgstr ""
 
@@ -880,6 +892,12 @@ msgstr ""
 msgid "From Date"
 msgstr ""
 
+msgid "Generate PDF/A-3"
+msgstr ""
+
+msgid "Generating PDF/A-3"
+msgstr ""
+
 msgid "Generating private key and CSR"
 msgstr ""
 
@@ -1078,6 +1096,9 @@ msgstr ""
 msgid "Kind"
 msgstr ""
 
+msgid "Language"
+msgstr ""
+
 msgid "Last Accepted Invoice"
 msgstr ""
 
@@ -1127,6 +1148,9 @@ msgid "Leave empty to use the existing account or create {0}"
 msgstr ""
 
 msgid "Leave empty to use this device for all invoices of the company"
+msgstr ""
+
+msgid "Letter Head"
 msgstr ""
 
 msgid "Level"
@@ -1474,6 +1498,18 @@ msgstr ""
 msgid "Previous Invoice Hash (PIH)"
 msgstr ""
 
+msgid "Print Format"
+msgstr ""
+
+msgid "Print Format {0} not found"
+msgstr ""
+
+msgid "Print PDF/A-3"
+msgstr ""
+
+msgid "Print PDF/A-3 (ZATCA)"
+msgstr ""
+
 msgid "Printed VAT matches the e-invoice VAT on every invoice."
 msgstr ""
 
@@ -1601,6 +1637,9 @@ msgid "Renewal: generating a new private key and CSR"
 msgstr ""
 
 msgid "Renewing certificate"
+msgstr ""
+
+msgid "Replaces an earlier PDF/A-3 attachment of this invoice"
 msgstr ""
 
 msgid "Report Simplified Invoices Immediately"
@@ -2020,6 +2059,9 @@ msgstr ""
 msgid "Test runs are only for Simulation or Sandbox devices. Invoices sent with a Production device are real tax invoices."
 msgstr ""
 
+msgid "The PDF carries the e-invoice XML ZATCA accepted (cleared XML for standard invoices, signed XML for simplified ones) as an embedded file, as PDF/A-3."
+msgstr ""
+
 msgid "The Retention Receivable account must be in {0}"
 msgstr ""
 
@@ -2077,10 +2119,16 @@ msgstr ""
 msgid "This device has signed invoices and cannot be deleted."
 msgstr ""
 
+msgid "This download has expired. Generate the PDF/A-3 again."
+msgstr ""
+
 msgid "This export invoice charges VAT. Exports are normally zero rated (VATEX-SA-32 goods, VATEX-SA-33 services)."
 msgstr ""
 
 msgid "This invoice has no ZATCA XML yet"
+msgstr ""
+
+msgid "This invoice has no ZATCA record yet."
 msgstr ""
 
 msgid "This invoice is already submitted. ZATCA status: {0}"
@@ -2338,6 +2386,9 @@ msgstr ""
 msgid "With warnings"
 msgstr ""
 
+msgid "Without Letter Head"
+msgstr ""
+
 msgid "ZATCA"
 msgstr ""
 
@@ -2476,6 +2527,12 @@ msgstr ""
 msgid "ZATCA VAT Reconciliation"
 msgstr ""
 
+msgid "ZATCA XML attached"
+msgstr ""
+
+msgid "ZATCA XML attached to {0} invoice(s)."
+msgstr ""
+
 msgid "ZATCA answered HTTP {0}."
 msgstr ""
 
@@ -2528,6 +2585,9 @@ msgid "ZATCA does not accept invoices dated in the future. Change the posting da
 msgstr ""
 
 msgid "ZATCA has accepted this invoice ({0}), so it cannot be cancelled or amended."
+msgstr ""
+
+msgid "ZATCA has not cleared or reported this invoice yet, so there is no accepted XML to attach."
 msgstr ""
 
 msgid "ZATCA kind: {0}"
