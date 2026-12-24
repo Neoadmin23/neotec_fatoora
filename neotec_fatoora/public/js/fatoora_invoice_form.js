@@ -1,7 +1,7 @@
 frappe.provide("neotec_fatoora");
 
 // Version of these built scripts; Fatoora Settings warns when the site serves an older copy.
-neotec_fatoora.asset_version = "1.5.1";
+neotec_fatoora.asset_version = "1.5.3";
 
 // ---- Simple invoices: advance (386) and retention fields stay hidden unless Fatoora Settings turns them on,
 // or the invoice already uses them.

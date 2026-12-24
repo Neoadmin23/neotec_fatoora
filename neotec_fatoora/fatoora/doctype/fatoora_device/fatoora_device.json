@@ -265,11 +265,12 @@
    "read_only": 1
   },
   {
-   "default": "Customer has VAT number",
+   "default": "Customer Type is Company",
+   "description": "Customer Type is Company: company customers with a VAT number get standard (B2B) invoices, everyone else simplified (B2C). A ZATCA Customer Type set on the customer always wins.",
    "fieldname": "b2b_rule",
    "fieldtype": "Select",
    "label": "Treat As Standard (B2B) When",
-   "options": "Customer has VAT number\nCustomer Type is Company"
+   "options": "Customer Type is Company\nCustomer has VAT number"
   },
   {
    "default": "1",

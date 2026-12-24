@@ -301,6 +301,12 @@ msgstr ""
 msgid "Auto"
 msgstr ""
 
+msgid "Automatic Tax Setup"
+msgstr ""
+
+msgid "Automatic tax setup: Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company without tax settings of its own."
+msgstr ""
+
 msgid "Average response"
 msgstr ""
 
@@ -637,6 +643,9 @@ msgstr ""
 msgid "Creates Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company, once. Rename or replace the accounts freely."
 msgstr ""
 
+msgid "Creating VAT accounts and tax templates"
+msgstr ""
+
 msgid "Creating tax templates"
 msgstr ""
 
@@ -680,6 +689,9 @@ msgid "Customer Retention Balance"
 msgstr ""
 
 msgid "Customer Type is Company"
+msgstr ""
+
+msgid "Customer Type is Company: company customers with a VAT number get standard (B2B) invoices, everyone else simplified (B2C). A ZATCA Customer Type set on the customer always wins."
 msgstr ""
 
 msgid "Customer VAT number"
@@ -1028,6 +1040,9 @@ msgid "Handled In App Version"
 msgstr ""
 
 msgid "Handled by the App"
+msgstr ""
+
+msgid "Has its own tax settings ({0}); left as it is"
 msgstr ""
 
 msgid "Health"
@@ -1432,6 +1447,9 @@ msgstr ""
 msgid "Not Onboarded"
 msgstr ""
 
+msgid "Not a Saudi company"
+msgstr ""
+
 msgid "Not an invoice"
 msgstr ""
 
@@ -1466,6 +1484,12 @@ msgid "Not sent"
 msgstr ""
 
 msgid "Not sent yet although background sending is running. Open the Error Log for 'ZATCA', or click 'Send to ZATCA again' to see the reason."
+msgstr ""
+
+msgid "Not set up"
+msgstr ""
+
+msgid "Not set up yet"
 msgstr ""
 
 msgid "Not yet sent"
@@ -1583,6 +1607,9 @@ msgid "Output VAT: only tax rows on these accounts are sent to ZATCA as VAT (all
 msgstr ""
 
 msgid "Output and input VAT need separate accounts so the VAT return can tell them apart"
+msgstr ""
+
+msgid "Own setup"
 msgstr ""
 
 msgid "PDF/A-3 with XML"
@@ -1748,6 +1775,9 @@ msgid "Re-onboard the device with a new OTP before expiry to keep issuing invoic
 msgstr ""
 
 msgid "Reading ZATCA's e-invoicing pages"
+msgstr ""
+
+msgid "Ready"
 msgstr ""
 
 msgid "Ready for Production"
@@ -2078,6 +2108,9 @@ msgid "Sent with this line's discount when Fatoora Settings shows discounts. Emp
 msgstr ""
 
 msgid "Set Up New Saudi Companies Automatically"
+msgstr ""
+
+msgid "Set Up Now"
 msgstr ""
 
 msgid "Set the Advance Payment Item in Fatoora Settings before deducting advances"
@@ -2530,6 +2563,9 @@ msgstr ""
 msgid "VAT accounts listed in Fatoora Settings"
 msgstr ""
 
+msgid "VAT accounts {0}; {1} sales tax template(s)"
+msgstr ""
+
 msgid "VAT in ERPNext"
 msgstr ""
 
@@ -2624,6 +2660,9 @@ msgid "Why Not Synced / Last Result"
 msgstr ""
 
 msgid "Why ZATCA rejected it"
+msgstr ""
+
+msgid "Why it failed"
 msgstr ""
 
 msgid "Why it is not sent yet"

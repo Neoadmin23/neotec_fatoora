@@ -122,4 +122,20 @@ assert rep["rules"] and rep["rules"][0]["created"] == 1
 # running again creates nothing new and fails nothing
 again = T.setup("TPMC Co")
 assert not again["failed"] and not again["created"] and len(again["kept"]) + len(again["updated"]) == 30, (again["created"], again["failed"])
+# a fresh company with nothing set up: the automatic path (guess=0) creates both accounts, maps them, makes all templates
+DB[("Company", "NEW Co")] = Rec(name="NEW Co", abbr="NEW", cost_center="Main - NEW")
+DB[("Account", "Duties and Taxes - NEW")] = Rec(name="Duties and Taxes - NEW", company="NEW Co", account_type="Tax", is_group=1, root_type="Liability")
+DB[("Account", "VAT 15% old - NEW")] = Rec(name="VAT 15% old - NEW", account_name="VAT Output old", company="NEW Co", account_type="Tax", is_group=0)
+_insert = Doc.insert
+def insert_account(self, **k):
+    if self.get("doctype") == "Account":
+        self["name"] = f"{self['account_name']} - NEW"; DB[("Account", self["name"])] = Rec(self); return self
+    return _insert(self, **k)
+Doc.insert = insert_account
+new = T.run_setup("NEW Co", guess=0)
+assert not new["failed"], new["failed"]
+assert [a["account"] for a in new["accounts"]] == ["Output VAT 15% - NEW", "Input VAT 15% - NEW"], new["accounts"]
+assert all(a["created"] for a in new["accounts"]) and len(new["created"]) == 30
+assert {r.account for r in SETTINGS.vat_accounts if r.company == "NEW Co"} == {"Output VAT 15% - NEW", "Input VAT 15% - NEW"}
+assert DB[("Sales Taxes and Charges Template", "KSA VAT 15% - NEW")].get("is_default") == 1
 print("ALL OK")

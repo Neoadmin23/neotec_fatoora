@@ -9,6 +9,7 @@
   "last_retry_run",
   "section_break_1",
   "vat_accounts",
+  "auto_setup_status",
   "section_break_2",
   "local_validation",
   "b2c_mode",
@@ -83,6 +84,11 @@
    "fieldtype": "Table",
    "label": "VAT Accounts Per Company",
    "options": "Fatoora VAT Account"
+  },
+  {
+   "fieldname": "auto_setup_status",
+   "fieldtype": "HTML",
+   "label": "Automatic Tax Setup"
   },
   {
    "collapsible": 0,

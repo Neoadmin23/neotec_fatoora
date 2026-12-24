@@ -303,6 +303,12 @@ msgstr "يتطلب إجراء"
 msgid "Auto"
 msgstr "تلقائي"
 
+msgid "Automatic Tax Setup"
+msgstr "الإعداد الضريبي التلقائي"
+
+msgid "Automatic tax setup: Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company without tax settings of its own."
+msgstr "الإعداد الضريبي التلقائي: حسابا ضريبة المخرجات 15% وضريبة المدخلات 15% وقوالب الضريبة السعودية لكل شركة سعودية ليس لها إعدادات ضريبية خاصة بها."
+
 msgid "Average response"
 msgstr "متوسط الاستجابة"
 
@@ -639,6 +645,9 @@ msgstr "تم الإنشاء"
 msgid "Creates Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company, once. Rename or replace the accounts freely."
 msgstr "ينشئ حسابي ضريبة المخرجات 15% وضريبة المدخلات 15% وقوالب الضريبة السعودية لكل شركة سعودية مرة واحدة. يمكنك إعادة تسمية الحسابات أو استبدالها بحرية."
 
+msgid "Creating VAT accounts and tax templates"
+msgstr "جارٍ إنشاء حسابات الضريبة وقوالبها"
+
 msgid "Creating tax templates"
 msgstr "جارٍ إنشاء قوالب الضريبة"
 
@@ -683,6 +692,9 @@ msgstr "رصيد ضمان العميل"
 
 msgid "Customer Type is Company"
 msgstr "نوع العميل شركة"
+
+msgid "Customer Type is Company: company customers with a VAT number get standard (B2B) invoices, everyone else simplified (B2C). A ZATCA Customer Type set on the customer always wins."
+msgstr "نوع العميل شركة: العملاء من الشركات الذين لديهم رقم ضريبي يحصلون على فواتير ضريبية (B2B)، والبقية على فواتير مبسطة (B2C). نوع العميل لزاتكا المحدد في بطاقة العميل له الأولوية دائماً."
 
 msgid "Customer VAT number"
 msgstr "الرقم الضريبي للعميل"
@@ -1031,6 +1043,9 @@ msgstr "عولج في إصدار التطبيق"
 
 msgid "Handled by the App"
 msgstr "يعالجه التطبيق"
+
+msgid "Has its own tax settings ({0}); left as it is"
+msgstr "لديها إعدادات ضريبية خاصة ({0})؛ تُركت كما هي"
 
 msgid "Health"
 msgstr "الحالة الصحية"
@@ -1434,6 +1449,9 @@ msgstr "غير محدد"
 msgid "Not Onboarded"
 msgstr "غير مربوط"
 
+msgid "Not a Saudi company"
+msgstr "ليست شركة سعودية"
+
 msgid "Not an invoice"
 msgstr "ليست فاتورة"
 
@@ -1469,6 +1487,12 @@ msgstr "لم تُرسل"
 
 msgid "Not sent yet although background sending is running. Open the Error Log for 'ZATCA', or click 'Send to ZATCA again' to see the reason."
 msgstr "لم تُرسل بعد رغم عمل الإرسال في الخلفية. افتح سجل الأخطاء وابحث عن \"ZATCA\"، أو اضغط \"إرسال إلى الهيئة مجدداً\" لمعرفة السبب."
+
+msgid "Not set up"
+msgstr "غير مُعدّة"
+
+msgid "Not set up yet"
+msgstr "لم تُعدّ بعد"
 
 msgid "Not yet sent"
 msgstr "لم تُرسل بعد"
@@ -1586,6 +1610,9 @@ msgstr "ضريبة المخرجات: تُرسل أسطر هذه الحسابات
 
 msgid "Output and input VAT need separate accounts so the VAT return can tell them apart"
 msgstr "تحتاج ضريبة المخرجات والمدخلات إلى حسابين منفصلين ليميّز الإقرار الضريبي بينهما"
+
+msgid "Own setup"
+msgstr "إعداد خاص"
 
 msgid "PDF/A-3 with XML"
 msgstr "ملف PDF/A-3 مع XML"
@@ -1751,6 +1778,9 @@ msgstr "أعد ربط الجهاز برمز OTP جديد قبل انتهاء ا�
 
 msgid "Reading ZATCA's e-invoicing pages"
 msgstr "جارٍ قراءة صفحات الفوترة الإلكترونية لدى زاتكا"
+
+msgid "Ready"
+msgstr "جاهزة"
 
 msgid "Ready for Production"
 msgstr "جاهز للإنتاج"
@@ -2081,6 +2111,9 @@ msgstr "يُرسل مع خصم هذا السطر عند تفعيل إظهار ا
 
 msgid "Set Up New Saudi Companies Automatically"
 msgstr "إعداد الشركات السعودية الجديدة تلقائياً"
+
+msgid "Set Up Now"
+msgstr "الإعداد الآن"
 
 msgid "Set the Advance Payment Item in Fatoora Settings before deducting advances"
 msgstr "حدّد صنف الدفعة المقدمة في إعدادات فاتورة قبل خصم الدفعات"
@@ -2532,6 +2565,9 @@ msgstr "حسابات الضريبة"
 msgid "VAT accounts listed in Fatoora Settings"
 msgstr "حسابات ضريبة مدرجة في إعدادات فاتورة"
 
+msgid "VAT accounts {0}; {1} sales tax template(s)"
+msgstr "حسابات الضريبة {0}؛ {1} قالب ضريبة مبيعات"
+
 msgid "VAT in ERPNext"
 msgstr "الضريبة في ERPNext"
 
@@ -2627,6 +2663,9 @@ msgstr "سبب عدم المزامنة / آخر نتيجة"
 
 msgid "Why ZATCA rejected it"
 msgstr "سبب رفض زاتكا لها"
+
+msgid "Why it failed"
+msgstr "سبب الفشل"
 
 msgid "Why it is not sent yet"
 msgstr "سبب عدم إرسالها بعد"

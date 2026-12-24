@@ -68,13 +68,25 @@ assert A.run("TPMC") is None and len(CALLS) == 1
 DB[("Company", "UAE")] = Rec(name="UAE", country="United Arab Emirates", fatoora_auto_setup_done=0)
 assert not A.needs_setup("UAE")
 # 6. any company with existing tax setup, devices or invoices is never touched, at upgrade or later
-HAS = {("Sales Invoice", "OLD"), ("Fatoora VAT Account", "MAPPED"), ("Sales Taxes and Charges Template", "TPL"), ("Fatoora Device", "DEV")}
+HAS = {("Sales Invoice", "OLD"), ("Fatoora VAT Account", "MAPPED"), ("Sales Taxes and Charges Template", "TPL"), ("Fatoora Device", "DEV"), ("Tax Rule", "RULE")}
 fr.db.exists = lambda dt, f=None: dt == "DocType" or (dt, (f or {}).get("company")) in HAS
-for c in ("OLD", "MAPPED", "TPL", "DEV", "BLANK"):
+ALL = ("OLD", "MAPPED", "TPL", "DEV", "RULE", "BLANK")
+for c in ALL:
     DB[("Company", c)] = Rec(name=c, country="Saudi Arabia", fatoora_auto_setup_done=0)
-fr.get_all = lambda dt, filters=None, pluck=None, **k: ["OLD", "MAPPED", "TPL", "DEV", "BLANK"]
+fr.get_all = lambda dt, filters=None, pluck=None, **k: [c for c in ALL if not (filters or {}).get("fatoora_auto_setup_done") or DB[("Company", c)]["fatoora_auto_setup_done"]]
 A.mark_existing_companies()
-assert [DB[("Company", c)]["fatoora_auto_setup_done"] for c in ("OLD", "MAPPED", "TPL", "DEV", "BLANK")] == [1, 1, 1, 1, 0]
+# tax settings already defined -> left alone; invoices or a device alone -> still set up
+assert [DB[("Company", c)]["fatoora_auto_setup_done"] for c in ALL] == [0, 1, 1, 0, 1, 0]
+# companies the 1.5.1 rule skipped for invoices / a device are reopened by the 1.5.2 repair, set-up ones stay closed
+DB[("Company", "OLD")]["fatoora_auto_setup_done"] = 1; DB[("Company", "DEV")]["fatoora_auto_setup_done"] = 1
+A.repair_skipped()
+assert [DB[("Company", c)]["fatoora_auto_setup_done"] for c in ALL] == [0, 1, 1, 0, 1, 0]
+# a site that never saved Fatoora Settings: automatic setup counts as on
+fr.db.get_single_value = lambda dt, f: None
+assert A._enabled()
+fr.db.get_single_value = lambda dt, f: 0
+assert not A._enabled() and A.needs_setup("BLANK", force=True) and not A.needs_setup("BLANK")
+fr.db.get_single_value = lambda dt, f: 1
 assert A.existing_setup("MAPPED") == "VAT accounts listed in Fatoora Settings" and A.existing_setup("BLANK") is None
 DB[("Company", "TPL")]["fatoora_auto_setup_done"] = 0
 COMMENTS.clear()
