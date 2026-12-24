@@ -1,7 +1,19 @@
 frappe.provide("neotec_fatoora");
 
 // Version of these built scripts; Fatoora Settings warns when the site serves an older copy.
-neotec_fatoora.asset_version = "1.4.17";
+neotec_fatoora.asset_version = "1.5.1";
+
+// ---- Simple invoices: advance (386) and retention fields stay hidden unless Fatoora Settings turns them on,
+// or the invoice already uses them.
+neotec_fatoora.simple_mode = function (frm) {
+	const f = frappe.boot.fatoora || {};
+	const adv = !!f.use_advance_invoices || !!frm.doc.fatoora_is_prepayment || (frm.doc.fatoora_prepayments || []).length > 0;
+	const ret = !!f.use_retention || !!frm.doc.fatoora_retention_amount || !!frm.doc.fatoora_retention_percent;
+	["fatoora_is_prepayment", "fatoora_prepayments"].forEach((x) => frm.fields_dict[x] && frm.toggle_display(x, adv));
+	if (frm.fields_dict.fatoora_refs_section)
+		frm.toggle_display("fatoora_refs_section", adv || !!frm.doc.is_return || !!frm.doc.is_debit_note);
+	if (frm.fields_dict.fatoora_retention_section) frm.toggle_display("fatoora_retention_section", ret && !frm.doc.is_return);
+};
 
 // ---- ZATCA stamp on submitted invoices: a round stamp at the top right of the form, and under it a
 // short card with the reason when ZATCA has not cleared or reported the invoice.
@@ -226,6 +238,7 @@ neotec_fatoora.zatca_check_button = function (frm) {
 				.filter(([f]) => frm.doc[f]).map(([, l]) => l);
 			if (kinds.length) frm.dashboard.add_indicator(__("ZATCA kind: {0}", [kinds.join(", ")]), "blue");
 			neotec_fatoora.show_stamp(frm);
+			neotec_fatoora.simple_mode(frm);
 			const s = frm.doc.fatoora_status;
 			if (!s || frm.doc.docstatus !== 1) return;
 			frm.dashboard.add_indicator(__("ZATCA: {0}", [__(s)]), OK.includes(s) ? "green" : s === "Rejected" ? "red" : "orange");

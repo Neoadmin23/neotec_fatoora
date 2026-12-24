@@ -152,8 +152,9 @@ def _tax_parent(company: str) -> str | None:
 	return None
 
 
-def find_vat_accounts(company: str) -> dict:
-	"""Best guess of the company's output and input VAT accounts (may be None)."""
+def find_vat_accounts(company: str, guess: int = 1) -> dict:
+	"""The company's output and input VAT accounts: those mapped in Fatoora Settings, else (guess=1) a best
+	guess by account name. May be None."""
 	out = {"output": None, "input": None}
 	listed = frappe.get_all("Fatoora VAT Account", filters={"parent": "Fatoora Settings", "company": company}, fields=["account", "vat_type"])
 	outs = [r.account for r in listed if (r.vat_type or "Output") == "Output"]
@@ -162,6 +163,8 @@ def find_vat_accounts(company: str) -> dict:
 		out["output"] = outs[0]
 	if len(ins) == 1:
 		out["input"] = ins[0]
+	if not cint(guess):
+		return out
 	leaves = frappe.get_all("Account", filters={"company": company, "is_group": 0, "account_type": "Tax", "disabled": 0},
 		fields=["name", "account_name"])
 	for a in leaves:
@@ -251,13 +254,18 @@ def setup(company: str, output_account: str | None = None, input_account: str | 
 	one that ERPNext refuses is listed with the reason and the others are still created.
 	dry_run=1 only says what would be created and what already exists."""
 	frappe.only_for(("System Manager", "Fatoora Manager", "Accounts Manager"))
+	return run_setup(company, output_account, input_account, sales, purchase, item, export_rule, fill_existing, dry_run)
+
+
+def run_setup(company: str, output_account: str | None = None, input_account: str | None = None, sales: int = 1, purchase: int = 1,
+		item: int = 1, export_rule: int = 1, fill_existing: int = 1, dry_run: int = 0, guess: int = 1) -> dict:
 	if not frappe.db.exists("Company", company):
 		frappe.throw(_("Company {0} not found").format(company))
 	co = frappe.get_cached_doc("Company", company)
 	dry = cint(dry_run)
 	report = {"accounts": [], "created": [], "kept": [], "updated": [], "failed": [], "rules": [], "notes": [], "dry_run": dry}
 
-	found = find_vat_accounts(company)
+	found = find_vat_accounts(company, guess)
 	for key, given, default_name in (("output", output_account, OUTPUT_NAME), ("input", input_account, INPUT_NAME)):
 		acc = given or found[key]
 		if acc:

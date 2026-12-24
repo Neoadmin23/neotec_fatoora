@@ -18,6 +18,7 @@
   "status",
   "certificate_expiry",
   "section_break_1",
+  "seller_source",
   "seller_name",
   "seller_name_ar",
   "vat_number",
@@ -145,16 +146,21 @@
    "read_only": 1
   },
   {
-   "collapsible": 0,
+   "collapsible": 1,
    "fieldname": "section_break_1",
    "fieldtype": "Section Break",
-   "label": "Seller (as registered with ZATCA)"
+   "label": "Seller (from the Company unless filled here)"
   },
   {
+   "fieldname": "seller_source",
+   "fieldtype": "HTML",
+   "label": "Seller Details Used"
+  },
+  {
+   "description": "Leave empty to use the Company name",
    "fieldname": "seller_name",
    "fieldtype": "Data",
-   "label": "Seller Legal Name",
-   "reqd": 1
+   "label": "Seller Legal Name"
   },
   {
    "description": "Used as the registration name sent to ZATCA when filled; both names print on invoices",
@@ -163,16 +169,16 @@
    "label": "Seller Legal Name (Arabic)"
   },
   {
+   "description": "Leave empty to use the Company's Tax ID",
    "fieldname": "vat_number",
    "fieldtype": "Data",
-   "label": "VAT Number (15 digits)",
-   "reqd": 1
+   "label": "VAT Number (15 digits)"
   },
   {
+   "description": "Leave empty to use the Company's CR number",
    "fieldname": "crn",
    "fieldtype": "Data",
-   "label": "Commercial Registration / Other ID",
-   "reqd": 1
+   "label": "Commercial Registration / Other ID"
   },
   {
    "default": "CRN",
@@ -192,41 +198,35 @@
    "fieldtype": "Column Break"
   },
   {
+   "description": "Fill the address only for a branch registered at another address; empty uses the Company's address",
    "fieldname": "street",
    "fieldtype": "Data",
-   "label": "Street",
-   "reqd": 1
+   "label": "Street"
   },
   {
    "fieldname": "building_no",
    "fieldtype": "Data",
-   "label": "Building No (4 digits)",
-   "reqd": 1
+   "label": "Building No (4 digits)"
   },
   {
    "fieldname": "additional_no",
    "fieldtype": "Data",
-   "label": "Additional No (4 digits)",
-   "reqd": 1
+   "label": "Additional No (4 digits)"
   },
   {
    "fieldname": "district",
    "fieldtype": "Data",
-   "label": "District",
-   "reqd": 1
+   "label": "District"
   },
   {
-   "default": "Riyadh",
    "fieldname": "city",
    "fieldtype": "Data",
-   "label": "City",
-   "reqd": 1
+   "label": "City"
   },
   {
    "fieldname": "postal_code",
    "fieldtype": "Data",
-   "label": "Postal Code (5 digits)",
-   "reqd": 1
+   "label": "Postal Code (5 digits)"
   },
   {
    "collapsible": 1,

@@ -1003,3 +1003,63 @@ The OTP is 6 digits. Copy it from the Fatoora portal.	رمز التحقق مكو
 The browser did not allow reading the clipboard. Paste with Ctrl+V into the OTP box.	لم يسمح المتصفح بقراءة الحافظة. الصق باستخدام Ctrl+V في خانة رمز التحقق.
 The clipboard has no 6-digit OTP. Copy it from the portal first.	لا تحتوي الحافظة على رمز تحقق من 6 أرقام. انسخه من البوابة أولاً.
 The invoice counter and chain continue unchanged.	يستمر عداد الفواتير وسلسلتها دون تغيير.
+Add Company Address	إضافة عنوان الشركة
+Add or open the company address	إضافة عنوان الشركة أو فتحه
+Creates Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company, once. Rename or replace the accounts freely.	ينشئ حسابي ضريبة المخرجات 15% وضريبة المدخلات 15% وقوالب الضريبة السعودية لكل شركة سعودية مرة واحدة. يمكنك إعادة تسمية الحسابات أو استبدالها بحرية.
+Devices {0} are connected to ZATCA with this company's VAT number. Changing the Tax ID needs a new device; create it before changing the Tax ID.	الأجهزة {0} مربوطة بزاتكا بالرقم الضريبي لهذه الشركة. تغيير الرقم الضريبي يتطلب جهازاً جديداً؛ أنشئه قبل تغيير الرقم الضريبي.
+Fill a field below only when this device's branch is registered with different details.	املأ حقلاً أدناه فقط إذا كان فرع هذا الجهاز مسجلاً ببيانات مختلفة.
+Fill the address only for a branch registered at another address; empty uses the Company's address	املأ العنوان فقط لفرع مسجل بعنوان آخر؛ إذا تُرك فارغاً يُستخدم عنوان الشركة
+Fill these on the Company or its address before connecting to ZATCA.	املأ هذه البيانات في الشركة أو عنوانها قبل الربط بزاتكا.
+Leave empty to use the Company name	اتركه فارغاً لاستخدام اسم الشركة
+Leave empty to use the Company's CR number	اتركه فارغاً لاستخدام رقم السجل التجاري للشركة
+Leave empty to use the Company's Tax ID	اتركه فارغاً لاستخدام الرقم الضريبي للشركة
+Needed before connecting to ZATCA.	مطلوب قبل الربط بزاتكا.
+Open Company	فتح الشركة
+Open Company Address	فتح عنوان الشركة
+Seller (from the Company unless filled here)	البائع (من الشركة ما لم يُملأ هنا)
+Seller Details Used	بيانات البائع المستخدمة
+Seller details missing for ZATCA: {0}	بيانات البائع الناقصة لزاتكا: {0}
+Set Up New Saudi Companies Automatically	إعداد الشركات السعودية الجديدة تلقائياً
+Shows the advance (386) option and the advances-deducted table on invoices. Off keeps invoices simple.	يُظهر خيار الدفعة المقدمة (386) وجدول الدفعات المخصومة في الفواتير. إيقافه يُبقي الفواتير بسيطة.
+Shows the retention section on invoices (construction and contracting). Off keeps invoices simple.	يُظهر قسم المحتجزات في الفواتير (للبناء والمقاولات). إيقافه يُبقي الفواتير بسيطة.
+Use Advance Payment Invoices	استخدام فواتير الدفعات المقدمة
+Use Retention	استخدام المحتجزات
+VAT number (from {0}) must be exactly 15 digits (0-9), starting and ending with 3. It has {1} characters.	الرقم الضريبي (من {0}) يجب أن يكون 15 رقماً بالضبط (0-9) يبدأ وينتهي بالرقم 3. عدد خاناته {1}.
+ZATCA Tax Setup Done	تم إعداد ضريبة زاتكا
+ZATCA needs	تحتاج زاتكا
+ZATCA tax templates updated	تم تحديث قوالب ضريبة زاتكا
+missing	ناقص
+the Company	الشركة
+this device	هذا الجهاز
+{0} (from {1}) must be exactly {2} digits (0-9). It has {3} characters.	{0} (من {1}) يجب أن يكون {2} أرقام بالضبط (0-9). عدد خاناته {3}.
+{0}: {1} replaced by {2} in {3} tax template row(s)	{0}: استُبدل {1} بـ {2} في {3} صف من قوالب الضريبة
+Seller legal name	الاسم القانوني للبائع
+Seller legal name (Arabic)	الاسم القانوني للبائع (بالعربية)
+VAT number	الرقم الضريبي
+CR number	رقم السجل التجاري
+Street	الشارع
+Building no	رقم المبنى
+Additional no	الرقم الإضافي
+District	الحي
+City	المدينة
+Postal code	الرمز البريدي
+Company > Company Name	الشركة > اسم الشركة
+Company > Company Name (Arabic)	الشركة > اسم الشركة (بالعربية)
+Company > Tax ID	الشركة > الرقم الضريبي
+Company > CR Number	الشركة > رقم السجل التجاري
+Company address > Address Line 1	عنوان الشركة > سطر العنوان 1
+Company address > Building No (ZATCA)	عنوان الشركة > رقم المبنى (زاتكا)
+Company address > Additional No (ZATCA)	عنوان الشركة > الرقم الإضافي (زاتكا)
+Company address > District (ZATCA)	عنوان الشركة > الحي (زاتكا)
+Company address > City	عنوان الشركة > المدينة
+Company address > Postal Code	عنوان الشركة > الرمز البريدي
+ZATCA automatic tax setup skipped: this company already has {0}. Nothing was changed.	تم تخطي إعداد ضريبة زاتكا التلقائي: لدى هذه الشركة {0} مسبقاً. لم يتم تغيير أي شيء.
+VAT accounts listed in Fatoora Settings	حسابات ضريبة مدرجة في إعدادات فاتورة
+sales tax templates	قوالب ضريبة المبيعات
+purchase tax templates	قوالب ضريبة المشتريات
+tax rules	قواعد ضريبية
+ZATCA devices	أجهزة زاتكا
+sales invoices	فواتير مبيعات
+POS invoices	فواتير نقاط البيع
+purchase invoices	فواتير مشتريات
+ZATCA invoices	فواتير زاتكا

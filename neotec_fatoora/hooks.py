@@ -15,6 +15,7 @@ doctype_js = {
 before_install = "neotec_fatoora.install.before_install"
 after_install = "neotec_fatoora.install.after_install"
 after_migrate = "neotec_fatoora.install.after_migrate"
+boot_session = "neotec_fatoora.fatoora.autosetup.boot"
 
 doc_events = {
 	"Sales Taxes and Charges Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_template"},
@@ -40,7 +41,10 @@ doc_events = {
 	},
 	"Purchase Taxes and Charges Template": {"validate": "neotec_fatoora.fatoora.tax_setup.validate_purchase_template"},
 	"Address": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_address"},
-	"Company": {"validate": "neotec_fatoora.fatoora.coexist.company_validate"},
+	"Company": {
+		"validate": ["neotec_fatoora.fatoora.coexist.company_validate", "neotec_fatoora.fatoora.seller.company_validate"],
+		"after_insert": "neotec_fatoora.fatoora.autosetup.company_after_insert",
+	},
 	"Fatoora Invoice": {"on_trash": "neotec_fatoora.fatoora.lock.protect_record"},
 	"Customer": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_customer"},
 	"Supplier": {"validate": "neotec_fatoora.fatoora.ksa_data.validate_supplier"},

@@ -4,3 +4,4 @@
 neotec_fatoora.patches.vat_account_types
 neotec_fatoora.patches.repair_damaged_xml
 neotec_fatoora.patches.bind_devices_to_site
+neotec_fatoora.patches.v1_5_simple_setup

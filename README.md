@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.17)
+# Neotec Fatoora (v1.5.1)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -159,6 +159,23 @@ invoices.
 
 ## Changelog
 
+- **1.5.1** The automatic tax setup never touches a company that is set up already: it runs only for a Saudi company with
+  no VAT accounts in Fatoora Settings, no sales or purchase tax templates, no tax rules, no ZATCA device and no invoices.
+  Any other company is marked as set up and gets a comment saying what it already has; nothing of it is changed. Sites
+  already working with ZATCA keep advance and retention fields on their invoices; only new sites start simple.
+- **1.5.0** Ready out of the box for simple taxpayers:
+  - Seller entered once: name, Arabic name, VAT (Tax ID) and CR come from the Company, the national address from the
+    company address. Device seller fields are optional overrides for a branch; the device shows what it will send and
+    where each value comes from. Nothing is copied, so a correction on the Company reaches every device. The Company form
+    lists what ZATCA still needs. A Tax ID change under a connected device is refused.
+  - Automatic tax setup once per Saudi company (new company or after migrate): Output VAT 15% and Input VAT 15%
+    accounts (unless mapped already), mapped in Fatoora Settings, and all KSA tax templates with KSA VAT 15% as default.
+    Companies that already invoice before this version are left alone. Fatoora Settings > Set Up New Saudi Companies
+    Automatically turns it off.
+  - Replace a VAT account in Fatoora Settings and our tax templates move to the new account; renames carry over as usual.
+  - Simple invoices: advance (386) and retention fields are hidden unless Use Advance Payment Invoices / Use Retention is
+    on (switched on automatically where a site already uses them) or the invoice already has them.
+  - Defaults: Fatoora print format not forced, credit notes for invoices outside ERPNext allowed.
 - **1.4.17** Connect and Renew dialogs on Fatoora Device: Open Fatoora Portal opens fatoora.zatca.gov.sa in a window
   beside the form with the steps for the environment, Paste OTP reads it from the clipboard, the OTP box keeps 6 digits
   (Arabic digits converted), and the dialog shows until when a freshly generated OTP stays valid.

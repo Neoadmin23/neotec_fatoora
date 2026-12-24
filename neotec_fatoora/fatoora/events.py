@@ -19,6 +19,12 @@ FINAL_OK = ("Cleared", "Cleared with Warnings", "Reported", "Reported with Warni
 SUBTYPE_LABEL = {"invoice": "Invoice", "credit": "Credit Note", "debit": "Debit Note", "prepayment": "Prepayment Invoice"}
 
 
+
+def _ph1_seller(device) -> dict:
+	from .mapper import seller_from_device
+
+	return seller_from_device(device)
+
 def _skip(doc) -> bool:
 	if doc.doctype == "Purchase Invoice" and not cint(doc.get("fatoora_self_billed")):
 		return True  # only self-billed purchase invoices are e-invoices
@@ -59,7 +65,7 @@ def before_cancel(doc, method=None):
 def _phase1(doc, device):
 	ts = f"{doc.posting_date}T{frappe.utils.get_time(doc.posting_time).strftime('%H:%M:%S')}"
 	qr = qrmod.phase1_qr(
-		device.get("seller_name_ar") or device.seller_name, device.vat_number, ts, f"{abs(flt(doc.grand_total)):.2f}", f"{abs(flt(doc.total_taxes_and_charges)):.2f}"
+		_ph1_seller(device)["name"], _ph1_seller(device)["vat"], ts, f"{abs(flt(doc.grand_total)):.2f}", f"{abs(flt(doc.total_taxes_and_charges)):.2f}"
 	)
 	fi = _new_log(doc, device, status="Phase 1")
 	fi.qr_code = qr

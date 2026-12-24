@@ -124,6 +124,12 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
+msgid "Add Company Address"
+msgstr ""
+
+msgid "Add or open the company address"
+msgstr ""
+
 msgid "Add the advance item {0} with a negative amount of {1} (excl. VAT) to the items so the invoice total matches the deduction. Currently {2}."
 msgstr ""
 
@@ -134,6 +140,9 @@ msgid "Additional No (4 digits)"
 msgstr ""
 
 msgid "Additional No (ZATCA)"
+msgstr ""
+
+msgid "Additional no"
 msgstr ""
 
 msgid "Additional number"
@@ -358,6 +367,9 @@ msgstr ""
 msgid "Building No (ZATCA)"
 msgstr ""
 
+msgid "Building no"
+msgstr ""
+
 msgid "Building number"
 msgstr ""
 
@@ -374,6 +386,9 @@ msgid "Buyer and seller data for the e-invoice"
 msgstr ""
 
 msgid "CR Expiry Date"
+msgstr ""
+
+msgid "CR number"
 msgstr ""
 
 msgid "CSID Renewal"
@@ -499,7 +514,37 @@ msgstr ""
 msgid "Company"
 msgstr ""
 
+msgid "Company > CR Number"
+msgstr ""
+
+msgid "Company > Company Name"
+msgstr ""
+
+msgid "Company > Company Name (Arabic)"
+msgstr ""
+
+msgid "Company > Tax ID"
+msgstr ""
+
 msgid "Company Name (Arabic)"
+msgstr ""
+
+msgid "Company address > Additional No (ZATCA)"
+msgstr ""
+
+msgid "Company address > Address Line 1"
+msgstr ""
+
+msgid "Company address > Building No (ZATCA)"
+msgstr ""
+
+msgid "Company address > City"
+msgstr ""
+
+msgid "Company address > District (ZATCA)"
+msgstr ""
+
+msgid "Company address > Postal Code"
 msgstr ""
 
 msgid "Company {0} not found"
@@ -587,6 +632,9 @@ msgid "Create KSA Tax Templates"
 msgstr ""
 
 msgid "Created"
+msgstr ""
+
+msgid "Creates Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company, once. Rename or replace the accounts freely."
 msgstr ""
 
 msgid "Creating tax templates"
@@ -692,6 +740,9 @@ msgid "Device {0} is a Production device connected on site {1}, and this is site
 msgstr ""
 
 msgid "Devices (EGS units)"
+msgstr ""
+
+msgid "Devices {0} are connected to ZATCA with this company's VAT number. Changing the Tax ID needs a new device; create it before changing the Tax ID."
 msgstr ""
 
 msgid "Difference"
@@ -899,6 +950,15 @@ msgid "Fatoora VAT Account"
 msgstr ""
 
 msgid "Fill ZATCA fields on existing templates"
+msgstr ""
+
+msgid "Fill a field below only when this device's branch is registered with different details."
+msgstr ""
+
+msgid "Fill the address only for a branch registered at another address; empty uses the Company's address"
+msgstr ""
+
+msgid "Fill these on the Company or its address before connecting to ZATCA."
 msgstr ""
 
 msgid "Filled on invoices automatically for 0% VAT lines"
@@ -1201,6 +1261,15 @@ msgstr ""
 msgid "Latest activity"
 msgstr ""
 
+msgid "Leave empty to use the Company name"
+msgstr ""
+
+msgid "Leave empty to use the Company's CR number"
+msgstr ""
+
+msgid "Leave empty to use the Company's Tax ID"
+msgstr ""
+
 msgid "Leave empty to use the account in Fatoora Settings, or create {0}. Its Account Type is set to Tax if needed."
 msgstr ""
 
@@ -1265,6 +1334,9 @@ msgid "Must Reach ZATCA By"
 msgstr ""
 
 msgid "Need attention"
+msgstr ""
+
+msgid "Needed before connecting to ZATCA."
 msgstr ""
 
 msgid "Needs Change"
@@ -1444,6 +1516,12 @@ msgstr ""
 msgid "Only tax rows on these accounts are sent to ZATCA as VAT. Leave empty to treat every 'On Net Total' row as VAT."
 msgstr ""
 
+msgid "Open Company"
+msgstr ""
+
+msgid "Open Company Address"
+msgstr ""
+
 msgid "Open Fatoora Portal"
 msgstr ""
 
@@ -1511,6 +1589,9 @@ msgid "PDF/A-3 with XML"
 msgstr ""
 
 msgid "POS Profile (optional)"
+msgstr ""
+
+msgid "POS invoices"
 msgstr ""
 
 msgid "POS return: the reason from Fatoora Settings will be used"
@@ -1921,10 +2002,25 @@ msgstr ""
 msgid "Seller (as registered with ZATCA)"
 msgstr ""
 
+msgid "Seller (from the Company unless filled here)"
+msgstr ""
+
+msgid "Seller Details Used"
+msgstr ""
+
 msgid "Seller Legal Name"
 msgstr ""
 
 msgid "Seller Legal Name (Arabic)"
+msgstr ""
+
+msgid "Seller details missing for ZATCA: {0}"
+msgstr ""
+
+msgid "Seller legal name"
+msgstr ""
+
+msgid "Seller legal name (Arabic)"
 msgstr ""
 
 msgid "Send Daily Summary Email"
@@ -1981,6 +2077,9 @@ msgstr ""
 msgid "Sent with this line's discount when Fatoora Settings shows discounts. Empty: the NeoCharges line reason, the invoice discount reason, or 95 Discount."
 msgstr ""
 
+msgid "Set Up New Saudi Companies Automatically"
+msgstr ""
+
 msgid "Set the Advance Payment Item in Fatoora Settings before deducting advances"
 msgstr ""
 
@@ -1997,6 +2096,12 @@ msgid "Show Discounts sends item discounts as price discounts and the invoice di
 msgstr ""
 
 msgid "Show Invoices"
+msgstr ""
+
+msgid "Shows the advance (386) option and the advances-deducted table on invoices. Off keeps invoices simple."
+msgstr ""
+
+msgid "Shows the retention section on invoices (construction and contracting). Off keeps invoices simple."
 msgstr ""
 
 msgid "Sign in with your ZATCA (ERAD) account (stay on the main portal, not the simulation one), click <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it."
@@ -2350,6 +2455,12 @@ msgstr ""
 msgid "Updates watch started: {0} source(s) read. You will be told when ZATCA publishes something new."
 msgstr ""
 
+msgid "Use Advance Payment Invoices"
+msgstr ""
+
+msgid "Use Retention"
+msgstr ""
+
 msgid "Used as the registration name sent to ZATCA when filled; both names print on invoices"
 msgstr ""
 
@@ -2416,6 +2527,9 @@ msgstr ""
 msgid "VAT accounts"
 msgstr ""
 
+msgid "VAT accounts listed in Fatoora Settings"
+msgstr ""
+
 msgid "VAT in ERPNext"
 msgstr ""
 
@@ -2425,7 +2539,13 @@ msgstr ""
 msgid "VAT in ERPNext differs from the e-invoice VAT by {0}"
 msgstr ""
 
+msgid "VAT number"
+msgstr ""
+
 msgid "VAT number (15 digits, starting and ending with 3)"
+msgstr ""
+
+msgid "VAT number (from {0}) must be exactly 15 digits (0-9), starting and ending with 3. It has {1} characters."
 msgstr ""
 
 msgid "VAT number must be 15 digits, starting and ending with 3."
@@ -2668,6 +2788,9 @@ msgstr ""
 msgid "ZATCA Tax Category"
 msgstr ""
 
+msgid "ZATCA Tax Setup Done"
+msgstr ""
+
 msgid "ZATCA UUID"
 msgstr ""
 
@@ -2696,6 +2819,9 @@ msgid "ZATCA answered HTTP {0}: {1}."
 msgstr ""
 
 msgid "ZATCA asks for compliance checks again; running them now"
+msgstr ""
+
+msgid "ZATCA automatic tax setup skipped: this company already has {0}. Nothing was changed."
 msgstr ""
 
 msgid "ZATCA business rule"
@@ -2737,6 +2863,9 @@ msgstr ""
 msgid "ZATCA device {0} needs attention"
 msgstr ""
 
+msgid "ZATCA devices"
+msgstr ""
+
 msgid "ZATCA did not send the cleared copy again; the signed XML is kept."
 msgstr ""
 
@@ -2749,7 +2878,13 @@ msgstr ""
 msgid "ZATCA has not cleared or reported this invoice yet, so there is no accepted XML to attach."
 msgstr ""
 
+msgid "ZATCA invoices"
+msgstr ""
+
 msgid "ZATCA kind: {0}"
+msgstr ""
+
+msgid "ZATCA needs"
 msgstr ""
 
 msgid "ZATCA onboarding failed"
@@ -2786,6 +2921,9 @@ msgid "ZATCA status: {0}. Click for details."
 msgstr ""
 
 msgid "ZATCA tax setup"
+msgstr ""
+
+msgid "ZATCA tax templates updated"
 msgstr ""
 
 msgid "ZATCA's service had an error (HTTP {0}). It will be retried.{1}"
@@ -2842,6 +2980,9 @@ msgstr ""
 msgid "letters and digits only, no spaces or symbols"
 msgstr ""
 
+msgid "missing"
+msgstr ""
+
 msgid "national ID must be exactly 10 digits starting with 1"
 msgstr ""
 
@@ -2860,7 +3001,19 @@ msgstr ""
 msgid "postal code (5 digits)"
 msgstr ""
 
+msgid "purchase invoices"
+msgstr ""
+
+msgid "purchase tax templates"
+msgstr ""
+
 msgid "row {0}: {1}"
+msgstr ""
+
+msgid "sales invoices"
+msgstr ""
+
+msgid "sales tax templates"
 msgstr ""
 
 msgid "simplified"
@@ -2881,6 +3034,15 @@ msgstr ""
 msgid "tax identification number (TIN) must be exactly 10 digits"
 msgstr ""
 
+msgid "tax rules"
+msgstr ""
+
+msgid "the Company"
+msgstr ""
+
+msgid "this device"
+msgstr ""
+
 msgid "this device does not issue {0} invoices"
 msgstr ""
 
@@ -2891,6 +3053,9 @@ msgid "uses {0}, not {1}"
 msgstr ""
 
 msgid "will be created"
+msgstr ""
+
+msgid "{0} (from {1}) must be exactly {2} digits (0-9). It has {3} characters."
 msgstr ""
 
 msgid "{0} UUIDs are used by more than one ZATCA record"
@@ -3002,6 +3167,9 @@ msgid "{0}: rows added or removed"
 msgstr ""
 
 msgid "{0}: rows replaced"
+msgstr ""
+
+msgid "{0}: {1} replaced by {2} in {3} tax template row(s)"
 msgstr ""
 
 msgid "{} Rejected"

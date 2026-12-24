@@ -41,6 +41,12 @@ def after_migrate():
 	ensure_print_default()
 	ensure_customer_rules()
 	try:
+		from neotec_fatoora.fatoora.autosetup import run_all
+
+		run_all()
+	except Exception:
+		frappe.log_error(title="Neotec Fatoora: automatic tax setup not run")
+	try:
 		from neotec_fatoora.fatoora.coexist import copy_arabic_name, phase1_app_installed
 
 		if phase1_app_installed():
@@ -269,6 +275,8 @@ def ensure_fatoora_fields():
 		{"fieldname": "company_name_ar", "fieldtype": "Data", "label": "Company Name (Arabic)", "insert_after": "company_name", "translatable": 0},
 		{"fieldname": "cr_number", "fieldtype": "Data", "label": "Commercial Registration No.", "insert_after": "tax_id"},
 		{"fieldname": "cr_expiry", "fieldtype": "Date", "label": "CR Expiry Date", "insert_after": "cr_number"},
+		{"fieldname": "fatoora_auto_setup_done", "fieldtype": "Check", "label": "ZATCA Tax Setup Done", "insert_after": "cr_expiry",
+			"read_only": 1, "hidden": 1, "no_copy": 1},
 	]
 	if frappe.db.exists("DocType", "UOM"):
 		fields["UOM"] = [

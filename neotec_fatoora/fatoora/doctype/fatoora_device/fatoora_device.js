@@ -48,6 +48,30 @@ function nf_otp_ok(v) {
 	return true;
 }
 
+// Seller details actually sent to ZATCA, and where each comes from (nothing is copied from the Company).
+function nf_seller_summary(frm) {
+	const f = frm.fields_dict.seller_source;
+	if (!f) return;
+	if (!frm.doc.company) return f.$wrapper.html("");
+	frappe.call({ method: "neotec_fatoora.fatoora.seller.preview", args: { device: frm.is_new() ? null : frm.doc.name, company: frm.doc.company } }).then((r) => {
+		const m = r.message || {}, esc = frappe.utils.escape_html;
+		const rows = (m.rows || []).map((x) => `<tr><td class="text-muted" style="width:38%">${esc(x.label)}</td>
+			<td>${x.value ? esc(x.value) : `<span style="color:var(--red-600)">${__("missing")}</span>`}</td>
+			<td class="small text-muted">${x.source === "device" ? __("this device") : esc(x.where)}</td></tr>`).join("");
+		const links = `<a href="/app/company/${encodeURIComponent(frm.doc.company)}">${__("Open Company")}</a>` +
+			(m.address ? ` · <a href="/app/address/${encodeURIComponent(m.address)}">${__("Open Company Address")}</a>`
+				: ` · <a class="nf-new-addr">${__("Add Company Address")}</a>`);
+		const gap = (m.missing || []).length
+			? `<div class="small" style="color:var(--red-600);margin-bottom:6px">${__("Fill these on the Company or its address before connecting to ZATCA.")}</div>` : "";
+		f.$wrapper.html(`<div style="margin-bottom:10px">${gap}<table class="table table-sm" style="margin-bottom:4px">${rows}</table>
+			<div class="small">${links}</div><div class="small text-muted" style="margin-top:4px">${__("Fill a field below only when this device's branch is registered with different details.")}</div></div>`);
+		f.$wrapper.find(".nf-new-addr").on("click", () => {
+			frappe.dynamic_link = { doc: { name: frm.doc.company }, fieldname: "name", doctype: "Company" };
+			frappe.new_doc("Address", { is_your_company_address: 1, address_title: frm.doc.company, country: "Saudi Arabia" });
+		});
+	});
+}
+
 frappe.ui.form.on("Fatoora Device", {
 	setup(frm) {
 		frappe.realtime.on("fatoora_onboarding", (d) => {
@@ -67,17 +91,12 @@ frappe.ui.form.on("Fatoora Device", {
 	},
 
 	company(frm) {
-		if (!frm.doc.company || !frm.is_new()) return;
-		frappe.call({
-			method: "neotec_fatoora.fatoora.doctype.fatoora_device.fatoora_device.prefill_from_company",
-			args: { company: frm.doc.company },
-		}).then((r) => {
-			Object.entries(r.message || {}).forEach(([k, v]) => v && !frm.doc[k] && frm.set_value(k, v));
-			if (!frm.doc.device_name) frm.set_value("device_name", `${frm.doc.company} - Main`);
-		});
+		if (frm.doc.company && frm.is_new() && !frm.doc.device_name) frm.set_value("device_name", `${frm.doc.company} - Main`);
+		nf_seller_summary(frm);
 	},
 
 	refresh(frm) {
+		nf_seller_summary(frm);
 		const colors = { Active: "green", Failed: "red", "Not Onboarded": "orange" };
 		frm.page.set_indicator(__(frm.doc.status), colors[frm.doc.status] || "blue");
 		if (frm.is_new() || !frm.doc.phase.startsWith("Phase 2")) return;
