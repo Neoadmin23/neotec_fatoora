@@ -18,11 +18,6 @@ function nf_otp_tools(env, renew) {
 }
 function nf_wire_otp(d) {
 	const w = d.fields_dict.otp_tools && d.fields_dict.otp_tools.$wrapper;
-	const clean = (v) => (v || "").replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "").slice(0, 6);
-	d.fields_dict.otp.$input.on("input", () => {
-		const v = clean(d.get_value("otp"));
-		if (v !== d.get_value("otp")) d.set_value("otp", v);
-	});
 	if (!w) return;
 	w.find(".nf-open-portal").on("click", () => {
 		window.open(NF_PORTAL, "nf_fatoora_portal", `width=${Math.min(1200, screen.availWidth - 80)},height=${screen.availHeight - 120},left=40,top=40`);
@@ -41,7 +36,9 @@ function nf_wire_otp(d) {
 	});
 }
 function nf_otp_ok(v) {
-	if (!/^[0-9]{6}$/.test(v.otp || "")) {
+	// Clean only here, once: Arabic digits to 0-9, spaces and other characters dropped. The server does the same.
+	v.otp = (v.otp || "").replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "");
+	if (!/^[0-9]{6}$/.test(v.otp)) {
 		frappe.msgprint(__("The OTP is 6 digits. Copy it from the Fatoora portal."));
 		return false;
 	}

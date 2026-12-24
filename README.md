@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.5.4)
+# Neotec Fatoora (v1.5.5)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -159,6 +159,9 @@ invoices.
 
 ## Changelog
 
+- **1.5.5** Connect: the device log first states the VAT number sent to ZATCA and where it comes from (device or Company
+  Tax ID), the seller name and the environment, so an OTP from another taxpayer or portal is easy to spot. The OTP box no
+  longer rewrites itself while typing; the OTP is cleaned once on Connect and again on the server (Arabic digits, spaces).
 - **1.5.4** When ZATCA refuses an OTP (Invalid-OTP) while connecting or renewing, the device log explains it: which portal
   the device's environment needs (Sandbox fixed OTP, Simulation Portal, or the main portal for Production), and that each
   OTP works once, for one hour, for one VAT number.

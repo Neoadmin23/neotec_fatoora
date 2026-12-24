@@ -15,6 +15,12 @@ from .zatca.samples import sample_documents
 from .mapper import seller_from_device
 
 
+def clean_otp(otp) -> str:
+	"""Digits only: Arabic-Indic digits become 0-9, spaces and other characters are dropped."""
+	table = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+	return "".join(c for c in str(otp or "").translate(table) if c in "0123456789")
+
+
 def _seller(doc) -> dict:
 	from .seller import resolve
 
@@ -33,7 +39,7 @@ def start(device: str, otp: str | None = None):
 		frappe.throw(gap)
 	if doc.environment == "Sandbox":
 		otp = otp or SANDBOX_OTP
-	otp = "".join(str(otp or "").split())
+	otp = clean_otp(otp)
 	if not (len(otp) == 6 and all(c in "0123456789" for c in otp)):
 		frappe.throw(_("Enter the 6-digit OTP from the Fatoora portal (fatoora.zatca.gov.sa > Onboard new solution unit)."))
 	doc.db_set({"status": "Not Onboarded", "onboarding_log": ""})
@@ -70,6 +76,11 @@ def run(device: str, otp: str, user: str | None = None):
 
 	client = ZatcaClient(doc.environment, logger=api_logger(doc))
 	try:
+		sp = _seller(doc)
+		log(_("Connecting {0} as VAT {1} ({2}), seller '{3}', environment {4}. The OTP must come from this taxpayer's {5}.").format(
+			doc.name, sp["vat_number"], _("from this device") if sp["_source"].get("vat_number") == "device" else _("from the Company's Tax ID"),
+			sp["seller_name"], doc.environment,
+			_("Fatoora Simulation Portal") if doc.environment == "Simulation" else _("main Fatoora portal") if doc.environment == "Production" else _("fixed Sandbox OTP")), 3)
 		log(_("Generating private key and CSR"), 5)
 		key = crypto.generate_private_key_pem()
 		csr = crypto.build_csr(
@@ -202,7 +213,7 @@ def start_renewal(device: str, otp: str):
 		frappe.throw(_("Only an active device can renew its certificate. Use 'Connect to ZATCA' instead."))
 	if doc.environment == "Sandbox":
 		otp = otp or SANDBOX_OTP
-	otp = "".join(str(otp or "").split())
+	otp = clean_otp(otp)
 	if not (len(otp) == 6 and all(c in "0123456789" for c in otp)):
 		frappe.throw(_("Enter the 6-digit OTP from the Fatoora portal (Renew existing solution unit)."))
 	frappe.enqueue(

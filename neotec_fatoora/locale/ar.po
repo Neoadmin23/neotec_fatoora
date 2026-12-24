@@ -609,6 +609,9 @@ msgstr "تم الربط مع هيئة الزكاة"
 msgid "Connecting to ZATCA"
 msgstr "جارٍ الربط مع هيئة الزكاة"
 
+msgid "Connecting {0} as VAT {1} ({2}), seller '{3}', environment {4}. The OTP must come from this taxpayer's {5}."
+msgstr "ربط {0} بالرقم الضريبي {1} ({2})، البائع '{3}'، البيئة {4}. يجب أن يأتي رمز التحقق من {5} لهذا المكلف."
+
 msgid "Consolidated POS invoice: the POS invoices were sent individually."
 msgstr "فاتورة نقاط بيع مجمعة: أُرسلت فواتير نقاط البيع كل على حدة."
 
@@ -944,6 +947,9 @@ msgstr "فاتورة فوترة ذاتية"
 
 msgid "Fatoora Settings"
 msgstr "إعدادات فاتورة"
+
+msgid "Fatoora Simulation Portal"
+msgstr "بوابة فاتورة للمحاكاة"
 
 msgid "Fatoora Tax Invoice"
 msgstr "الفاتورة الضريبية (فاتورة)"
@@ -3036,8 +3042,20 @@ msgstr "الحي"
 msgid "empty"
 msgstr "فارغ"
 
+msgid "fixed Sandbox OTP"
+msgstr "رمز التحقق الثابت لبيئة الاختبار"
+
+msgid "from the Company's Tax ID"
+msgstr "من الرقم الضريبي للشركة"
+
+msgid "from this device"
+msgstr "من هذا الجهاز"
+
 msgid "letters and digits only, no spaces or symbols"
 msgstr "أحرف وأرقام فقط، بدون مسافات أو رموز"
+
+msgid "main Fatoora portal"
+msgstr "بوابة فاتورة الرئيسية"
 
 msgid "missing"
 msgstr "ناقص"

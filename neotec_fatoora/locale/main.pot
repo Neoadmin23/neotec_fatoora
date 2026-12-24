@@ -607,6 +607,9 @@ msgstr ""
 msgid "Connecting to ZATCA"
 msgstr ""
 
+msgid "Connecting {0} as VAT {1} ({2}), seller '{3}', environment {4}. The OTP must come from this taxpayer's {5}."
+msgstr ""
+
 msgid "Consolidated POS invoice: the POS invoices were sent individually."
 msgstr ""
 
@@ -941,6 +944,9 @@ msgid "Fatoora Self-Billed Invoice"
 msgstr ""
 
 msgid "Fatoora Settings"
+msgstr ""
+
+msgid "Fatoora Simulation Portal"
 msgstr ""
 
 msgid "Fatoora Tax Invoice"
@@ -3034,7 +3040,19 @@ msgstr ""
 msgid "empty"
 msgstr ""
 
+msgid "fixed Sandbox OTP"
+msgstr ""
+
+msgid "from the Company's Tax ID"
+msgstr ""
+
+msgid "from this device"
+msgstr ""
+
 msgid "letters and digits only, no spaces or symbols"
+msgstr ""
+
+msgid "main Fatoora portal"
 msgstr ""
 
 msgid "missing"
