@@ -15,13 +15,22 @@ from .zatca.samples import sample_documents
 from .mapper import seller_from_device
 
 
+def _seller(doc) -> dict:
+	from .seller import resolve
+
+	return resolve(doc)
+
+
 @frappe.whitelist()
 def start(device: str, otp: str | None = None):
 	frappe.only_for(("System Manager", "Fatoora Manager"))
 	doc = frappe.get_doc("Fatoora Device", device)
 	doc.check_permission("write")
-	if doc.street in (None, "", "-") or doc.building_no == "0000" or doc.postal_code == "00000" or doc.district in (None, "", "-") or doc.crn == "0000000000":
-		frappe.throw(_("Complete the seller's registered address (street, building no, district, postal code) and CR number first - they are sent to ZATCA."))
+	from .seller import missing_message, resolve
+
+	gap = missing_message(resolve(doc))
+	if gap:
+		frappe.throw(gap)
 	if doc.environment == "Sandbox":
 		otp = otp or SANDBOX_OTP
 	otp = "".join(str(otp or "").split())
@@ -66,11 +75,11 @@ def run(device: str, otp: str, user: str | None = None):
 		csr = crypto.build_csr(
 			key,
 			environment=doc.environment,
-			common_name=f"{doc.device_name}-{doc.vat_number}"[:64],
-			organization=doc.seller_name,
+			common_name=f"{doc.device_name}-{_seller(doc)['vat_number']}"[:64],
+			organization=_seller(doc)["seller_name"],
 			organization_unit=doc.branch_name or "Main Branch",
 			egs_serial=doc.egs_serial,
-			vat_number=doc.vat_number,
+			vat_number=_seller(doc)["vat_number"],
 			invoice_types=doc.invoice_types or "1100",
 			location=f"{doc.city} {doc.district}".strip(),
 			industry=doc.industry or "Retail",
@@ -199,8 +208,8 @@ def run_renewal(device: str, otp: str, user: str | None = None):
 		log(_("Renewal: generating a new private key and CSR"), 5)
 		key = crypto.generate_private_key_pem()
 		csr = crypto.build_csr(
-			key, environment=doc.environment, common_name=f"{doc.device_name}-{doc.vat_number}"[:64], organization=doc.seller_name,
-			organization_unit=doc.branch_name or "Main Branch", egs_serial=doc.egs_serial, vat_number=doc.vat_number,
+			key, environment=doc.environment, common_name=f"{doc.device_name}-{_seller(doc)['vat_number']}"[:64], organization=_seller(doc)["seller_name"],
+			organization_unit=doc.branch_name or "Main Branch", egs_serial=doc.egs_serial, vat_number=_seller(doc)["vat_number"],
 			invoice_types=doc.invoice_types or "1100", location=f"{doc.city} {doc.district}".strip(), industry=doc.industry or "Retail",
 		)
 		log(_("Requesting the renewed certificate with the OTP"), 20)

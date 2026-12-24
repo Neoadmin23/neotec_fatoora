@@ -9,16 +9,26 @@ class FatooraDevice(Document):
 	def validate(self):
 		from neotec_fatoora.fatoora.ksa_data import digits, normalize_number, party_id_error
 
+		from neotec_fatoora.fatoora.seller import missing_message, resolve
+
 		for f in ("vat_number", "building_no", "additional_no", "postal_code", "crn"):
-			self.set(f, normalize_number(self.get(f)))
-		if not is_valid_vat(self.vat_number):
-			frappe.throw(_("VAT number must be exactly 15 digits (0-9), starting and ending with 3. It has {0} characters.").format(len(self.vat_number)))
+			if self.get(f):
+				self.set(f, normalize_number(self.get(f)))
+		p = resolve(self)
+		src = lambda f: _("this device") if p["_source"].get(f) == "device" else _("the Company")
+		if p.get("vat_number") and not is_valid_vat(p["vat_number"]):
+			frappe.throw(_("VAT number (from {0}) must be exactly 15 digits (0-9), starting and ending with 3. It has {1} characters.").format(
+				src("vat_number"), len(p["vat_number"])))
 		for f, n, label in (("building_no", 4, _("Building number")), ("additional_no", 4, _("Additional number")), ("postal_code", 5, _("Postal code"))):
-			if not digits(self.get(f), n):
-				frappe.throw(_("{0} must be exactly {1} digits (0-9). It has {2} characters.").format(label, n, len(self.get(f) or "")))
-		err = party_id_error(self.crn_scheme or "CRN", self.crn)
-		if err:
-			frappe.throw(err)
+			if p.get(f) and not digits(p[f], n):
+				frappe.throw(_("{0} (from {1}) must be exactly {2} digits (0-9). It has {3} characters.").format(label, src(f), n, len(p[f])))
+		if p.get("crn"):
+			err = party_id_error(self.crn_scheme or "CRN", p["crn"])
+			if err:
+				frappe.throw(err)
+		gap = missing_message(p)
+		if gap:
+			frappe.msgprint(gap + ". " + _("Needed before connecting to ZATCA."), indicator="orange", alert=True)
 		if not self.egs_serial:
 			self.egs_serial = f"1-Neotec|2-Fatoora|3-{frappe.generate_hash(length=12)}"
 		if self.is_default:
@@ -32,8 +42,9 @@ class FatooraDevice(Document):
 		self._check_shared_route()
 		if not self.is_new():
 			before = self.get_doc_before_save()
-			locked = ("vat_number", "environment", "invoice_types")
-			if before and before.status == "Active" and any(before.get(f) != self.get(f) for f in locked):
+			locked = ("environment", "invoice_types")
+			if before and before.status == "Active" and (any(before.get(f) != self.get(f) for f in locked)
+					or resolve(before)["vat_number"] != p["vat_number"]):
 				frappe.throw(_("VAT number, environment and invoice types are locked after onboarding. Create a new device instead."))
 
 	def _check_shared_route(self):

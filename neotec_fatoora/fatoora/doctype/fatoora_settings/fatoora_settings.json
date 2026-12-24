@@ -22,6 +22,9 @@
   "use_fatoora_print_format",
   "pos_return_reason",
   "allow_pmm",
+  "use_advance_invoices",
+  "use_retention",
+  "auto_setup",
   "bank_account",
   "section_break_3",
   "charge_accounts",
@@ -130,6 +133,7 @@
    "options": "Item"
   },
   {
+   "default": "1",
    "fieldname": "allow_legacy_credit_notes",
    "fieldtype": "Check",
    "label": "Allow Credit Notes For Invoices Outside ERPNext"
@@ -149,7 +153,7 @@
    "label": "Check ZATCA When A Draft Is Saved"
   },
   {
-   "default": "1",
+   "default": "0",
    "description": "So printed invoices carry this app's ZATCA QR, not one made by another app",
    "fieldname": "use_fatoora_print_format",
    "fieldtype": "Check",
@@ -166,6 +170,25 @@
    "fieldname": "allow_pmm",
    "fieldtype": "Check",
    "label": "Allow Profit Margin Scheme Invoices (not sent to ZATCA)"
+  },
+  {
+   "description": "Shows the advance (386) option and the advances-deducted table on invoices. Off keeps invoices simple.",
+   "fieldname": "use_advance_invoices",
+   "fieldtype": "Check",
+   "label": "Use Advance Payment Invoices"
+  },
+  {
+   "description": "Shows the retention section on invoices (construction and contracting). Off keeps invoices simple.",
+   "fieldname": "use_retention",
+   "fieldtype": "Check",
+   "label": "Use Retention"
+  },
+  {
+   "default": "1",
+   "description": "Creates Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company, once. Rename or replace the accounts freely.",
+   "fieldname": "auto_setup",
+   "fieldtype": "Check",
+   "label": "Set Up New Saudi Companies Automatically"
   },
   {
    "fieldname": "bank_account",

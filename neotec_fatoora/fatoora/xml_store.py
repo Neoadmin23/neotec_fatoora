@@ -92,3 +92,66 @@ def repair_all() -> dict:
 			save(name, vals)
 			out["repaired"] += 1
 	return out
+
+
+def xml_file_name(name: str, cleared: bool) -> str:
+	return f"{name}-zatca-{'cleared' if cleared else 'reported'}.xml"
+
+
+def attach_to_invoice(fatoora_invoice: str) -> str | None:
+	"""Attach the e-invoice XML ZATCA accepted to the invoice: the cleared XML for standard invoices, the
+	signed XML for simplified ones. Replaces an earlier copy; returns the file URL. Never raises."""
+	try:
+		fi = frappe.get_doc("Fatoora Invoice", fatoora_invoice)
+		if not (fi.reference_doctype and fi.reference_name and fi.status in (
+				"Cleared", "Cleared with Warnings", "Reported", "Reported with Warnings")):
+			return None
+		cleared = bool(fi.get("cleared_xml"))
+		xml = any_xml(fi)
+		if not xml:
+			return None
+		dt, dn = fi.reference_doctype, fi.reference_name
+		for fname in (xml_file_name(dn, True), xml_file_name(dn, False)):
+			for f in frappe.get_all("File", filters={"attached_to_doctype": dt, "attached_to_name": dn, "file_name": fname}, pluck="name"):
+				frappe.delete_doc("File", f, ignore_permissions=True, force=True)
+		f = frappe.get_doc({"doctype": "File", "file_name": xml_file_name(dn, cleared), "attached_to_doctype": dt, "attached_to_name": dn,
+			"is_private": 1, "content": xml.encode("utf-8")})
+		f.insert(ignore_permissions=True)
+		return f.file_url
+	except Exception:
+		frappe.log_error(title=f"ZATCA XML not attached for {fatoora_invoice}")
+		return None
+
+
+@frappe.whitelist()
+def attach_xml(doctype: str, name: str) -> str | None:
+	"""Button on the invoice: attach (or re-attach) the accepted e-invoice XML."""
+	frappe.has_permission(doctype, "write", name, throw=True)
+	log = frappe.db.get_value(doctype, name, "fatoora_invoice")
+	if not log:
+		frappe.throw(_("This invoice has no ZATCA record yet."))
+	url = attach_to_invoice(log)
+	if not url:
+		frappe.throw(_("ZATCA has not cleared or reported this invoice yet, so there is no accepted XML to attach."))
+	return url
+
+
+def attach_missing(limit: int = 500) -> int:
+	"""One-off for invoices accepted before XML attachments: attach where none is attached yet."""
+	done = 0
+	rows = frappe.get_all("Fatoora Invoice", filters={"status": ["in", ["Cleared", "Cleared with Warnings", "Reported", "Reported with Warnings"]]},
+		fields=["name", "reference_doctype", "reference_name"], order_by="creation desc", limit=limit)
+	for r in rows:
+		if not r.reference_name:
+			continue
+		has = frappe.db.exists("File", {"attached_to_doctype": r.reference_doctype, "attached_to_name": r.reference_name,
+			"file_name": ["in", [xml_file_name(r.reference_name, True), xml_file_name(r.reference_name, False)]]})
+		if not has and attach_to_invoice(r.name):
+			done += 1
+	return done
+
+
+@frappe.whitelist()
+def run_attach_missing() -> int:
+	frappe.only_for(("System Manager", "Fatoora Manager"))
+	return attach_missing()

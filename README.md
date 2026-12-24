@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.4.11)
+# Neotec Fatoora (v1.5.1)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -159,6 +159,54 @@ invoices.
 
 ## Changelog
 
+- **1.5.1** The automatic tax setup never touches a company that is set up already: it runs only for a Saudi company with
+  no VAT accounts in Fatoora Settings, no sales or purchase tax templates, no tax rules, no ZATCA device and no invoices.
+  Any other company is marked as set up and gets a comment saying what it already has; nothing of it is changed. Sites
+  already working with ZATCA keep advance and retention fields on their invoices; only new sites start simple.
+- **1.5.0** Ready out of the box for simple taxpayers:
+  - Seller entered once: name, Arabic name, VAT (Tax ID) and CR come from the Company, the national address from the
+    company address. Device seller fields are optional overrides for a branch; the device shows what it will send and
+    where each value comes from. Nothing is copied, so a correction on the Company reaches every device. The Company form
+    lists what ZATCA still needs. A Tax ID change under a connected device is refused.
+  - Automatic tax setup once per Saudi company (new company or after migrate): Output VAT 15% and Input VAT 15%
+    accounts (unless mapped already), mapped in Fatoora Settings, and all KSA tax templates with KSA VAT 15% as default.
+    Companies that already invoice before this version are left alone. Fatoora Settings > Set Up New Saudi Companies
+    Automatically turns it off.
+  - Replace a VAT account in Fatoora Settings and our tax templates move to the new account; renames carry over as usual.
+  - Simple invoices: advance (386) and retention fields are hidden unless Use Advance Payment Invoices / Use Retention is
+    on (switched on automatically where a site already uses them) or the invoice already has them.
+  - Defaults: Fatoora print format not forced, credit notes for invoices outside ERPNext allowed.
+- **1.4.17** Connect and Renew dialogs on Fatoora Device: Open Fatoora Portal opens fatoora.zatca.gov.sa in a window
+  beside the form with the steps for the environment, Paste OTP reads it from the clipboard, the OTP box keeps 6 digits
+  (Arabic digits converted), and the dialog shows until when a freshly generated OTP stays valid.
+- **1.4.16** ZATCA changes since 2025 checked against the app:
+  - Duplicate checks (live since Aug 2025): a clearance answered 208 (already cleared) is taken as cleared and the cleared
+    copy ZATCA returns is stored; it was treated as a failure and resent. 409 on reporting stays reported. Both note it.
+  - Other Seller/Buyer ID formats: TIN must be 10 digits starting with 3 (others already checked).
+  - Invoice type flags 8 (Continuous Supply) and 9 (Government B2G supply) on Sales/POS Invoices; customers can be marked
+    Government Entity. A B2G invoice must be standard and carry the Contract Reference (BR-KSA-92). The 9-digit code is
+    sent only when one of these is set; other invoices keep the 7-digit code.
+  - ZATCA Updates watch: daily, reads ZATCA's developer announcements and its e-invoice specifications, laws and
+    regulations, and SDK pages; anything new becomes a Fatoora Update and Fatoora Managers are notified. Changes the
+    app already handles are recorded as handled with the version. Fatoora Settings > Updates.
+- **1.4.15** Print PDF/A-3 dialog on accepted invoices (form menu and ZATCA > Print PDF/A-3): choose the print format,
+  letter head (or none) and language; the PDF carries the accepted e-invoice XML as an embedded file and is attached to
+  the invoice (replacing an earlier one) or downloaded. The embedded XML is now declared as text/xml correctly (it was
+  written as text#2Fxml, which PDF/A validators flag).
+- **1.4.14** The e-invoice XML ZATCA accepted is attached to the invoice as a private file: '<invoice>-zatca-cleared.xml'
+  (the XML ZATCA returned) for standard invoices, '<invoice>-zatca-reported.xml' (the signed XML) for simplified ones.
+  Resending replaces the earlier copy. Invoice > ZATCA > Attach ZATCA XML re-attaches it; Fatoora Settings > Setup >
+  Attach XML To Accepted Invoices does it once for invoices accepted before this version.
+- **1.4.13** ZATCA stamp on submitted Sales, POS and self-billed Purchase Invoices: a round stamp at the top right of
+  the form shows Cleared or Reported (green, with the date ZATCA accepted it), Not yet sent or Not sent (amber) and
+  Rejected (red). Under an amber or red stamp a card gives the reason with a Resend link; an invoice accepted with
+  warnings lists them. Click the stamp for the full ZATCA result. The card can be hidden; on phones the stamp sits
+  above the fields.
+- **1.4.12** Create KSA Tax Templates no longer depends on the site's built scripts: its dialog ships with the Fatoora
+  Settings and Company form scripts, which the site always serves current, so it opens even when the site's assets were
+  not rebuilt after an update. The built scripts carry the app version, and Fatoora Settings shows a red notice when the
+  browser loaded an older copy (invoice buttons depend on it). The VAT account picker in Fatoora Settings lists all ledger
+  accounts under liabilities and assets.
 - **1.4.11** Works alongside a Phase 1 VAT app that only adds a QR (nothing sent to ZATCA): the Arabic company name is
   copied into that app's field when it is empty, so it no longer refuses new Sales Invoices; once ZATCA has an invoice,
   our Phase 2 QR replaces that app's Phase 1 image in its QR field, so its print formats show the valid QR; the health

@@ -12,17 +12,21 @@ from .zatca.constants import CHARGE_REASONS, DISCOUNT_REASONS, PAYMENT_MEANS, VA
 
 
 def seller_from_device(device) -> dict:
+	"""Seller as sent to ZATCA: the device's own values where filled, else the Company and its address."""
+	from .seller import resolve
+
+	p = resolve(device)
 	return {
-		"name": device.get("seller_name_ar") or device.seller_name,
-		"vat": device.vat_number,
-		"crn": device.crn,
-		"crn_scheme": device.crn_scheme or "CRN",
-		"street": device.street,
-		"building_no": device.building_no,
-		"additional_no": device.additional_no,
-		"district": device.district,
-		"city": device.city,
-		"postal_code": device.postal_code,
+		"name": p.get("seller_name_ar") or p.get("seller_name"),
+		"vat": p.get("vat_number"),
+		"crn": p.get("crn"),
+		"crn_scheme": p.get("crn_scheme") or "CRN",
+		"street": p.get("street"),
+		"building_no": p.get("building_no"),
+		"additional_no": p.get("additional_no"),
+		"district": p.get("district"),
+		"city": p.get("city"),
+		"postal_code": p.get("postal_code"),
 		"country": "SA",
 	}
 
@@ -126,7 +130,7 @@ def _vat_inclusive(doc) -> bool:
 
 
 def flags_for(doc) -> dict:
-	return {k: cint(doc.get(f"fatoora_{k}")) for k in ("third_party", "nominal", "export", "summary")}
+	return {k: cint(doc.get(f"fatoora_{k}")) for k in ("third_party", "nominal", "export", "summary", "continuous", "b2g")}
 
 
 def subtype_for(doc) -> str:

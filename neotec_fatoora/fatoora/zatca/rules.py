@@ -32,7 +32,7 @@ ID_FORMATS = {
 	"IQA": (r"2[0-9]{9}", "Iqama must be exactly 10 digits starting with 2"),
 	"CRN": (r"[0-9]{10}", "commercial registration must be exactly 10 digits"),
 	"700": (r"7[0-9]{9}", "700 number must be exactly 10 digits starting with 7"),
-	"TIN": (r"[0-9]{10}", "tax identification number (TIN) must be exactly 10 digits"),
+	"TIN": (r"3[0-9]{9}", "tax identification number (TIN) must be exactly 10 digits starting with 3"),
 }
 
 
@@ -87,11 +87,16 @@ def validate(xml, today: date | None = None) -> list:
 	name = tc.get("name", "") if tc is not None else ""
 	if type_code not in ("388", "381", "383", "386"):
 		err("BR-KSA-05", f"Invoice type code {type_code or '(missing)'} must be 388, 381, 383 or 386")
-	if not re.fullmatch(r"0[12][01]{5}", name):
-		err("BR-KSA-06", f"Transaction code '{name}' must be 01 or 02 followed by five 0/1 flags")
+	if not re.fullmatch(r"0[12][01]{5}([01]{2})?", name):
+		err("BR-KSA-06", f"Transaction code '{name}' must be 01 or 02 followed by five 0/1 flags (or seven with continuous supply and B2G)")
 		return out
 	simplified = name[:2] == "02"
 	third, nominal, export, summary, selfb = (name[i] == "1" for i in range(2, 7))
+	b2g = len(name) == 9 and name[8] == "1"
+	if b2g and simplified:
+		err("NF-B2G", "A B2G (government) supply must be a standard tax invoice")
+	if b2g and not t("cac:ContractDocumentReference/cbc:ID"):
+		err("BR-KSA-92", "A B2G (government) supply needs the contract ID (BT-12)")
 	if simplified and (export or selfb):
 		err("BR-KSA-31", "A simplified invoice cannot be an export or a self-billed invoice")
 	if export and selfb:

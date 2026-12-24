@@ -19,6 +19,12 @@ FINAL_OK = ("Cleared", "Cleared with Warnings", "Reported", "Reported with Warni
 SUBTYPE_LABEL = {"invoice": "Invoice", "credit": "Credit Note", "debit": "Debit Note", "prepayment": "Prepayment Invoice"}
 
 
+
+def _ph1_seller(device) -> dict:
+	from .mapper import seller_from_device
+
+	return seller_from_device(device)
+
 def _skip(doc) -> bool:
 	if doc.doctype == "Purchase Invoice" and not cint(doc.get("fatoora_self_billed")):
 		return True  # only self-billed purchase invoices are e-invoices
@@ -59,7 +65,7 @@ def before_cancel(doc, method=None):
 def _phase1(doc, device):
 	ts = f"{doc.posting_date}T{frappe.utils.get_time(doc.posting_time).strftime('%H:%M:%S')}"
 	qr = qrmod.phase1_qr(
-		device.get("seller_name_ar") or device.seller_name, device.vat_number, ts, f"{abs(flt(doc.grand_total)):.2f}", f"{abs(flt(doc.total_taxes_and_charges)):.2f}"
+		_ph1_seller(device)["name"], _ph1_seller(device)["vat"], ts, f"{abs(flt(doc.grand_total)):.2f}", f"{abs(flt(doc.total_taxes_and_charges)):.2f}"
 	)
 	fi = _new_log(doc, device, status="Phase 1")
 	fi.qr_code = qr
@@ -303,6 +309,7 @@ def _send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 		if cint(raise_on_fail):
 			frappe.log_error(title=_("ZATCA send failed"), message=frappe.get_traceback())
 
+	duplicate = status == "Duplicate" or code == 208
 	if status == "Duplicate":
 		status = "Reported" if mode == "reporting" else "Cleared"
 	if status in ("Auth Error",):
@@ -330,6 +337,9 @@ def _send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 		now_datetime(), minutes=retry_delay_minutes(vals["attempts"]))
 	err_text = (data or {}).get("error") if isinstance(data, dict) else None
 	vals["sync_note"] = result_note(vals["status"], cint(code), msgs, err_text, vals["next_attempt"])[:1000]
+	if duplicate:
+		vals["sync_note"] = (_("ZATCA already had this invoice (duplicate check, response {0}); its earlier acceptance stands.").format(cint(code))
+			+ (" " + _("ZATCA did not send the cleared copy again; the signed XML is kept.") if mode == "clearance" and not (data or {}).get("clearedInvoice") else ""))[:1000]
 	qr = None
 	if mode == "clearance" and (data or {}).get("clearedInvoice"):
 		vals["cleared_xml"] = base64.b64decode(data["clearedInvoice"]).decode("utf-8", "ignore")
@@ -350,6 +360,10 @@ def _send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 		from .coexist import safe_put_qr
 
 		safe_put_qr(fi.reference_doctype, fi.reference_name, qr)
+	if vals["status"] in FINAL_OK:
+		from .xml_store import attach_to_invoice
+
+		attach_to_invoice(fi.name)
 	if vals["status"] in ("Cleared", "Cleared with Warnings") and cint(frappe.db.get_value("Fatoora Device", fi.device, "attach_pdf_a3")):
 		frappe.enqueue(
 			"neotec_fatoora.fatoora.pdf.attach", queue="short", doctype=fi.reference_doctype, name=fi.reference_name,

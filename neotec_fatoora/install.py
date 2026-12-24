@@ -41,6 +41,12 @@ def after_migrate():
 	ensure_print_default()
 	ensure_customer_rules()
 	try:
+		from neotec_fatoora.fatoora.autosetup import run_all
+
+		run_all()
+	except Exception:
+		frappe.log_error(title="Neotec Fatoora: automatic tax setup not run")
+	try:
 		from neotec_fatoora.fatoora.coexist import copy_arabic_name, phase1_app_installed
 
 		if phase1_app_installed():
@@ -133,7 +139,11 @@ def _invoice_fields():
 			"description": "Supply without consideration (gifts, samples, own use)"},
 		{"fieldname": "fatoora_summary", "fieldtype": "Check", "label": "Summary Invoice", "insert_after": "fatoora_nominal",
 			"description": "One invoice for several supplies in a period; needs supply date and end date"},
-		{"fieldname": "fatoora_flags_cb", "fieldtype": "Column Break", "insert_after": "fatoora_summary"},
+		{"fieldname": "fatoora_continuous", "fieldtype": "Check", "label": "Continuous Supply", "insert_after": "fatoora_summary",
+			"description": "A supply billed over time (subscription, utility, lease); sets ZATCA flag 8"},
+		{"fieldname": "fatoora_b2g", "fieldtype": "Check", "label": "Government (B2G) Supply", "insert_after": "fatoora_continuous",
+			"description": "Sale to a government entity; sets ZATCA flag 9 and needs the Contract Reference. Ticked for customers marked as government."},
+		{"fieldname": "fatoora_flags_cb", "fieldtype": "Column Break", "insert_after": "fatoora_b2g"},
 		{"fieldname": "fatoora_is_prepayment", "fieldtype": "Check", "label": "Advance Payment Invoice (386)", "insert_after": "fatoora_flags_cb", "no_copy": 1,
 			"description": "Tax invoice for an advance received; deduct it later on the final invoice"},
 		{"fieldname": "fatoora_pmm", "fieldtype": "Check", "label": "Profit Margin Scheme (not sent to ZATCA)", "insert_after": "fatoora_is_prepayment", "no_copy": 1},
@@ -247,12 +257,14 @@ def ensure_fatoora_fields():
 			{"fieldname": "fatoora_buyer_type", "fieldtype": "Select", "label": "ZATCA Customer Type", "insert_after": "tax_id", "reqd": 1,
 				"options": "\n" + "\n".join(BUYER_TYPES),
 				"description": "Required for ZATCA. Decides which IDs are required and whether invoices are standard (B2B) or simplified (B2C). Left empty by an import or the till, it is set from the customer type, VAT number and address."},
+			{"fieldname": "fatoora_government", "fieldtype": "Check", "label": "Government Entity (B2G)", "insert_after": "fatoora_buyer_type",
+				"description": "Invoices to this customer are marked as government (B2G) supplies and need a Contract Reference."},
 			{"fieldname": "fatoora_id_scheme", "fieldtype": "Select", "label": "ZATCA Buyer ID Type", "options": "\nCRN\n700\nMOM\nMLS\nSAG\nTIN\nNAT\nIQA\nPAS\nGCC\nOTH",
-				"insert_after": "fatoora_buyer_type", "mandatory_depends_on": "eval:doc.fatoora_buyer_type=='Business Not VAT Registered'",
+				"insert_after": "fatoora_government", "mandatory_depends_on": "eval:doc.fatoora_buyer_type=='Business Not VAT Registered'",
 				"description": "CRN = commercial registration (10 digits). Required for ZATCA when the business is not VAT registered."},
 			{"fieldname": "fatoora_id_number", "fieldtype": "Data", "label": "ZATCA Buyer ID Number", "insert_after": "fatoora_id_scheme",
 				"mandatory_depends_on": "eval:doc.fatoora_buyer_type=='Business Not VAT Registered' || !!doc.fatoora_id_scheme",
-				"description": "Exact format: CRN 10 digits, 700 number 10 digits starting with 7, national ID 10 digits starting with 1, Iqama 10 digits starting with 2."},
+				"description": "Exact format: CRN 10 digits, TIN 10 digits starting with 3, 700 number 10 digits starting with 7, national ID 10 digits starting with 1, Iqama 10 digits starting with 2."},
 		],
 	}
 	if frappe.db.exists("DocType", "POS Invoice"):
@@ -263,6 +275,8 @@ def ensure_fatoora_fields():
 		{"fieldname": "company_name_ar", "fieldtype": "Data", "label": "Company Name (Arabic)", "insert_after": "company_name", "translatable": 0},
 		{"fieldname": "cr_number", "fieldtype": "Data", "label": "Commercial Registration No.", "insert_after": "tax_id"},
 		{"fieldname": "cr_expiry", "fieldtype": "Date", "label": "CR Expiry Date", "insert_after": "cr_number"},
+		{"fieldname": "fatoora_auto_setup_done", "fieldtype": "Check", "label": "ZATCA Tax Setup Done", "insert_after": "cr_expiry",
+			"read_only": 1, "hidden": 1, "no_copy": 1},
 	]
 	if frappe.db.exists("DocType", "UOM"):
 		fields["UOM"] = [

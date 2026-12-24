@@ -913,3 +913,153 @@ Our templates that already exist are kept; only empty ZATCA fields are filled. T
 {0}: Account Type set to Tax (was '{1}'), as ERPNext needs for item tax templates.	{0}: ضُبط نوع الحساب على ضريبة (كان '{1}')، كما يتطلب ERPNext لقوالب ضريبة الأصناف.
 Arabic company names filled: {0}. Invoices now showing the ZATCA QR: {1}.	أسماء الشركات بالعربية المعبأة: {0}. الفواتير التي تعرض الآن رمز QR الخاص بزاتكا: {1}.
 Fix QR Shown By Other VAT App	تصحيح رمز QR الذي يعرضه تطبيق الضريبة الآخر
+This page loaded old Neotec Fatoora scripts ({0}) while the app is {1}. Invoice buttons may not work. Rebuild the site's assets (bench build --app neotec_fatoora, then clear cache) and reload with Ctrl+Shift+R.	حمّلت هذه الصفحة نصوصاً برمجية قديمة من Neotec Fatoora ({0}) بينما إصدار التطبيق {1}. قد لا تعمل أزرار الفواتير. أعد بناء ملفات الموقع (bench build --app neotec_fatoora ثم امسح الذاكرة المؤقتة) وأعد التحميل بـ Ctrl+Shift+R.
+none	لا شيء
+Hide	إخفاء
+Not sent	لم تُرسل
+Not yet sent	لم تُرسل بعد
+Phase 1 QR	رمز QR المرحلة الأولى
+Resend	إعادة الإرسال
+This invoice was not sent to ZATCA.	لم تُرسل هذه الفاتورة إلى زاتكا.
+Why ZATCA rejected it	سبب رفض زاتكا لها
+Why it is not sent yet	سبب عدم إرسالها بعد
+Why it is not with ZATCA	سبب عدم وصولها إلى زاتكا
+Why it was not sent	سبب عدم إرسالها
+ZATCA status: {0}. Click for details.	حالة زاتكا: {0}. انقر للتفاصيل.
+Attach XML To Accepted Invoices	إرفاق XML بالفواتير المقبولة
+Attach ZATCA XML	إرفاق XML زاتكا
+Attaching ZATCA XML	جارٍ إرفاق XML زاتكا
+This invoice has no ZATCA record yet.	لا يوجد سجل زاتكا لهذه الفاتورة بعد.
+ZATCA XML attached	تم إرفاق XML زاتكا
+ZATCA XML attached to {0} invoice(s).	تم إرفاق XML زاتكا بـ {0} فاتورة.
+ZATCA has not cleared or reported this invoice yet, so there is no accepted XML to attach.	لم تعتمد زاتكا هذه الفاتورة أو تُبلَّغ بها بعد، لذا لا يوجد XML مقبول لإرفاقه.
+Attach to this invoice	إرفاق بهذه الفاتورة
+Generate PDF/A-3	إنشاء PDF/A-3
+Generating PDF/A-3	جارٍ إنشاء PDF/A-3
+Language	اللغة
+Letter Head	الترويسة
+Print Format	تنسيق الطباعة
+Print Format {0} not found	تنسيق الطباعة {0} غير موجود
+Print PDF/A-3	طباعة PDF/A-3
+Print PDF/A-3 (ZATCA)	طباعة PDF/A-3 (زاتكا)
+Replaces an earlier PDF/A-3 attachment of this invoice	يستبدل مرفق PDF/A-3 السابق لهذه الفاتورة
+The PDF carries the e-invoice XML ZATCA accepted (cleared XML for standard invoices, signed XML for simplified ones) as an embedded file, as PDF/A-3.	يحمل ملف PDF ملف XML للفاتورة الإلكترونية الذي قبلته زاتكا (XML المعتمد للفواتير الضريبية، وXML الموقّع للفواتير المبسطة) كملف مضمّن بصيغة PDF/A-3.
+This download has expired. Generate the PDF/A-3 again.	انتهت صلاحية هذا التنزيل. أنشئ ملف PDF/A-3 مرة أخرى.
+Without Letter Head	بدون ترويسة
+A document was added or renamed on the ZATCA page.	أُضيف مستند أو أُعيدت تسميته في صفحة زاتكا.
+A government (B2G) supply must be a standard (B2B) invoice	يجب أن يكون التوريد الحكومي (B2G) فاتورة ضريبية (B2B)
+A government (B2G) supply needs the Contract Reference (ZATCA rule BR-KSA-92)	يتطلب التوريد الحكومي (B2G) مرجع العقد (قاعدة زاتكا BR-KSA-92)
+Check ZATCA For Updates Now	التحقق من تحديثات زاتكا الآن
+Continuous Supply	توريد مستمر
+Continuous supply	توريد مستمر
+Could not reach: {0}	تعذر الوصول إلى: {0}
+E-Invoice Specifications	مواصفات الفاتورة الإلكترونية
+E-Invoicing Laws and Regulations	أنظمة ولوائح الفوترة الإلكترونية
+Existed when the updates watch started.	كان موجوداً عند بدء مراقبة التحديثات.
+Fatoora Update	تحديث فاتورة
+Fingerprint	البصمة
+Found On	تاريخ الاكتشاف
+Government (B2G)	حكومي (B2G)
+Government (B2G) Supply	توريد حكومي (B2G)
+Government Entity (B2G)	جهة حكومية (B2G)
+Handled In App Version	عولج في إصدار التطبيق
+Handled by the App	يعالجه التطبيق
+Link	الرابط
+Needs Change	يحتاج إلى تغيير
+New	جديد
+New document: {0}	مستند جديد: {0}
+New on ZATCA's e-invoicing pages:	الجديد في صفحات الفوترة الإلكترونية لدى زاتكا:
+Notes	ملاحظات
+Nothing new from ZATCA ({0} source(s) read).	لا جديد من زاتكا (تمت قراءة {0} مصدر).
+Published	تاريخ النشر
+Reading ZATCA's e-invoicing pages	جارٍ قراءة صفحات الفوترة الإلكترونية لدى زاتكا
+Review Note	ملاحظة المراجعة
+Review them in Fatoora Update and mark each as handled, no change needed, or needs change.	راجعها في تحديثات فاتورة وحدد لكل منها: معالج، أو لا يحتاج إلى تغيير، أو يحتاج إلى تغيير.
+Reviewed - No Change Needed	تمت المراجعة - لا يلزم تغيير
+Source	المصدر
+The page's 'Last Update' date changed. Open it to see what is new.	تغير تاريخ "آخر تحديث" للصفحة. افتحها لمعرفة الجديد.
+Title	العنوان
+Updates	التحديثات
+Updates watch started: {0} source(s) read. You will be told when ZATCA publishes something new.	بدأت مراقبة التحديثات: تمت قراءة {0} مصدر. سيتم إشعارك عندما تنشر زاتكا شيئاً جديداً.
+What Changed	ما الذي تغير
+ZATCA Developer Announcements	إعلانات مجتمع مطوري زاتكا
+ZATCA SDK	أدوات زاتكا SDK
+ZATCA Updates	تحديثات زاتكا
+ZATCA already had this invoice (duplicate check, response {0}); its earlier acceptance stands.	هذه الفاتورة موجودة لدى زاتكا مسبقاً (فحص التكرار، الاستجابة {0})؛ يبقى قبولها السابق سارياً.
+ZATCA did not send the cleared copy again; the signed XML is kept.	لم ترسل زاتكا النسخة المعتمدة مرة أخرى؛ تم الاحتفاظ بملف XML الموقّع.
+ZATCA published {0} e-invoicing update(s)	نشرت زاتكا {0} تحديث للفوترة الإلكترونية
+{0} ZATCA update(s) to review: Updates > ZATCA Updates.	{0} تحديث من زاتكا بحاجة للمراجعة: التحديثات > تحديثات زاتكا.
+{0} new ZATCA update(s). Review them in ZATCA Updates.	{0} تحديث جديد من زاتكا. راجعها في تحديثات زاتكا.
+{0} page updated: {1}	تم تحديث صفحة {0}: {1}
+<b>Production:</b> every invoice sent from now on is a real tax invoice.	<b>الإنتاج:</b> كل فاتورة تُرسل من الآن فاتورة ضريبية حقيقية.
+An OTP you generate now stays valid until about {0}. Paste it here and click the button below.	رمز التحقق الذي تنشئه الآن يبقى صالحاً حتى الساعة {0} تقريباً. الصقه هنا ثم انقر الزر أدناه.
+Open Fatoora Portal	فتح بوابة فاتورة
+Paste OTP	لصق رمز التحقق
+Sign in with your ZATCA (ERAD) account (stay on the main portal, not the simulation one), click <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it.	سجّل الدخول بحساب زاتكا (إيراد) (ابقَ في البوابة الرئيسية وليس بوابة المحاكاة)، ثم انقر <b>ربط وحدة/جهاز حل جديد</b>، وأنشئ رمز تحقق واحداً وانسخه.
+Sign in with your ZATCA (ERAD) account, choose <b>Renew Existing Cryptographic Stamp Identifier</b>, generate an OTP and copy it.	سجّل الدخول بحساب زاتكا (إيراد)، واختر <b>تجديد معرّف الختم التشفيري الحالي</b>، وأنشئ رمز تحقق وانسخه.
+Sign in with your ZATCA (ERAD) account, click <b>Fatoora Simulation Portal</b> at the top, then <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it.	سجّل الدخول بحساب زاتكا (إيراد)، وانقر <b>بوابة فاتورة للمحاكاة</b> في الأعلى، ثم <b>ربط وحدة/جهاز حل جديد</b>، وأنشئ رمز تحقق واحداً وانسخه.
+Simulation: invoices sent have no tax effect.	المحاكاة: الفواتير المرسلة ليس لها أثر ضريبي.
+The OTP is 6 digits. Copy it from the Fatoora portal.	رمز التحقق مكوّن من 6 أرقام. انسخه من بوابة فاتورة.
+The browser did not allow reading the clipboard. Paste with Ctrl+V into the OTP box.	لم يسمح المتصفح بقراءة الحافظة. الصق باستخدام Ctrl+V في خانة رمز التحقق.
+The clipboard has no 6-digit OTP. Copy it from the portal first.	لا تحتوي الحافظة على رمز تحقق من 6 أرقام. انسخه من البوابة أولاً.
+The invoice counter and chain continue unchanged.	يستمر عداد الفواتير وسلسلتها دون تغيير.
+Add Company Address	إضافة عنوان الشركة
+Add or open the company address	إضافة عنوان الشركة أو فتحه
+Creates Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company, once. Rename or replace the accounts freely.	ينشئ حسابي ضريبة المخرجات 15% وضريبة المدخلات 15% وقوالب الضريبة السعودية لكل شركة سعودية مرة واحدة. يمكنك إعادة تسمية الحسابات أو استبدالها بحرية.
+Devices {0} are connected to ZATCA with this company's VAT number. Changing the Tax ID needs a new device; create it before changing the Tax ID.	الأجهزة {0} مربوطة بزاتكا بالرقم الضريبي لهذه الشركة. تغيير الرقم الضريبي يتطلب جهازاً جديداً؛ أنشئه قبل تغيير الرقم الضريبي.
+Fill a field below only when this device's branch is registered with different details.	املأ حقلاً أدناه فقط إذا كان فرع هذا الجهاز مسجلاً ببيانات مختلفة.
+Fill the address only for a branch registered at another address; empty uses the Company's address	املأ العنوان فقط لفرع مسجل بعنوان آخر؛ إذا تُرك فارغاً يُستخدم عنوان الشركة
+Fill these on the Company or its address before connecting to ZATCA.	املأ هذه البيانات في الشركة أو عنوانها قبل الربط بزاتكا.
+Leave empty to use the Company name	اتركه فارغاً لاستخدام اسم الشركة
+Leave empty to use the Company's CR number	اتركه فارغاً لاستخدام رقم السجل التجاري للشركة
+Leave empty to use the Company's Tax ID	اتركه فارغاً لاستخدام الرقم الضريبي للشركة
+Needed before connecting to ZATCA.	مطلوب قبل الربط بزاتكا.
+Open Company	فتح الشركة
+Open Company Address	فتح عنوان الشركة
+Seller (from the Company unless filled here)	البائع (من الشركة ما لم يُملأ هنا)
+Seller Details Used	بيانات البائع المستخدمة
+Seller details missing for ZATCA: {0}	بيانات البائع الناقصة لزاتكا: {0}
+Set Up New Saudi Companies Automatically	إعداد الشركات السعودية الجديدة تلقائياً
+Shows the advance (386) option and the advances-deducted table on invoices. Off keeps invoices simple.	يُظهر خيار الدفعة المقدمة (386) وجدول الدفعات المخصومة في الفواتير. إيقافه يُبقي الفواتير بسيطة.
+Shows the retention section on invoices (construction and contracting). Off keeps invoices simple.	يُظهر قسم المحتجزات في الفواتير (للبناء والمقاولات). إيقافه يُبقي الفواتير بسيطة.
+Use Advance Payment Invoices	استخدام فواتير الدفعات المقدمة
+Use Retention	استخدام المحتجزات
+VAT number (from {0}) must be exactly 15 digits (0-9), starting and ending with 3. It has {1} characters.	الرقم الضريبي (من {0}) يجب أن يكون 15 رقماً بالضبط (0-9) يبدأ وينتهي بالرقم 3. عدد خاناته {1}.
+ZATCA Tax Setup Done	تم إعداد ضريبة زاتكا
+ZATCA needs	تحتاج زاتكا
+ZATCA tax templates updated	تم تحديث قوالب ضريبة زاتكا
+missing	ناقص
+the Company	الشركة
+this device	هذا الجهاز
+{0} (from {1}) must be exactly {2} digits (0-9). It has {3} characters.	{0} (من {1}) يجب أن يكون {2} أرقام بالضبط (0-9). عدد خاناته {3}.
+{0}: {1} replaced by {2} in {3} tax template row(s)	{0}: استُبدل {1} بـ {2} في {3} صف من قوالب الضريبة
+Seller legal name	الاسم القانوني للبائع
+Seller legal name (Arabic)	الاسم القانوني للبائع (بالعربية)
+VAT number	الرقم الضريبي
+CR number	رقم السجل التجاري
+Street	الشارع
+Building no	رقم المبنى
+Additional no	الرقم الإضافي
+District	الحي
+City	المدينة
+Postal code	الرمز البريدي
+Company > Company Name	الشركة > اسم الشركة
+Company > Company Name (Arabic)	الشركة > اسم الشركة (بالعربية)
+Company > Tax ID	الشركة > الرقم الضريبي
+Company > CR Number	الشركة > رقم السجل التجاري
+Company address > Address Line 1	عنوان الشركة > سطر العنوان 1
+Company address > Building No (ZATCA)	عنوان الشركة > رقم المبنى (زاتكا)
+Company address > Additional No (ZATCA)	عنوان الشركة > الرقم الإضافي (زاتكا)
+Company address > District (ZATCA)	عنوان الشركة > الحي (زاتكا)
+Company address > City	عنوان الشركة > المدينة
+Company address > Postal Code	عنوان الشركة > الرمز البريدي
+ZATCA automatic tax setup skipped: this company already has {0}. Nothing was changed.	تم تخطي إعداد ضريبة زاتكا التلقائي: لدى هذه الشركة {0} مسبقاً. لم يتم تغيير أي شيء.
+VAT accounts listed in Fatoora Settings	حسابات ضريبة مدرجة في إعدادات فاتورة
+sales tax templates	قوالب ضريبة المبيعات
+purchase tax templates	قوالب ضريبة المشتريات
+tax rules	قواعد ضريبية
+ZATCA devices	أجهزة زاتكا
+sales invoices	فواتير مبيعات
+POS invoices	فواتير نقاط البيع
+purchase invoices	فواتير مشتريات
+ZATCA invoices	فواتير زاتكا

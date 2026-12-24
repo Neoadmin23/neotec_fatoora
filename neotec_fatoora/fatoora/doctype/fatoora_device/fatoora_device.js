@@ -1,3 +1,77 @@
+// OTP helpers for the connect and renew dialogs: open the Fatoora portal beside the form, paste the OTP,
+// keep it to 6 digits and show how long it stays valid.
+const NF_PORTAL = "https://fatoora.zatca.gov.sa/";
+function nf_otp_tools(env, renew) {
+	if (env === "Sandbox") return [];
+	const steps = renew
+		? __("Sign in with your ZATCA (ERAD) account, choose <b>Renew Existing Cryptographic Stamp Identifier</b>, generate an OTP and copy it.")
+		: env === "Simulation"
+		? __("Sign in with your ZATCA (ERAD) account, click <b>Fatoora Simulation Portal</b> at the top, then <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it.")
+		: __("Sign in with your ZATCA (ERAD) account (stay on the main portal, not the simulation one), click <b>Onboard New Solution Unit/Device</b>, generate one OTP and copy it.");
+	return [{ fieldname: "otp_tools", fieldtype: "HTML", options: `
+		<div class="nf-otp" style="margin:4px 0 10px">
+			<div class="small text-muted" style="margin-bottom:8px">${steps}</div>
+			<button class="btn btn-sm btn-default nf-open-portal">${__("Open Fatoora Portal")} ↗</button>
+			<button class="btn btn-sm btn-default nf-paste" style="margin-left:6px">${__("Paste OTP")}</button>
+			<div class="small nf-otp-timer" style="margin-top:8px;color:var(--orange-600)"></div>
+		</div>` }];
+}
+function nf_wire_otp(d) {
+	const w = d.fields_dict.otp_tools && d.fields_dict.otp_tools.$wrapper;
+	const clean = (v) => (v || "").replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "").slice(0, 6);
+	d.fields_dict.otp.$input.on("input", () => {
+		const v = clean(d.get_value("otp"));
+		if (v !== d.get_value("otp")) d.set_value("otp", v);
+	});
+	if (!w) return;
+	w.find(".nf-open-portal").on("click", () => {
+		window.open(NF_PORTAL, "nf_fatoora_portal", `width=${Math.min(1200, screen.availWidth - 80)},height=${screen.availHeight - 120},left=40,top=40`);
+		const until = moment().add(1, "hour").format("HH:mm");
+		w.find(".nf-otp-timer").text(__("An OTP you generate now stays valid until about {0}. Paste it here and click the button below.", [until]));
+	});
+	w.find(".nf-paste").on("click", async () => {
+		try {
+			const raw = (await navigator.clipboard.readText()).replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "");
+			const t = raw.length === 6 ? raw : "";
+			if (t) d.set_value("otp", t);
+			else frappe.show_alert({ message: __("The clipboard has no 6-digit OTP. Copy it from the portal first."), indicator: "orange" });
+		} catch (e) {
+			frappe.show_alert({ message: __("The browser did not allow reading the clipboard. Paste with Ctrl+V into the OTP box."), indicator: "orange" });
+		}
+	});
+}
+function nf_otp_ok(v) {
+	if (!/^[0-9]{6}$/.test(v.otp || "")) {
+		frappe.msgprint(__("The OTP is 6 digits. Copy it from the Fatoora portal."));
+		return false;
+	}
+	return true;
+}
+
+// Seller details actually sent to ZATCA, and where each comes from (nothing is copied from the Company).
+function nf_seller_summary(frm) {
+	const f = frm.fields_dict.seller_source;
+	if (!f) return;
+	if (!frm.doc.company) return f.$wrapper.html("");
+	frappe.call({ method: "neotec_fatoora.fatoora.seller.preview", args: { device: frm.is_new() ? null : frm.doc.name, company: frm.doc.company } }).then((r) => {
+		const m = r.message || {}, esc = frappe.utils.escape_html;
+		const rows = (m.rows || []).map((x) => `<tr><td class="text-muted" style="width:38%">${esc(x.label)}</td>
+			<td>${x.value ? esc(x.value) : `<span style="color:var(--red-600)">${__("missing")}</span>`}</td>
+			<td class="small text-muted">${x.source === "device" ? __("this device") : esc(x.where)}</td></tr>`).join("");
+		const links = `<a href="/app/company/${encodeURIComponent(frm.doc.company)}">${__("Open Company")}</a>` +
+			(m.address ? ` · <a href="/app/address/${encodeURIComponent(m.address)}">${__("Open Company Address")}</a>`
+				: ` · <a class="nf-new-addr">${__("Add Company Address")}</a>`);
+		const gap = (m.missing || []).length
+			? `<div class="small" style="color:var(--red-600);margin-bottom:6px">${__("Fill these on the Company or its address before connecting to ZATCA.")}</div>` : "";
+		f.$wrapper.html(`<div style="margin-bottom:10px">${gap}<table class="table table-sm" style="margin-bottom:4px">${rows}</table>
+			<div class="small">${links}</div><div class="small text-muted" style="margin-top:4px">${__("Fill a field below only when this device's branch is registered with different details.")}</div></div>`);
+		f.$wrapper.find(".nf-new-addr").on("click", () => {
+			frappe.dynamic_link = { doc: { name: frm.doc.company }, fieldname: "name", doctype: "Company" };
+			frappe.new_doc("Address", { is_your_company_address: 1, address_title: frm.doc.company, country: "Saudi Arabia" });
+		});
+	});
+}
+
 frappe.ui.form.on("Fatoora Device", {
 	setup(frm) {
 		frappe.realtime.on("fatoora_onboarding", (d) => {
@@ -17,17 +91,12 @@ frappe.ui.form.on("Fatoora Device", {
 	},
 
 	company(frm) {
-		if (!frm.doc.company || !frm.is_new()) return;
-		frappe.call({
-			method: "neotec_fatoora.fatoora.doctype.fatoora_device.fatoora_device.prefill_from_company",
-			args: { company: frm.doc.company },
-		}).then((r) => {
-			Object.entries(r.message || {}).forEach(([k, v]) => v && !frm.doc[k] && frm.set_value(k, v));
-			if (!frm.doc.device_name) frm.set_value("device_name", `${frm.doc.company} - Main`);
-		});
+		if (frm.doc.company && frm.is_new() && !frm.doc.device_name) frm.set_value("device_name", `${frm.doc.company} - Main`);
+		nf_seller_summary(frm);
 	},
 
 	refresh(frm) {
+		nf_seller_summary(frm);
 		const colors = { Active: "green", Failed: "red", "Not Onboarded": "orange" };
 		frm.page.set_indicator(__(frm.doc.status), colors[frm.doc.status] || "blue");
 		if (frm.is_new() || !frm.doc.phase.startsWith("Phase 2")) return;
@@ -58,17 +127,20 @@ frappe.ui.form.on("Fatoora Device", {
 				const d = new frappe.ui.Dialog({
 					title: __("Renew ZATCA certificate"),
 					fields: [
-						{ fieldtype: "HTML", options: `<p class="text-muted">${__("On fatoora.zatca.gov.sa choose Renew Existing Solution Unit, generate an OTP and paste it here. The invoice counter and chain continue unchanged.")}</p>` },
+						{ fieldtype: "HTML", options: `<p class="text-muted">${__("The invoice counter and chain continue unchanged.")}</p>` },
+						...nf_otp_tools(frm.doc.environment, true),
 						{ fieldname: "otp", fieldtype: "Data", label: "OTP", reqd: 1, default: frm.doc.environment === "Sandbox" ? "123345" : "" },
 					],
 					primary_action_label: __("Renew"),
 					primary_action(v) {
+						if (!nf_otp_ok(v)) return;
 						d.hide();
 						frappe.call({ method: "neotec_fatoora.fatoora.onboarding.start_renewal", args: { device: frm.doc.name, otp: v.otp } })
 							.then(() => frappe.show_progress(__("Renewing certificate"), 5, 100, __("Queued")));
 					},
 				});
 				d.show();
+				nf_wire_otp(d);
 			}, __("ZATCA"));
 		}
 
@@ -83,13 +155,15 @@ frappe.ui.form.on("Fatoora Device", {
 						options: `<p class="text-muted">${sandbox
 							? __("Sandbox (ZATCA Developer Portal) uses the fixed OTP 123345. No real taxpayer data is needed.")
 							: frm.doc.environment === "Simulation"
-							? __("Log in to <b>fatoora.zatca.gov.sa</b>, click <b>Fatoora Simulation Portal</b>, then Onboard New Solution Unit/Device, generate an OTP (valid 1 hour) and paste it here. Invoices sent in Simulation have no tax effect.")
-							: __("<b>Production:</b> log in to <b>fatoora.zatca.gov.sa</b> (not the simulation portal), Onboard New Solution Unit/Device, generate an OTP (valid 1 hour) and paste it here. Every invoice sent from now on is a real tax invoice.")}</p>`,
+							? __("Simulation: invoices sent have no tax effect.")
+							: __("<b>Production:</b> every invoice sent from now on is a real tax invoice.")}</p>`,
 					},
+					...nf_otp_tools(frm.doc.environment, false),
 					{ fieldname: "otp", fieldtype: "Data", label: "OTP", reqd: 1, default: sandbox ? "123345" : "" },
 				],
 				primary_action_label: __("Connect"),
 				primary_action(v) {
+					if (!nf_otp_ok(v)) return;
 					d.hide();
 					frappe.call({
 						method: "neotec_fatoora.fatoora.onboarding.start",
@@ -98,6 +172,7 @@ frappe.ui.form.on("Fatoora Device", {
 				},
 			});
 			d.show();
+			nf_wire_otp(d);
 		}).addClass("btn-primary");
 	},
 });
