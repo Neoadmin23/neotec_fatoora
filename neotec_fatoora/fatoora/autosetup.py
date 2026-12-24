@@ -18,24 +18,24 @@ DONE_FIELD = "fatoora_auto_setup_done"
 
 
 def _enabled() -> bool:
+	"""On unless switched off; a site that never saved Fatoora Settings has no stored value yet (default on)."""
 	try:
-		return bool(cint(frappe.db.get_single_value("Fatoora Settings", "auto_setup") if frappe.get_meta("Fatoora Settings").has_field("auto_setup") else 1))
+		if not frappe.get_meta("Fatoora Settings").has_field("auto_setup"):
+			return True
+		v = frappe.db.get_single_value("Fatoora Settings", "auto_setup")
+		return True if v in (None, "") else bool(cint(v))
 	except Exception:
-		return False
+		return True
 
 
-# Anything here means the company was set up by someone already: the automatic setup leaves it alone.
-# (Item Tax Templates alone do not count: another VAT app creates them for every new company.)
+# Tax settings already defined for the company: the automatic setup leaves it alone. Invoices or a ZATCA
+# device alone do not count (a company can invoice for years without tax templates), and neither do Item Tax
+# Templates alone (another VAT app creates them for every new company).
 EXISTING_SETUP = (
 	("Fatoora VAT Account", {"parent": "Fatoora Settings"}, "VAT accounts listed in Fatoora Settings"),
 	("Sales Taxes and Charges Template", {}, "sales tax templates"),
 	("Purchase Taxes and Charges Template", {}, "purchase tax templates"),
 	("Tax Rule", {}, "tax rules"),
-	("Fatoora Device", {}, "ZATCA devices"),
-	("Sales Invoice", {}, "sales invoices"),
-	("POS Invoice", {}, "POS invoices"),
-	("Purchase Invoice", {}, "purchase invoices"),
-	("Fatoora Invoice", {}, "ZATCA invoices"),
 )
 
 
@@ -49,11 +49,11 @@ def existing_setup(company: str) -> str | None:
 	return None
 
 
-def needs_setup(company: str) -> bool:
+def needs_setup(company: str, force: bool = False) -> bool:
 	if not frappe.get_meta("Company").has_field(DONE_FIELD):
 		return False
 	c = frappe.db.get_value("Company", company, ["country", DONE_FIELD], as_dict=True)
-	if not c or c.country != "Saudi Arabia" or cint(c.get(DONE_FIELD)) or not _enabled():
+	if not c or c.country != "Saudi Arabia" or cint(c.get(DONE_FIELD)) or not (force or _enabled()):
 		return False
 	found = existing_setup(company)
 	if found:
@@ -65,9 +65,9 @@ def needs_setup(company: str) -> bool:
 	return True
 
 
-def run(company: str) -> dict | None:
+def run(company: str, force: bool = False) -> dict | None:
 	"""Set the company up; marked done once the accounts and the sales templates exist."""
-	if not needs_setup(company):
+	if not needs_setup(company, force):
 		return None
 	from .tax_templates import run_setup
 
@@ -84,9 +84,9 @@ def run(company: str) -> dict | None:
 	return rep
 
 
-def run_safe(company: str):
+def run_safe(company: str, force: bool = False):
 	try:
-		run(company)
+		run(company, force)
 		frappe.db.commit()
 	except Exception:
 		frappe.db.rollback()
@@ -104,6 +104,53 @@ def run_all():
 	for company in frappe.get_all("Company", filters={"country": "Saudi Arabia"}, pluck="name"):
 		if needs_setup(company):
 			run_safe(company)
+
+
+def repair_skipped():
+	"""v1.5.2: companies the earlier, broader rule skipped (for invoices or a device) but that have no tax
+	settings at all are set up on this migrate."""
+	if not frappe.get_meta("Company").has_field(DONE_FIELD):
+		return
+	for company in frappe.get_all("Company", filters={"country": "Saudi Arabia", DONE_FIELD: 1}, pluck="name"):
+		if not existing_setup(company):
+			frappe.db.set_value("Company", company, DONE_FIELD, 0, update_modified=False)
+
+
+def status() -> list:
+	"""Per Saudi company: what the automatic setup did, for Fatoora Settings."""
+	out = []
+	for c in frappe.get_all("Company", fields=["name", "country", DONE_FIELD], order_by="name"):
+		accounts = frappe.get_all("Fatoora VAT Account", filters={"parent": "Fatoora Settings", "company": c.name}, pluck="account")
+		templates = frappe.db.count("Sales Taxes and Charges Template", {"company": c.name})
+		if c.country != "Saudi Arabia":
+			state, note = "not-saudi", _("Not a Saudi company")
+		elif accounts and templates:
+			state, note = "ready", _("VAT accounts {0}; {1} sales tax template(s)").format(", ".join(accounts), templates)
+		elif existing_setup(c.name):
+			state, note = "own", _("Has its own tax settings ({0}); left as it is").format(_(existing_setup(c.name)))
+		else:
+			state, note = "pending", _("Not set up yet")
+		failed = frappe.db.get_value("Error Log", {"method": ["like", f"%ZATCA automatic tax setup%{c.name}%"]}, "name", order_by="creation desc") \
+			if state == "pending" else None
+		out.append({"company": c.name, "state": state, "note": note, "error_log": failed})
+	return out
+
+
+@frappe.whitelist()
+def get_status() -> list:
+	frappe.only_for(("System Manager", "Fatoora Manager", "Accounts Manager"))
+	return status()
+
+
+@frappe.whitelist()
+def run_now() -> list:
+	"""Set up every Saudi company that has no tax settings yet, now."""
+	frappe.only_for(("System Manager", "Fatoora Manager", "Accounts Manager"))
+	repair_skipped()
+	for company in frappe.get_all("Company", filters={"country": "Saudi Arabia"}, pluck="name"):
+		if needs_setup(company, force=True):
+			run_safe(company, force=True)
+	return status()
 
 
 def mark_existing_companies():

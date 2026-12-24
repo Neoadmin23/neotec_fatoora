@@ -303,6 +303,12 @@ msgstr "يتطلب إجراء"
 msgid "Auto"
 msgstr "تلقائي"
 
+msgid "Automatic Tax Setup"
+msgstr "الإعداد الضريبي التلقائي"
+
+msgid "Automatic tax setup: Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company without tax settings of its own."
+msgstr "الإعداد الضريبي التلقائي: حسابا ضريبة المخرجات 15% وضريبة المدخلات 15% وقوالب الضريبة السعودية لكل شركة سعودية ليس لها إعدادات ضريبية خاصة بها."
+
 msgid "Average response"
 msgstr "متوسط الاستجابة"
 
@@ -603,6 +609,9 @@ msgstr "تم الربط مع هيئة الزكاة"
 msgid "Connecting to ZATCA"
 msgstr "جارٍ الربط مع هيئة الزكاة"
 
+msgid "Connecting {0} as VAT {1} ({2}), seller '{3}', environment {4}. The OTP must come from this taxpayer's {5}."
+msgstr "ربط {0} بالرقم الضريبي {1} ({2})، البائع '{3}'، البيئة {4}. يجب أن يأتي رمز التحقق من {5} لهذا المكلف."
+
 msgid "Consolidated POS invoice: the POS invoices were sent individually."
 msgstr "فاتورة نقاط بيع مجمعة: أُرسلت فواتير نقاط البيع كل على حدة."
 
@@ -638,6 +647,9 @@ msgstr "تم الإنشاء"
 
 msgid "Creates Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company, once. Rename or replace the accounts freely."
 msgstr "ينشئ حسابي ضريبة المخرجات 15% وضريبة المدخلات 15% وقوالب الضريبة السعودية لكل شركة سعودية مرة واحدة. يمكنك إعادة تسمية الحسابات أو استبدالها بحرية."
+
+msgid "Creating VAT accounts and tax templates"
+msgstr "جارٍ إنشاء حسابات الضريبة وقوالبها"
 
 msgid "Creating tax templates"
 msgstr "جارٍ إنشاء قوالب الضريبة"
@@ -683,6 +695,9 @@ msgstr "رصيد ضمان العميل"
 
 msgid "Customer Type is Company"
 msgstr "نوع العميل شركة"
+
+msgid "Customer Type is Company: company customers with a VAT number get standard (B2B) invoices, everyone else simplified (B2C). A ZATCA Customer Type set on the customer always wins."
+msgstr "نوع العميل شركة: العملاء من الشركات الذين لديهم رقم ضريبي يحصلون على فواتير ضريبية (B2B)، والبقية على فواتير مبسطة (B2C). نوع العميل لزاتكا المحدد في بطاقة العميل له الأولوية دائماً."
 
 msgid "Customer VAT number"
 msgstr "الرقم الضريبي للعميل"
@@ -933,6 +948,9 @@ msgstr "فاتورة فوترة ذاتية"
 msgid "Fatoora Settings"
 msgstr "إعدادات فاتورة"
 
+msgid "Fatoora Simulation Portal"
+msgstr "بوابة فاتورة للمحاكاة"
+
 msgid "Fatoora Tax Invoice"
 msgstr "الفاتورة الضريبية (فاتورة)"
 
@@ -1031,6 +1049,9 @@ msgstr "عولج في إصدار التطبيق"
 
 msgid "Handled by the App"
 msgstr "يعالجه التطبيق"
+
+msgid "Has its own tax settings ({0}); left as it is"
+msgstr "لديها إعدادات ضريبية خاصة ({0})؛ تُركت كما هي"
 
 msgid "Health"
 msgstr "الحالة الصحية"
@@ -1434,6 +1455,9 @@ msgstr "غير محدد"
 msgid "Not Onboarded"
 msgstr "غير مربوط"
 
+msgid "Not a Saudi company"
+msgstr "ليست شركة سعودية"
+
 msgid "Not an invoice"
 msgstr "ليست فاتورة"
 
@@ -1470,6 +1494,12 @@ msgstr "لم تُرسل"
 msgid "Not sent yet although background sending is running. Open the Error Log for 'ZATCA', or click 'Send to ZATCA again' to see the reason."
 msgstr "لم تُرسل بعد رغم عمل الإرسال في الخلفية. افتح سجل الأخطاء وابحث عن \"ZATCA\"، أو اضغط \"إرسال إلى الهيئة مجدداً\" لمعرفة السبب."
 
+msgid "Not set up"
+msgstr "غير مُعدّة"
+
+msgid "Not set up yet"
+msgstr "لم تُعدّ بعد"
+
 msgid "Not yet sent"
 msgstr "لم تُرسل بعد"
 
@@ -1496,6 +1526,9 @@ msgstr "في fatoora.zatca.gov.sa اختر تجديد وحدة حل قائمة،
 
 msgid "On submit"
 msgstr "عند الترحيل"
+
+msgid "Onboard New Solution Unit/Device"
+msgstr "ربط وحدة/جهاز حل جديد"
 
 msgid "Onboarded On"
 msgstr "تاريخ الربط"
@@ -1586,6 +1619,9 @@ msgstr "ضريبة المخرجات: تُرسل أسطر هذه الحسابات
 
 msgid "Output and input VAT need separate accounts so the VAT return can tell them apart"
 msgstr "تحتاج ضريبة المخرجات والمدخلات إلى حسابين منفصلين ليميّز الإقرار الضريبي بينهما"
+
+msgid "Own setup"
+msgstr "إعداد خاص"
 
 msgid "PDF/A-3 with XML"
 msgstr "ملف PDF/A-3 مع XML"
@@ -1752,6 +1788,9 @@ msgstr "أعد ربط الجهاز برمز OTP جديد قبل انتهاء ا�
 msgid "Reading ZATCA's e-invoicing pages"
 msgstr "جارٍ قراءة صفحات الفوترة الإلكترونية لدى زاتكا"
 
+msgid "Ready"
+msgstr "جاهزة"
+
 msgid "Ready for Production"
 msgstr "جاهز للإنتاج"
 
@@ -1802,6 +1841,9 @@ msgstr "تجديد"
 
 msgid "Renew Certificate"
 msgstr "تجديد الشهادة"
+
+msgid "Renew Existing Cryptographic Stamp Identifier"
+msgstr "تجديد معرّف الختم التشفيري الحالي"
 
 msgid "Renew ZATCA certificate"
 msgstr "تجديد شهادة الهيئة"
@@ -2082,6 +2124,9 @@ msgstr "يُرسل مع خصم هذا السطر عند تفعيل إظهار ا
 msgid "Set Up New Saudi Companies Automatically"
 msgstr "إعداد الشركات السعودية الجديدة تلقائياً"
 
+msgid "Set Up Now"
+msgstr "الإعداد الآن"
+
 msgid "Set the Advance Payment Item in Fatoora Settings before deducting advances"
 msgstr "حدّد صنف الدفعة المقدمة في إعدادات فاتورة قبل خصم الدفعات"
 
@@ -2358,6 +2403,15 @@ msgstr "لا يوجد جهاز للهيئة لهذه الشركة، لذا لا 
 msgid "This device has signed invoices and cannot be deleted."
 msgstr "هذا الجهاز لديه فواتير موقّعة ولا يمكن حذفه."
 
+msgid "This device is set to Production: the OTP must come from the main Fatoora portal, not the Simulation Portal."
+msgstr "هذا الجهاز مضبوط على الإنتاج: يجب أن يأتي رمز التحقق من بوابة فاتورة الرئيسية، وليس من بوابة المحاكاة."
+
+msgid "This device is set to Sandbox, which only accepts the fixed OTP 123345."
+msgstr "هذا الجهاز مضبوط على بيئة الاختبار (Sandbox)، وهي تقبل رمز التحقق الثابت 123345 فقط."
+
+msgid "This device is set to Simulation: the OTP must come from the Fatoora Simulation Portal (fatoora.zatca.gov.sa > Fatoora Simulation Portal), not the main portal."
+msgstr "هذا الجهاز مضبوط على المحاكاة: يجب أن يأتي رمز التحقق من بوابة فاتورة للمحاكاة (fatoora.zatca.gov.sa > بوابة فاتورة للمحاكاة)، وليس من البوابة الرئيسية."
+
 msgid "This download has expired. Generate the PDF/A-3 again."
 msgstr "انتهت صلاحية هذا التنزيل. أنشئ ملف PDF/A-3 مرة أخرى."
 
@@ -2532,6 +2586,9 @@ msgstr "حسابات الضريبة"
 msgid "VAT accounts listed in Fatoora Settings"
 msgstr "حسابات ضريبة مدرجة في إعدادات فاتورة"
 
+msgid "VAT accounts {0}; {1} sales tax template(s)"
+msgstr "حسابات الضريبة {0}؛ {1} قالب ضريبة مبيعات"
+
 msgid "VAT in ERPNext"
 msgstr "الضريبة في ERPNext"
 
@@ -2627,6 +2684,9 @@ msgstr "سبب عدم المزامنة / آخر نتيجة"
 
 msgid "Why ZATCA rejected it"
 msgstr "سبب رفض زاتكا لها"
+
+msgid "Why it failed"
+msgstr "سبب الفشل"
 
 msgid "Why it is not sent yet"
 msgstr "سبب عدم إرسالها بعد"
@@ -2868,6 +2928,9 @@ msgstr "جهاز زاتكا {0} يحتاج إلى متابعة"
 msgid "ZATCA devices"
 msgstr "أجهزة زاتكا"
 
+msgid "ZATCA did not accept this OTP. {0} Each OTP works once and for one hour: generate a new one under {1}, for the VAT number this device uses, and paste it straight away."
+msgstr "لم تقبل زاتكا رمز التحقق هذا. {0} كل رمز تحقق يُستخدم مرة واحدة ولمدة ساعة: أنشئ رمزاً جديداً من {1}، للرقم الضريبي الذي يستخدمه هذا الجهاز، والصقه فوراً."
+
 msgid "ZATCA did not send the cleared copy again; the signed XML is kept."
 msgstr "لم ترسل زاتكا النسخة المعتمدة مرة أخرى؛ تم الاحتفاظ بملف XML الموقّع."
 
@@ -2979,8 +3042,20 @@ msgstr "الحي"
 msgid "empty"
 msgstr "فارغ"
 
+msgid "fixed Sandbox OTP"
+msgstr "رمز التحقق الثابت لبيئة الاختبار"
+
+msgid "from the Company's Tax ID"
+msgstr "من الرقم الضريبي للشركة"
+
+msgid "from this device"
+msgstr "من هذا الجهاز"
+
 msgid "letters and digits only, no spaces or symbols"
 msgstr "أحرف وأرقام فقط، بدون مسافات أو رموز"
+
+msgid "main Fatoora portal"
+msgstr "بوابة فاتورة الرئيسية"
 
 msgid "missing"
 msgstr "ناقص"

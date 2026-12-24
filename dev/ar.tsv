@@ -1063,3 +1063,28 @@ sales invoices	فواتير مبيعات
 POS invoices	فواتير نقاط البيع
 purchase invoices	فواتير مشتريات
 ZATCA invoices	فواتير زاتكا
+Automatic Tax Setup	الإعداد الضريبي التلقائي
+Automatic tax setup: Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company without tax settings of its own.	الإعداد الضريبي التلقائي: حسابا ضريبة المخرجات 15% وضريبة المدخلات 15% وقوالب الضريبة السعودية لكل شركة سعودية ليس لها إعدادات ضريبية خاصة بها.
+Creating VAT accounts and tax templates	جارٍ إنشاء حسابات الضريبة وقوالبها
+Has its own tax settings ({0}); left as it is	لديها إعدادات ضريبية خاصة ({0})؛ تُركت كما هي
+Not a Saudi company	ليست شركة سعودية
+Not set up	غير مُعدّة
+Not set up yet	لم تُعدّ بعد
+Own setup	إعداد خاص
+Ready	جاهزة
+Set Up Now	الإعداد الآن
+VAT accounts {0}; {1} sales tax template(s)	حسابات الضريبة {0}؛ {1} قالب ضريبة مبيعات
+Why it failed	سبب الفشل
+Customer Type is Company: company customers with a VAT number get standard (B2B) invoices, everyone else simplified (B2C). A ZATCA Customer Type set on the customer always wins.	نوع العميل شركة: العملاء من الشركات الذين لديهم رقم ضريبي يحصلون على فواتير ضريبية (B2B)، والبقية على فواتير مبسطة (B2C). نوع العميل لزاتكا المحدد في بطاقة العميل له الأولوية دائماً.
+This device is set to Sandbox, which only accepts the fixed OTP 123345.	هذا الجهاز مضبوط على بيئة الاختبار (Sandbox)، وهي تقبل رمز التحقق الثابت 123345 فقط.
+This device is set to Simulation: the OTP must come from the Fatoora Simulation Portal (fatoora.zatca.gov.sa > Fatoora Simulation Portal), not the main portal.	هذا الجهاز مضبوط على المحاكاة: يجب أن يأتي رمز التحقق من بوابة فاتورة للمحاكاة (fatoora.zatca.gov.sa > بوابة فاتورة للمحاكاة)، وليس من البوابة الرئيسية.
+This device is set to Production: the OTP must come from the main Fatoora portal, not the Simulation Portal.	هذا الجهاز مضبوط على الإنتاج: يجب أن يأتي رمز التحقق من بوابة فاتورة الرئيسية، وليس من بوابة المحاكاة.
+Renew Existing Cryptographic Stamp Identifier	تجديد معرّف الختم التشفيري الحالي
+Onboard New Solution Unit/Device	ربط وحدة/جهاز حل جديد
+ZATCA did not accept this OTP. {0} Each OTP works once and for one hour: generate a new one under {1}, for the VAT number this device uses, and paste it straight away.	لم تقبل زاتكا رمز التحقق هذا. {0} كل رمز تحقق يُستخدم مرة واحدة ولمدة ساعة: أنشئ رمزاً جديداً من {1}، للرقم الضريبي الذي يستخدمه هذا الجهاز، والصقه فوراً.
+Connecting {0} as VAT {1} ({2}), seller '{3}', environment {4}. The OTP must come from this taxpayer's {5}.	ربط {0} بالرقم الضريبي {1} ({2})، البائع '{3}'، البيئة {4}. يجب أن يأتي رمز التحقق من {5} لهذا المكلف.
+from this device	من هذا الجهاز
+from the Company's Tax ID	من الرقم الضريبي للشركة
+Fatoora Simulation Portal	بوابة فاتورة للمحاكاة
+main Fatoora portal	بوابة فاتورة الرئيسية
+fixed Sandbox OTP	رمز التحقق الثابت لبيئة الاختبار

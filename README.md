@@ -1,4 +1,4 @@
-# Neotec Fatoora (v1.5.1)
+# Neotec Fatoora (v1.5.5)
 
 ZATCA e-invoicing (Fatoora) Phase 1 and Phase 2 for ERPNext v15 and v16, with complete monitoring.
 The same engine runs inside Neotec SaaS Hub; this app is for regular (non-SaaS) implementations.
@@ -159,6 +159,19 @@ invoices.
 
 ## Changelog
 
+- **1.5.5** Connect: the device log first states the VAT number sent to ZATCA and where it comes from (device or Company
+  Tax ID), the seller name and the environment, so an OTP from another taxpayer or portal is easy to spot. The OTP box no
+  longer rewrites itself while typing; the OTP is cleaned once on Connect and again on the server (Arabic digits, spaces).
+- **1.5.4** When ZATCA refuses an OTP (Invalid-OTP) while connecting or renewing, the device log explains it: which portal
+  the device's environment needs (Sandbox fixed OTP, Simulation Portal, or the main portal for Production), and that each
+  OTP works once, for one hour, for one VAT number.
+- **1.5.3** New devices treat invoices as standard (B2B) when the customer type is Company (and it has a VAT number);
+  existing devices keep their setting.
+- **1.5.2** The automatic tax setup is decided by tax settings only: a company is left alone when it has VAT accounts in
+  Fatoora Settings, sales or purchase tax templates or tax rules. Invoices or a ZATCA device alone no longer stop it, so
+  a company that has invoiced without tax templates is set up. Companies 1.5.1 skipped for that reason are set up on this
+  migrate. A site that never saved Fatoora Settings counts as automatic setup on. Fatoora Settings > VAT Accounts shows
+  each company's state (ready, own setup, not set up, with the reason when it failed) and Set Up Now.
 - **1.5.1** The automatic tax setup never touches a company that is set up already: it runs only for a Saudi company with
   no VAT accounts in Fatoora Settings, no sales or purchase tax templates, no tax rules, no ZATCA device and no invoices.
   Any other company is marked as set up and gets a comment saying what it already has; nothing of it is changed. Sites

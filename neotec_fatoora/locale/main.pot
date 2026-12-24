@@ -301,6 +301,12 @@ msgstr ""
 msgid "Auto"
 msgstr ""
 
+msgid "Automatic Tax Setup"
+msgstr ""
+
+msgid "Automatic tax setup: Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company without tax settings of its own."
+msgstr ""
+
 msgid "Average response"
 msgstr ""
 
@@ -601,6 +607,9 @@ msgstr ""
 msgid "Connecting to ZATCA"
 msgstr ""
 
+msgid "Connecting {0} as VAT {1} ({2}), seller '{3}', environment {4}. The OTP must come from this taxpayer's {5}."
+msgstr ""
+
 msgid "Consolidated POS invoice: the POS invoices were sent individually."
 msgstr ""
 
@@ -635,6 +644,9 @@ msgid "Created"
 msgstr ""
 
 msgid "Creates Output VAT 15% and Input VAT 15% accounts and the KSA tax templates for each Saudi company, once. Rename or replace the accounts freely."
+msgstr ""
+
+msgid "Creating VAT accounts and tax templates"
 msgstr ""
 
 msgid "Creating tax templates"
@@ -680,6 +692,9 @@ msgid "Customer Retention Balance"
 msgstr ""
 
 msgid "Customer Type is Company"
+msgstr ""
+
+msgid "Customer Type is Company: company customers with a VAT number get standard (B2B) invoices, everyone else simplified (B2C). A ZATCA Customer Type set on the customer always wins."
 msgstr ""
 
 msgid "Customer VAT number"
@@ -931,6 +946,9 @@ msgstr ""
 msgid "Fatoora Settings"
 msgstr ""
 
+msgid "Fatoora Simulation Portal"
+msgstr ""
+
 msgid "Fatoora Tax Invoice"
 msgstr ""
 
@@ -1028,6 +1046,9 @@ msgid "Handled In App Version"
 msgstr ""
 
 msgid "Handled by the App"
+msgstr ""
+
+msgid "Has its own tax settings ({0}); left as it is"
 msgstr ""
 
 msgid "Health"
@@ -1432,6 +1453,9 @@ msgstr ""
 msgid "Not Onboarded"
 msgstr ""
 
+msgid "Not a Saudi company"
+msgstr ""
+
 msgid "Not an invoice"
 msgstr ""
 
@@ -1468,6 +1492,12 @@ msgstr ""
 msgid "Not sent yet although background sending is running. Open the Error Log for 'ZATCA', or click 'Send to ZATCA again' to see the reason."
 msgstr ""
 
+msgid "Not set up"
+msgstr ""
+
+msgid "Not set up yet"
+msgstr ""
+
 msgid "Not yet sent"
 msgstr ""
 
@@ -1493,6 +1523,9 @@ msgid "On fatoora.zatca.gov.sa choose Renew Existing Solution Unit, generate an 
 msgstr ""
 
 msgid "On submit"
+msgstr ""
+
+msgid "Onboard New Solution Unit/Device"
 msgstr ""
 
 msgid "Onboarded On"
@@ -1583,6 +1616,9 @@ msgid "Output VAT: only tax rows on these accounts are sent to ZATCA as VAT (all
 msgstr ""
 
 msgid "Output and input VAT need separate accounts so the VAT return can tell them apart"
+msgstr ""
+
+msgid "Own setup"
 msgstr ""
 
 msgid "PDF/A-3 with XML"
@@ -1750,6 +1786,9 @@ msgstr ""
 msgid "Reading ZATCA's e-invoicing pages"
 msgstr ""
 
+msgid "Ready"
+msgstr ""
+
 msgid "Ready for Production"
 msgstr ""
 
@@ -1799,6 +1838,9 @@ msgid "Renew"
 msgstr ""
 
 msgid "Renew Certificate"
+msgstr ""
+
+msgid "Renew Existing Cryptographic Stamp Identifier"
 msgstr ""
 
 msgid "Renew ZATCA certificate"
@@ -2080,6 +2122,9 @@ msgstr ""
 msgid "Set Up New Saudi Companies Automatically"
 msgstr ""
 
+msgid "Set Up Now"
+msgstr ""
+
 msgid "Set the Advance Payment Item in Fatoora Settings before deducting advances"
 msgstr ""
 
@@ -2356,6 +2401,15 @@ msgstr ""
 msgid "This device has signed invoices and cannot be deleted."
 msgstr ""
 
+msgid "This device is set to Production: the OTP must come from the main Fatoora portal, not the Simulation Portal."
+msgstr ""
+
+msgid "This device is set to Sandbox, which only accepts the fixed OTP 123345."
+msgstr ""
+
+msgid "This device is set to Simulation: the OTP must come from the Fatoora Simulation Portal (fatoora.zatca.gov.sa > Fatoora Simulation Portal), not the main portal."
+msgstr ""
+
 msgid "This download has expired. Generate the PDF/A-3 again."
 msgstr ""
 
@@ -2530,6 +2584,9 @@ msgstr ""
 msgid "VAT accounts listed in Fatoora Settings"
 msgstr ""
 
+msgid "VAT accounts {0}; {1} sales tax template(s)"
+msgstr ""
+
 msgid "VAT in ERPNext"
 msgstr ""
 
@@ -2624,6 +2681,9 @@ msgid "Why Not Synced / Last Result"
 msgstr ""
 
 msgid "Why ZATCA rejected it"
+msgstr ""
+
+msgid "Why it failed"
 msgstr ""
 
 msgid "Why it is not sent yet"
@@ -2866,6 +2926,9 @@ msgstr ""
 msgid "ZATCA devices"
 msgstr ""
 
+msgid "ZATCA did not accept this OTP. {0} Each OTP works once and for one hour: generate a new one under {1}, for the VAT number this device uses, and paste it straight away."
+msgstr ""
+
 msgid "ZATCA did not send the cleared copy again; the signed XML is kept."
 msgstr ""
 
@@ -2977,7 +3040,19 @@ msgstr ""
 msgid "empty"
 msgstr ""
 
+msgid "fixed Sandbox OTP"
+msgstr ""
+
+msgid "from the Company's Tax ID"
+msgstr ""
+
+msgid "from this device"
+msgstr ""
+
 msgid "letters and digits only, no spaces or symbols"
+msgstr ""
+
+msgid "main Fatoora portal"
 msgstr ""
 
 msgid "missing"
