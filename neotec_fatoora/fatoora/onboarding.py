@@ -139,8 +139,22 @@ def run(device: str, otp: str, user: str | None = None):
 	except Exception as exc:
 		frappe.db.rollback()
 		frappe.db.set_value("Fatoora Device", device, "status", "Failed", update_modified=False)
-		log(_("FAILED: {0}").format(str(exc)[:1500]), -1)
+		log(_("FAILED: {0}").format(str(exc)[:1500]) + otp_hint(exc, device), -1)
 		frappe.log_error(title=f"ZATCA onboarding failed for {device}", message=frappe.get_traceback())
+
+
+def otp_hint(exc, device: str, renew: bool = False) -> str:
+	"""Plain explanation when ZATCA refuses the OTP: it is tied to one portal, one use and one hour."""
+	if "Invalid-OTP" not in str(exc) and "OTP is invalid" not in str(exc):
+		return ""
+	env = frappe.db.get_value("Fatoora Device", device, "environment")
+	where = {
+		"Sandbox": _("This device is set to Sandbox, which only accepts the fixed OTP 123345."),
+		"Simulation": _("This device is set to Simulation: the OTP must come from the Fatoora Simulation Portal (fatoora.zatca.gov.sa > Fatoora Simulation Portal), not the main portal."),
+		"Production": _("This device is set to Production: the OTP must come from the main Fatoora portal, not the Simulation Portal."),
+	}.get(env, "")
+	step = _("Renew Existing Cryptographic Stamp Identifier") if renew else _("Onboard New Solution Unit/Device")
+	return "\n" + _("ZATCA did not accept this OTP. {0} Each OTP works once and for one hour: generate a new one under {1}, for the VAT number this device uses, and paste it straight away.").format(where, step)
 
 
 def certificate_expiry_alerts():
@@ -243,5 +257,5 @@ def run_renewal(device: str, otp: str, user: str | None = None):
 		log(_("Done. Certificate renewed until {0}. The invoice counter and chain continue.").format(cert.not_after.date()), 100)
 	except Exception as exc:
 		frappe.db.rollback()
-		log(_("RENEWAL FAILED (the current certificate stays in use): {0}").format(str(exc)[:1500]), -1)
+		log(_("RENEWAL FAILED (the current certificate stays in use): {0}").format(str(exc)[:1500]) + otp_hint(exc, device, renew=True), -1)
 		frappe.log_error(title=f"ZATCA certificate renewal failed for {device}", message=frappe.get_traceback())

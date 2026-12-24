@@ -1519,6 +1519,9 @@ msgstr ""
 msgid "On submit"
 msgstr ""
 
+msgid "Onboard New Solution Unit/Device"
+msgstr ""
+
 msgid "Onboarded On"
 msgstr ""
 
@@ -1829,6 +1832,9 @@ msgid "Renew"
 msgstr ""
 
 msgid "Renew Certificate"
+msgstr ""
+
+msgid "Renew Existing Cryptographic Stamp Identifier"
 msgstr ""
 
 msgid "Renew ZATCA certificate"
@@ -2389,6 +2395,15 @@ msgstr ""
 msgid "This device has signed invoices and cannot be deleted."
 msgstr ""
 
+msgid "This device is set to Production: the OTP must come from the main Fatoora portal, not the Simulation Portal."
+msgstr ""
+
+msgid "This device is set to Sandbox, which only accepts the fixed OTP 123345."
+msgstr ""
+
+msgid "This device is set to Simulation: the OTP must come from the Fatoora Simulation Portal (fatoora.zatca.gov.sa > Fatoora Simulation Portal), not the main portal."
+msgstr ""
+
 msgid "This download has expired. Generate the PDF/A-3 again."
 msgstr ""
 
@@ -2903,6 +2918,9 @@ msgid "ZATCA device {0} needs attention"
 msgstr ""
 
 msgid "ZATCA devices"
+msgstr ""
+
+msgid "ZATCA did not accept this OTP. {0} Each OTP works once and for one hour: generate a new one under {1}, for the VAT number this device uses, and paste it straight away."
 msgstr ""
 
 msgid "ZATCA did not send the cleared copy again; the signed XML is kept."
